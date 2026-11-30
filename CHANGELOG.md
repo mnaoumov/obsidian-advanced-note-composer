@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## 6.8.0
+
+This release has 1 new feature and 3 documentation changes. 3 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### New
+
+- **split:** turn an extracted heading's block metadata into properties (#319)
+
+### Documentation
+
+- **demo-vault:** keep the block metadata section free of prose wikilinks
+- **readme:** add the missing comma to the Debugging section
+- write command names as one code span
+
 ## 6.7.0
 
 This release has 3 new features, 1 fix and 3 documentation changes. 6 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
