@@ -86,6 +86,7 @@ export class MergeFileCommandHandler extends FileCommandHandler {
       pluginSettingsComponent: this.pluginSettingsComponent,
       resourceLockComponent: this.resourceLockComponent,
       shouldAddSourceNameToAliases: result.shouldAddSourceNameToAliases,
+      shouldConvertSourceFrontmatterToBlockMetadata: result.shouldConvertSourceFrontmatterToBlockMetadata,
       shouldFixFootnotes: result.shouldFixFootnotes,
       shouldMergeAtSourceLink: result.shouldMergeAtSourceLink,
       shouldMergeHeadings: result.shouldMergeHeadings,

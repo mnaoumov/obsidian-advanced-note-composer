@@ -61,6 +61,36 @@ export const ADVANCED_METADATA_CACHE_API_CONTRACT: TypedApiContract<AdvancedMeta
 export type AdvancedMetadataCacheApi = Pick<AdvancedMetadataCacheFullApi, 'getHeadingTimes'>;
 
 /**
+ * The contract version range the block metadata check needs: `getBlockMetadata` was added in contract `1.16.0`,
+ * first released in `Advanced Metadata Cache` `2.7.0`. Kept apart from
+ * {@link ADVANCED_METADATA_CACHE_API_VERSION_RANGE}, so sorting headings by time keeps working with an older
+ * provider.
+ */
+export const ADVANCED_METADATA_CACHE_BLOCK_METADATA_API_VERSION_RANGE = '^1.16.0';
+
+/**
+ * What the block metadata check calls, as the consumer's own contract.
+ */
+export const ADVANCED_METADATA_CACHE_BLOCK_METADATA_API_CONTRACT: TypedApiContract<AdvancedMetadataCacheBlockMetadataApi> = {
+  getBlockMetadata: ADVANCED_METADATA_CACHE_FULL_API_CONTRACT.getBlockMetadata
+};
+
+/**
+ * `Advanced Metadata Cache`'s public API, as far as the block metadata check uses it.
+ */
+export type AdvancedMetadataCacheBlockMetadataApi = Pick<AdvancedMetadataCacheFullApi, 'getBlockMetadata'>;
+
+/**
+ * Where `Advanced Metadata Cache` explains its block metadata, linked from every place that offers to write it.
+ */
+export const BLOCK_METADATA_DOCS_URL = 'https://mnaoumov.dev/obsidian-advanced-metadata-cache/guides/block-metadata/';
+
+/**
+ * The language of an `Advanced Metadata Cache` block metadata code block.
+ */
+export const BLOCK_METADATA_CODE_BLOCK_LANGUAGE = 'advanced-metadata-cache';
+
+/**
  * Parameters for {@link readHeadingTimes}.
  */
 export interface ReadHeadingTimesParams {
@@ -71,6 +101,33 @@ export interface ReadHeadingTimesParams {
    * The headings the caller works on, from the metadata cache. The answer is aligned to them.
    */
   readonly headings: readonly HeadingCache[];
+}
+
+/**
+ * Whether `Advanced Metadata Cache` is installed and enabled, new enough, and has its `Block metadata` module on,
+ * so a block metadata code block this plugin writes is read as metadata rather than as a plain code block.
+ *
+ * The module answers `null` while it is off and an empty list for a path no note answers to, so asking about
+ * the empty path tells the two apart without naming any note.
+ *
+ * @param app - The Obsidian app.
+ * @returns Whether block metadata is available.
+ */
+export function checkIsBlockMetadataAvailable(app: App): boolean {
+  const component = new Component();
+  component.load();
+  try {
+    const api = watchPluginApi<AdvancedMetadataCacheBlockMetadataApi>({
+      apiVersionRange: ADVANCED_METADATA_CACHE_BLOCK_METADATA_API_VERSION_RANGE,
+      app,
+      component,
+      contract: ADVANCED_METADATA_CACHE_BLOCK_METADATA_API_CONTRACT,
+      pluginId: ADVANCED_METADATA_CACHE_PLUGIN_ID
+    }).value;
+    return api !== null && api.getBlockMetadata('') !== null;
+  } finally {
+    component.unload();
+  }
 }
 
 /**

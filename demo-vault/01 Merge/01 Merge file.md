@@ -37,6 +37,24 @@ The picker's `Merge at the link to the source` checkbox (`Alt+6`) turns it off f
 
 When the link sits right under a heading and the merged note starts with that same heading (same level, same text), the heading is written once while `Merge headings` is on: the merged note's own heading takes the place of the destination's heading and the link together. With `Merge headings` off, both headings stay.
 
+## Keep the properties as block metadata
+
+A note merged back under a heading often carries properties that describe that section, not the whole destination. With [Advanced Metadata Cache](https://github.com/mnaoumov/obsidian-advanced-metadata-cache) installed and its `Block metadata` module on, the picker's `Convert source properties to block metadata` checkbox (`Alt+8`) writes the merged note's properties as a [block metadata](https://mnaoumov.dev/obsidian-advanced-metadata-cache/guides/block-metadata/) code block instead of merging them into the destination's properties:
+
+````markdown
+## Example
+```advanced-metadata-cache
+status: done
+related: "[[Other note]]"
+```
+
+Merged text...
+````
+
+The block goes right under the heading the merged note starts with, or, when the note starts with text, right under the destination heading it lands below (the merge-at-the-link case above). With neither, nothing could own the block, so the properties are merged as frontmatter as usual and a notice says so. The destination's own properties are left exactly as they were. A quoted `[[link]]` in a value stays a link, because `Advanced Metadata Cache` reads links in these blocks.
+
+**Should convert source properties to block metadata by default** (under `Merge`, `Merge file`, off by default) sets the checkbox for every merge. Without `Advanced Metadata Cache`, or with its module off, both are disabled. The folder merges and `Merge linked notes back into this note...` always merge properties as frontmatter.
+
 ## Keep the old name as an alias
 
 **Should add merged note name to aliases** (under `Merge`, `All merges`, off by default) adds the merged-away note's name to the destination's `aliases`, so searching for the old name still finds the note it went into. Links to the old note already keep its name as their display text. The picker's `Add the merged note name to aliases` checkbox (`Alt+7`) changes it for one merge, and the folder merges follow the setting. Nothing is added when the destination already has that alias, or carries the same name.

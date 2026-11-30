@@ -21,6 +21,10 @@ import type {
 
 import { getInsertModeFromEvent } from '../composers/composer-base.ts';
 import { InsertMode } from '../composers/insert-mode.ts';
+import {
+  BLOCK_METADATA_DOCS_URL,
+  checkIsBlockMetadataAvailable
+} from '../integrations/advanced-metadata-cache.ts';
 import { toEnumValue } from '../settings/enum-value.ts';
 import {
   CommandCategory,
@@ -43,6 +47,11 @@ interface BuildMergeConfirmContentParams {
    * The zero-based line of the link the source goes in place of, or `null` for an ordinary bottom/top merge.
    */
   readonly residualLinkLine: null | number;
+
+  /**
+   * Whether the source's properties are converted to a block metadata code block.
+   */
+  readonly shouldConvertSourceFrontmatterToBlockMetadata: boolean;
   readonly source: TAbstractFile;
   readonly target: TAbstractFile;
 }
@@ -51,6 +60,7 @@ interface ConfirmMergeParams {
   readonly abortController: AbortController;
   readonly app: App;
   readonly resourceLockComponent: ResourceLockComponent;
+  readonly shouldConvertSourceFrontmatterToBlockMetadata: boolean;
   readonly shouldMergeAtSourceLink: boolean;
   readonly sourceFile: TFile;
   readonly targetFile: TFile;
@@ -69,6 +79,7 @@ interface MergeFileModalResult {
   readonly shouldAddSourceNameToAliases: boolean;
   readonly shouldAllowOnlyCurrentFolder: boolean;
   readonly shouldAllowSplitIntoUnresolvedPath: boolean;
+  readonly shouldConvertSourceFrontmatterToBlockMetadata: boolean;
   readonly shouldFixFootnotes: boolean;
   readonly shouldMergeAtSourceLink: boolean;
   readonly shouldMergeHeadings: boolean;
@@ -88,6 +99,7 @@ interface PrepareForMergeFileResult {
   readonly shouldAddSourceNameToAliases: boolean;
   readonly shouldAllowOnlyCurrentFolder: boolean;
   readonly shouldAllowSplitIntoUnresolvedPath: boolean;
+  readonly shouldConvertSourceFrontmatterToBlockMetadata: boolean;
   readonly shouldFixFootnotes: boolean;
   readonly shouldMergeAtSourceLink: boolean;
   readonly shouldMergeHeadings: boolean;
@@ -106,6 +118,7 @@ class MergeFileModal extends SuggestModalBase {
   private readonly promiseResolve: PromiseResolve<MergeFileModalResult | null>;
   private shouldAddSourceNameToAliases: boolean;
   private shouldAllowSplitIntoUnresolvedPath: boolean;
+  private shouldConvertSourceFrontmatterToBlockMetadata: boolean;
   private shouldFixFootnotes: boolean;
   private shouldMergeAtSourceLink: boolean;
   private shouldMergeHeadings: boolean;
@@ -120,6 +133,11 @@ class MergeFileModal extends SuggestModalBase {
     this.shouldMergeAtSourceLink = this.pluginSettingsComponent.settings.shouldMergeAtSourceLinkByDefault;
     this.shouldAddSourceNameToAliases = this.pluginSettingsComponent.settings.shouldAddMergedNoteNameToAliases;
     this.shouldAllowSplitIntoUnresolvedPath = this.pluginSettingsComponent.settings.shouldAllowSplitIntoUnresolvedPathByDefault;
+    // Offered only while `Advanced Metadata Cache` reads block metadata (discussion #318): without it the block
+    // would be a plain code block, and the properties would be lost to every property-based view.
+    const isBlockMetadataAvailable = checkIsBlockMetadataAvailable(this.app);
+    this.shouldConvertSourceFrontmatterToBlockMetadata = isBlockMetadataAvailable
+      && this.pluginSettingsComponent.settings.shouldConvertSourceFrontmatterToBlockMetadataByDefault;
     this.frontmatterMergeStrategy = this.pluginSettingsComponent.settings.defaultFrontmatterMergeStrategy;
 
     // An excluded note can only be merged into while the setting that offers excluded destinations is on
@@ -270,6 +288,21 @@ class MergeFileModal extends SuggestModalBase {
       purpose: 'Add the merged note name to aliases'
     });
 
+    builder.addCheckbox({
+      checkIsAvailable: () => isBlockMetadataAvailable,
+      key: '8',
+      modifiers: ['Alt'],
+      onChange: (isChecked: boolean) => {
+        this.shouldConvertSourceFrontmatterToBlockMetadata = isChecked;
+      },
+      onInit: (checkboxEl) => {
+        checkboxEl.checked = this.shouldConvertSourceFrontmatterToBlockMetadata;
+      },
+      purpose: isBlockMetadataAvailable
+        ? 'Convert source properties to block metadata'
+        : 'Convert source properties to block metadata (needs Advanced Metadata Cache with its Block metadata module on)'
+    });
+
     builder.build(this, { shouldShowInstructions: this.pluginSettingsComponent.settings.shouldShowModalInstructions });
   }
 
@@ -296,6 +329,7 @@ class MergeFileModal extends SuggestModalBase {
       shouldAddSourceNameToAliases: this.shouldAddSourceNameToAliases,
       shouldAllowOnlyCurrentFolder: this.shouldAllowOnlyCurrentFolder,
       shouldAllowSplitIntoUnresolvedPath: this.shouldAllowSplitIntoUnresolvedPath,
+      shouldConvertSourceFrontmatterToBlockMetadata: this.shouldConvertSourceFrontmatterToBlockMetadata,
       shouldFixFootnotes: this.shouldFixFootnotes,
       shouldMergeAtSourceLink: this.shouldMergeAtSourceLink,
       shouldMergeHeadings: this.shouldMergeHeadings
@@ -355,6 +389,7 @@ export async function prepareForMergeFile(params: PrepareForMergeFileParams): Pr
       shouldAddSourceNameToAliases: result.shouldAddSourceNameToAliases,
       shouldAllowOnlyCurrentFolder: result.shouldAllowOnlyCurrentFolder,
       shouldAllowSplitIntoUnresolvedPath: result.shouldAllowSplitIntoUnresolvedPath,
+      shouldConvertSourceFrontmatterToBlockMetadata: result.shouldConvertSourceFrontmatterToBlockMetadata,
       shouldFixFootnotes: result.shouldFixFootnotes,
       shouldMergeAtSourceLink: result.shouldMergeAtSourceLink,
       shouldMergeHeadings: result.shouldMergeHeadings,
@@ -369,6 +404,7 @@ export async function prepareForMergeFile(params: PrepareForMergeFileParams): Pr
       abortController,
       app: params.app,
       resourceLockComponent: params.resourceLockComponent,
+      shouldConvertSourceFrontmatterToBlockMetadata: prepareForMergeFileResult.shouldConvertSourceFrontmatterToBlockMetadata,
       shouldMergeAtSourceLink: prepareForMergeFileResult.shouldMergeAtSourceLink,
       sourceFile: params.sourceFile,
       targetFile: prepareForMergeFileResult.targetFile
@@ -409,6 +445,7 @@ async function buildMergeConfirmContent(params: BuildMergeConfirmContentParams):
     app,
     fragment,
     residualLinkLine,
+    shouldConvertSourceFrontmatterToBlockMetadata,
     source,
     target
   } = params;
@@ -429,16 +466,27 @@ async function buildMergeConfirmContent(params: BuildMergeConfirmContentParams):
   appendCodeBlock(fragment, 'Target');
   fragment.appendText(': ');
   fragment.append(await renderInternalLink({ app, pathOrAbstractFile: target }));
-  if (residualLinkLine === null) {
+  if (residualLinkLine !== null) {
+    fragment.createEl('br');
+    fragment.createEl('br');
+    appendCodeBlock(fragment, 'Source');
+    fragment.appendText(` will go in place of its link on line ${String(residualLinkLine + 1)} of `);
+    appendCodeBlock(fragment, 'Target');
+    fragment.appendText('.');
+  }
+
+  if (!shouldConvertSourceFrontmatterToBlockMetadata) {
     return;
   }
 
   fragment.createEl('br');
   fragment.createEl('br');
   appendCodeBlock(fragment, 'Source');
-  fragment.appendText(` will go in place of its link on line ${String(residualLinkLine + 1)} of `);
+  fragment.appendText('\'s properties will be written as a ');
+  fragment.createEl('a', { href: BLOCK_METADATA_DOCS_URL, text: 'block metadata' });
+  fragment.appendText(' code block under the heading its content belongs to, not merged into ');
   appendCodeBlock(fragment, 'Target');
-  fragment.appendText('.');
+  fragment.appendText('\'s properties.');
 }
 
 async function confirmMerge(params: ConfirmMergeParams): Promise<ConfirmDialogModalResult> {
@@ -459,7 +507,15 @@ async function confirmMerge(params: ConfirmMergeParams): Promise<ConfirmDialogMo
     openConfirmDialogModal(
       new ConfirmDialogModal({
         app,
-        buildContent: (fragment): Promise<void> => buildMergeConfirmContent({ app, fragment, residualLinkLine: residualLink?.line ?? null, source: sourceFile, target: targetFile }),
+        buildContent: (fragment): Promise<void> =>
+          buildMergeConfirmContent({
+            app,
+            fragment,
+            residualLinkLine: residualLink?.line ?? null,
+            shouldConvertSourceFrontmatterToBlockMetadata: params.shouldConvertSourceFrontmatterToBlockMetadata,
+            source: sourceFile,
+            target: targetFile
+          }),
         canReselectTarget: true,
         confirmButtonText: 'Merge',
         promiseResolve,

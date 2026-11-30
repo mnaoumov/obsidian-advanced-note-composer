@@ -850,6 +850,14 @@ export class PluginSettings {
    */
   public shouldCommitBulkOperations = false;
   public shouldConvertFoldersToHeadingsWhenMergingFolder = false;
+
+  /**
+   * Seeds the merge picker's `Convert source properties to block metadata` checkbox (discussion #318): the merged
+   * note's properties are written as an `Advanced Metadata Cache` block metadata code block under the heading that
+   * owns the merged content, instead of being merged into the destination's frontmatter. Read only while that
+   * plugin's `Block metadata` module is on. Off by default, so no vault changes.
+   */
+  public shouldConvertSourceFrontmatterToBlockMetadataByDefault = false;
   /**
    * Whether a selection taken entirely from the source note's frontmatter is extracted as PROPERTIES —
    * merged into the target note's own frontmatter through the frontmatter merge strategy — instead of being

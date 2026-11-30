@@ -489,6 +489,7 @@ describe('PluginSettingsTab', () => {
     ]);
     expect(containers.get('Merge file')).toEqual([
       'Should merge at the link to the source by default',
+      'Should convert source properties to block metadata by default',
       'Should open note after merge',
       'Should move attachments when merging a file'
     ]);
@@ -853,6 +854,14 @@ describe('debug controller toggle', () => {
 
     findToggle('Should show console debug messages').setValue(false);
     expect(disableMock).toHaveBeenCalledWith(PLUGIN_ID);
+  });
+});
+
+describe('shouldConvertSourceFrontmatterToBlockMetadataByDefault', () => {
+  // Discussion #318: the row is offered only while `Advanced Metadata Cache` reads block metadata.
+  it('should disable the row while Advanced Metadata Cache does not publish block metadata', async () => {
+    const tab = await createSettingsTab();
+    expect(isRowDisabled(tab, 'Should convert source properties to block metadata by default')).toBe(true);
   });
 });
 

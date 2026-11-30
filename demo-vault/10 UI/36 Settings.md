@@ -29,6 +29,8 @@ The `Merge` page groups its settings by **which command reads them**, and so doe
   - carry a merged note's own attachments with it.
 - `shouldMergeAtSourceLinkByDefault`
   - put the merged note in place of the one link the target has to it, the one an extract left — see [01 Merge file](<../01 Merge/01 Merge file.md>). The picker's `Merge at the link to the source` checkbox (`Alt+6`) changes it for one merge.
+- `shouldConvertSourceFrontmatterToBlockMetadataByDefault`
+  - write the merged note's properties as an `Advanced Metadata Cache` block metadata code block under its heading instead of into the target's properties — see [01 Merge file](<../01 Merge/01 Merge file.md>). Available only while that plugin's `Block metadata` module is on. The picker's `Convert source properties to block metadata` checkbox (`Alt+8`) changes it for one merge.
 
 ### Merge folder contents into a single file
 

@@ -422,6 +422,19 @@ export abstract class ComposerBase {
     return true;
   }
 
+  /**
+   * Moves the source's properties out of the content's frontmatter into a block metadata code block in its body
+   * (discussion #318). Only {@link MergeComposer} does, and only when asked to.
+   *
+   * @param _content - The content to insert, links already fixed for the target, frontmatter included.
+   * @returns The content with the properties in a code block and no frontmatter, or `null` to merge the
+   *   properties as frontmatter as usual.
+   */
+  // eslint-disable-next-line @typescript-eslint/require-await -- The override in MergeComposer reads the vault.
+  protected async convertSourceFrontmatterToBlockMetadata(_content: string): Promise<null | string> {
+    return null;
+  }
+
   /* v8 ignore start -- fixBacklinks contains defensive ?? on Map.get() results. */
   protected async fixBacklinks(params: ComposerBaseFixBacklinksParams): Promise<void> {
     const { backlinksToFix, updatedFilePaths, updatedLinks } = params;
@@ -492,6 +505,13 @@ export abstract class ComposerBase {
     let targetContentToInsert = await this.includeFrontmatter(params.contentToInsert);
     targetContentToInsert = await this.fixFootnotes(targetContentToInsert);
     targetContentToInsert = await this.fixLinks(targetContentToInsert);
+    // After the links are fixed, so a link in a property is already rewritten for the target when it moves into
+    // a block metadata code block, where the link rewriting no longer reaches it (discussion #318).
+    const convertedContent = await this.convertSourceFrontmatterToBlockMetadata(targetContentToInsert);
+    const isSourceFrontmatterConverted = convertedContent !== null;
+    if (isSourceFrontmatterConverted) {
+      targetContentToInsert = convertedContent;
+    }
     const backlinksToFix = await this.prepareBacklinksToFix();
 
     const originalFrontmatter = await getFrontmatterSafe<Frontmatter>(this.app, this.targetFile);
@@ -520,7 +540,11 @@ export abstract class ComposerBase {
 
     if (this.frontmatterMergeStrategy !== FrontmatterMergeStrategy.KeepOriginalFrontmatter) {
       const originalTitle = originalFrontmatter.title;
-      let mergedFrontmatter = this.mergeFrontmatter({ newFrontmatter, originalFrontmatter });
+      // Converted source properties went into the body, so the strategy has nothing of the source's to merge, and
+      // must not run on an empty set either: `Replace with new frontmatter` would empty the target's.
+      let mergedFrontmatter = isSourceFrontmatterConverted
+        ? { ...originalFrontmatter }
+        : this.mergeFrontmatter({ newFrontmatter, originalFrontmatter });
       if (Object.keys(templateFrontmatter).length > 0) {
         mergedFrontmatter = this.mergeFrontmatter({ newFrontmatter: templateFrontmatter, originalFrontmatter: mergedFrontmatter });
       }
