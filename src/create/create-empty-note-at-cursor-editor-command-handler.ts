@@ -118,6 +118,7 @@ export class CreateEmptyNoteAtCursorEditorCommandHandler extends EditorCommandHa
       pluginSettingsComponent: this.pluginSettingsComponent,
       resourceLockComponent: this.resourceLockComponent,
       selectedText: prepareForSplitFileResult.selectedText,
+      shouldConvertBlockMetadataToFrontmatter: prepareForSplitFileResult.shouldConvertBlockMetadataToFrontmatter,
       shouldFixFootnotes: prepareForSplitFileResult.shouldFixFootnotes,
       shouldIncludeFrontmatter: prepareForSplitFileResult.shouldIncludeFrontmatter,
       shouldMergeHeadings: prepareForSplitFileResult.shouldMergeHeadings,

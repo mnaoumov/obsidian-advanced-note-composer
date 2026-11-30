@@ -85,6 +85,8 @@ The `Merge` page groups its settings by **which command reads them**, and so doe
   - restrict the target picker to the current folder. In the `Common` group at the top of the settings, because every picker reads it.
 - `shouldIncludeFrontmatterWhenSplittingByDefault`
   - carry the source's properties into the new note.
+- `shouldConvertBlockMetadataToFrontmatterByDefault`
+  - make the `Advanced Metadata Cache` block metadata right under the extracted heading the new note's properties — see [06 Extract heading](<../02 Extract/06 Extract heading.md>). Available only while that plugin's `Block metadata` module is on. The split picker's `Convert block metadata to properties` checkbox (`Alt+8`) changes it for one split.
 - `shouldFixFootnotesByDefault`
   - renumber and move footnotes that travel with the extracted text. In the `Common` group at the top of the settings, because merging and every smart cut & paste move read it too.
 - `shouldKeepHeadingsWhenSplittingContent`

@@ -293,6 +293,7 @@ describe('ExtractThisHeadingEditorCommandHandler', () => {
       selectedText: 'extracted text',
       shouldAllowOnlyCurrentFolder: false,
       shouldAllowSplitIntoUnresolvedPath: true,
+      shouldConvertBlockMetadataToFrontmatter: false,
       shouldFixFootnotes: true,
       shouldIncludeFrontmatter: false,
       shouldMergeHeadings: false,

@@ -423,6 +423,18 @@ export abstract class ComposerBase {
   }
 
   /**
+   * Moves the block metadata that describes the extracted content into the content's frontmatter (discussion
+   * #319). Only {@link SplitComposer} does, and only when asked to.
+   *
+   * @param content - The content to insert, frontmatter included.
+   * @returns The content, converted or as it was.
+   */
+  // eslint-disable-next-line @typescript-eslint/require-await -- The override in SplitComposer reads the plugin registry.
+  protected async convertBlockMetadataToFrontmatter(content: string): Promise<string> {
+    return content;
+  }
+
+  /**
    * Moves the source's properties out of the content's frontmatter into a block metadata code block in its body
    * (discussion #318). Only {@link MergeComposer} does, and only when asked to.
    *
@@ -503,6 +515,9 @@ export abstract class ComposerBase {
     const { vaultTransaction } = params;
     const isFrontmatterOnlyExtract = params.isFrontmatterOnlyExtract ?? false;
     let targetContentToInsert = await this.includeFrontmatter(params.contentToInsert);
+    // Before the links are fixed, so a link in a block metadata property is rewritten for the target once it is a
+    // frontmatter property, which the link rewriting reaches while a code block is not (discussion #319).
+    targetContentToInsert = await this.convertBlockMetadataToFrontmatter(targetContentToInsert);
     targetContentToInsert = await this.fixFootnotes(targetContentToInsert);
     targetContentToInsert = await this.fixLinks(targetContentToInsert);
     // After the links are fixed, so a link in a property is already rewritten for the target when it moves into

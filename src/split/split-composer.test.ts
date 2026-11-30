@@ -45,6 +45,7 @@ import {
   placeCaretFromEnd,
   revealInsertedContent
 } from '../composers/reveal-inserted-content.ts';
+import { checkIsBlockMetadataAvailable } from '../integrations/advanced-metadata-cache.ts';
 import { collectAttachmentsWithCustomAttachmentLocation } from '../integrations/custom-attachment-location.ts';
 import {
   Action,
@@ -85,6 +86,7 @@ interface CreateComposerOptions {
   readonly pluginNoticeComponent?: PluginNoticeComponent;
   readonly selectedText?: string;
   readonly settingsOverrides?: Partial<PluginSettings>;
+  readonly shouldConvertBlockMetadataToFrontmatter?: boolean;
   readonly shouldIncludeFrontmatter?: boolean;
   readonly shouldJumpToMovedContent?: boolean;
   readonly shouldOpenTargetAfterMove?: boolean;
@@ -103,6 +105,7 @@ interface MockPosition {
 
 interface OptionalComposerParams {
   readonly insertToken?: string;
+  readonly shouldConvertBlockMetadataToFrontmatter?: boolean;
   readonly shouldIncludeFrontmatter?: boolean;
   readonly shouldJumpToMovedContent?: boolean;
   readonly shouldOpenTargetAfterMove?: boolean;
@@ -197,6 +200,13 @@ vi.mock('../attachments/attachments.ts', async (importOriginal) => ({
 vi.mock('../integrations/custom-attachment-location.ts', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../integrations/custom-attachment-location.ts')>()),
   collectAttachmentsWithCustomAttachmentLocation: vi.fn().mockResolvedValue(undefined)
+}));
+
+// Whether `Advanced Metadata Cache` reads block metadata is asked through the plugin registry, which has its own
+// suite; here it is answered per test (discussion #319).
+vi.mock('../integrations/advanced-metadata-cache.ts', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../integrations/advanced-metadata-cache.ts')>()),
+  checkIsBlockMetadataAvailable: vi.fn().mockReturnValue(false)
 }));
 
 // `revealInsertedContent` polls a live workspace for a MarkdownView; what this suite asserts is that the
@@ -301,6 +311,7 @@ function createPluginSettingsComponentStub(
       shouldBlockVaultDuringOperations: false,
       // The shipped default: the hand-off to `Custom Attachment Location` is opt-in.
       shouldCollectAttachmentsWithCustomAttachmentLocationAfterSplit: false,
+      shouldConvertBlockMetadataToFrontmatterByDefault: false,
       shouldExtractFrontmatterSelectionAsProperties: true,
       shouldFixFootnotesByDefault: false,
       shouldIncludeFrontmatterWhenSplittingByDefault: false,
@@ -348,6 +359,7 @@ function getTargetFile(): TFile {
 function optionalComposerParams(options?: CreateComposerOptions): OptionalComposerParams {
   return normalizeOptionalProperties<OptionalComposerParams>({
     insertToken: options?.insertToken,
+    shouldConvertBlockMetadataToFrontmatter: options?.shouldConvertBlockMetadataToFrontmatter,
     shouldIncludeFrontmatter: options?.shouldIncludeFrontmatter,
     shouldJumpToMovedContent: options?.shouldJumpToMovedContent,
     shouldOpenTargetAfterMove: options?.shouldOpenTargetAfterMove,
@@ -2478,5 +2490,108 @@ describe('SplitComposer when the source tab is pointed at another note mid-split
 
     expect(editor.replaceSelection).not.toHaveBeenCalled();
     expect(await app.vault.adapter.read('target.md')).toBe('target body');
+  });
+});
+
+describe('splitFile block metadata to properties (discussion #319)', () => {
+  const EXTRACTED = '# A\n```advanced-metadata-cache\nstatus: done\n```\nBody';
+
+  beforeEach(() => {
+    vi.mocked(checkIsBlockMetadataAvailable).mockReturnValue(true);
+  });
+
+  afterEach(() => {
+    vi.mocked(checkIsBlockMetadataAvailable).mockReturnValue(false);
+  });
+
+  it('should move the heading\'s block metadata into the new note\'s properties when the setting is on', async () => {
+    await createComposer({
+      selectedText: EXTRACTED,
+      settingsOverrides: { shouldConvertBlockMetadataToFrontmatterByDefault: true, textAfterExtractionMode: TextAfterExtractionMode.None }
+    }).splitFile();
+
+    const targetContent = await app.vault.adapter.read('target.md');
+    expect(getFrontMatterInfo(targetContent).frontmatter).toContain('status: done');
+    expect(targetContent).not.toContain('advanced-metadata-cache');
+    expect(targetContent).toContain('# A\nBody');
+  });
+
+  it('should let the picker\'s answer win over the setting', async () => {
+    await createComposer({
+      selectedText: EXTRACTED,
+      settingsOverrides: { textAfterExtractionMode: TextAfterExtractionMode.None },
+      shouldConvertBlockMetadataToFrontmatter: true
+    }).splitFile();
+
+    expect(await app.vault.adapter.read('target.md')).not.toContain('advanced-metadata-cache');
+  });
+
+  it('should keep the block while the setting is off', async () => {
+    await createComposer({
+      selectedText: EXTRACTED,
+      settingsOverrides: { textAfterExtractionMode: TextAfterExtractionMode.None }
+    }).splitFile();
+
+    expect(await app.vault.adapter.read('target.md')).toContain('advanced-metadata-cache');
+  });
+
+  it('should keep the block while Advanced Metadata Cache does not read block metadata', async () => {
+    vi.mocked(checkIsBlockMetadataAvailable).mockReturnValue(false);
+    await createComposer({
+      selectedText: EXTRACTED,
+      settingsOverrides: { textAfterExtractionMode: TextAfterExtractionMode.None },
+      shouldConvertBlockMetadataToFrontmatter: true
+    }).splitFile();
+
+    expect(await app.vault.adapter.read('target.md')).toContain('advanced-metadata-cache');
+  });
+
+  it('should keep the block when the split merges into an existing note', async () => {
+    await createComposer({
+      isNewTargetFile: false,
+      selectedText: EXTRACTED,
+      settingsOverrides: { textAfterExtractionMode: TextAfterExtractionMode.None },
+      shouldConvertBlockMetadataToFrontmatter: true
+    }).splitFile();
+
+    expect(await app.vault.adapter.read('target.md')).toContain('advanced-metadata-cache');
+  });
+
+  it('should keep the block on a smart cut & paste move', async () => {
+    const composer = createComposer({
+      insertToken: '<!--token-->',
+      selectedText: EXTRACTED,
+      settingsOverrides: { textAfterExtractionMode: TextAfterExtractionMode.None },
+      shouldConvertBlockMetadataToFrontmatter: true,
+      smartCutAndPasteMoveKind: SmartCutAndPasteMoveKind.ToBottom
+    });
+
+    await composer.splitFile();
+
+    expect(await app.vault.adapter.read('target.md')).toContain('advanced-metadata-cache');
+  });
+
+  it('should keep a block that holds no properties and say so', async () => {
+    const pluginNoticeComponent = createPluginNoticeComponentStub();
+    await createComposer({
+      pluginNoticeComponent,
+      selectedText: '# A\n```advanced-metadata-cache\n- a\n```\nBody',
+      settingsOverrides: { textAfterExtractionMode: TextAfterExtractionMode.None },
+      shouldConvertBlockMetadataToFrontmatter: true
+    }).splitFile();
+
+    expect(await app.vault.adapter.read('target.md')).toContain('advanced-metadata-cache');
+    const noticeTexts = vi.mocked(pluginNoticeComponent.showNotice).mock.calls.map((call) => castTo<Node>(call[0]).textContent);
+    expect(noticeTexts).toContain('The block metadata under the extracted heading does not hold a list of properties, so it was kept as it is.');
+  });
+
+  it('should leave content with no block metadata as it is', async () => {
+    await createComposer({
+      selectedText: '# A\nBody',
+      settingsOverrides: { textAfterExtractionMode: TextAfterExtractionMode.None },
+      shouldConvertBlockMetadataToFrontmatter: true
+    }).splitFile();
+
+    expect(await app.vault.adapter.read('target.md')).toContain('# A\nBody');
   });
 });

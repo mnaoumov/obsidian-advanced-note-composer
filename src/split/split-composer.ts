@@ -47,6 +47,10 @@ import {
   revealInsertedContent
 } from '../composers/reveal-inserted-content.ts';
 import { resolveTemplateTail } from '../create/create-note-template.ts';
+import {
+  BLOCK_METADATA_DOCS_URL,
+  checkIsBlockMetadataAvailable
+} from '../integrations/advanced-metadata-cache.ts';
 import { collectAttachmentsWithCustomAttachmentLocation } from '../integrations/custom-attachment-location.ts';
 import {
   Action,
@@ -62,6 +66,10 @@ import {
   showOperationCompletionNotice,
   showOperationProgressNotice
 } from '../ui/operation-notices.ts';
+import {
+  BlockMetadataConversionKind,
+  convertOpeningBlockMetadataToFrontmatter
+} from './block-metadata-to-frontmatter.ts';
 import { extractFrontmatterSelection } from './extract/frontmatter-selection.ts';
 import { CONTENT_ONLY_TEMPLATE } from './recursive/apply-split-template.ts';
 
@@ -94,6 +102,14 @@ interface SplitComposerConstructorParams extends ComposerBaseConstructorParamsBa
   readonly heading?: string;
   readonly isMultipleSplit: boolean;
   readonly selectedText: string;
+
+  /**
+   * Whether the `Advanced Metadata Cache` block metadata right under the extracted heading becomes the new note's
+   * properties (discussion #319). Defaults to the `shouldConvertBlockMetadataToFrontmatterByDefault` setting. It
+   * applies only to a split that CREATES its note and only while `Advanced Metadata Cache` reads block metadata.
+   */
+  readonly shouldConvertBlockMetadataToFrontmatter?: boolean;
+
   readonly shouldIncludeFrontmatter?: boolean;
 
   // Whether a smart cut & paste move lands the cursor on the moved content in the target (issue #144).
@@ -178,6 +194,7 @@ export class SplitComposer extends ComposerBase {
   private editor: Editor;
   private readonly isMultipleSplit: boolean;
   private readonly selectedText: string;
+  private readonly shouldConvertBlockMetadataToFrontmatter: boolean | undefined;
   private readonly shouldJumpToMovedContent: boolean;
   private readonly shouldMoveAttachments: boolean;
   private readonly shouldOpenTargetAfterMove: boolean;
@@ -212,6 +229,8 @@ export class SplitComposer extends ComposerBase {
     this.smartCutAndPasteMoveKind = params.smartCutAndPasteMoveKind;
     this.capturedSelections = params.capturedSelections;
     this.selectedText = params.selectedText;
+    // Read lazily: the setting matters only to a split that creates its note (see the override).
+    this.shouldConvertBlockMetadataToFrontmatter = params.shouldConvertBlockMetadataToFrontmatter;
     this.shouldJumpToMovedContent = params.shouldJumpToMovedContent ?? true;
     // A same-note extract has one attachment folder for both ends, so there is nothing to relocate — and
     // `isAtProperAttachmentPath` would refuse every move anyway.
@@ -442,6 +461,43 @@ export class SplitComposer extends ComposerBase {
     } finally {
       disposeOperationProgressNotice(progressNotice);
     }
+  }
+
+  /**
+   * Moves the extracted heading's block metadata into the new note's properties (discussion #319).
+   *
+   * Only for a split that CREATES its note: merged into an existing note the heading stays a heading there, and
+   * its block still describes it. A smart cut & paste move is a move, not a new note, and is left alone too.
+   *
+   * @param content - The content to insert, frontmatter included.
+   * @returns The content, converted or as it was.
+   */
+  // eslint-disable-next-line @typescript-eslint/require-await -- Abstract base class requires Promise return type.
+  protected override async convertBlockMetadataToFrontmatter(content: string): Promise<string> {
+    if (!this.isNewTargetFile || this.smartCutAndPasteMoveKind !== undefined || this.sourceFile === this.targetFile) {
+      return content;
+    }
+
+    const shouldConvert = this.shouldConvertBlockMetadataToFrontmatter
+      ?? this.pluginSettingsComponent.settings.shouldConvertBlockMetadataToFrontmatterByDefault;
+    // Without `Advanced Metadata Cache` reading it the code block is not metadata at all, just text.
+    if (!shouldConvert || !checkIsBlockMetadataAvailable(this.app)) {
+      return content;
+    }
+
+    const result = convertOpeningBlockMetadataToFrontmatter(content);
+    if (result.kind === BlockMetadataConversionKind.Converted) {
+      return result.content;
+    }
+
+    if (result.kind === BlockMetadataConversionKind.Invalid) {
+      this.pluginNoticeComponent.showNotice(createFragment((f) => {
+        f.appendText('The ');
+        f.createEl('a', { href: BLOCK_METADATA_DOCS_URL, text: 'block metadata' });
+        f.appendText(' under the extracted heading does not hold a list of properties, so it was kept as it is.');
+      }));
+    }
+    return content;
   }
 
   // eslint-disable-next-line @typescript-eslint/require-await -- Abstract base class requires Promise return type.

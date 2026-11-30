@@ -95,6 +95,13 @@ vi.mock('../../ui/open-minimizable-modal.ts', () => ({
   })
 }));
 
+// Whether `Advanced Metadata Cache` reads block metadata is asked through the plugin registry, which has its own
+// suite; here it is answered per test (discussion #319).
+vi.mock('../../integrations/advanced-metadata-cache.ts', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../integrations/advanced-metadata-cache.ts')>()),
+  checkIsBlockMetadataAvailable: vi.fn().mockReturnValue(false)
+}));
+
 vi.mock('../../composers/composer-base.ts', () => ({
   getInsertModeFromEvent: vi.fn().mockReturnValue(InsertMode.Append)
 }));
@@ -243,6 +250,7 @@ interface MockPluginOptions {
   readonly shouldAskBeforeSplitting?: boolean;
   readonly shouldAskForTargetFolderWhenSplitting?: boolean;
   readonly shouldChooseFolderBeforeNameWhenSplitting?: boolean;
+  readonly shouldConvertBlockMetadataToFrontmatterByDefault?: boolean;
   readonly shouldSplitHeadingsAutomatically?: boolean;
 }
 
@@ -356,6 +364,7 @@ function createMockPluginSettingsComponent(options?: MockPluginOptions): PluginS
       shouldAskBeforeSplitting,
       shouldAskForTargetFolderWhenSplitting: options?.shouldAskForTargetFolderWhenSplitting ?? false,
       shouldChooseFolderBeforeNameWhenSplitting: options?.shouldChooseFolderBeforeNameWhenSplitting ?? false,
+      shouldConvertBlockMetadataToFrontmatterByDefault: options?.shouldConvertBlockMetadataToFrontmatterByDefault ?? false,
       shouldFixFootnotesByDefault: true,
       shouldIncludeFrontmatterWhenSplittingByDefault: false,
       shouldLockAllNotesWhenMarkingSelection: false,
@@ -829,6 +838,31 @@ describe('prepareForSplitFile', () => {
     await vi.advanceTimersByTimeAsync(0);
     await promise;
     expect(resourceLockComponent.unlockForPath).toHaveBeenCalledWith(sourceFile);
+  });
+
+  it('should say in the confirmation dialog that a new note takes the heading\'s block metadata as properties (discussion #319)', async () => {
+    const { checkIsBlockMetadataAvailable } = await import('../../integrations/advanced-metadata-cache.ts');
+    vi.mocked(checkIsBlockMetadataAvailable).mockReturnValue(true);
+    try {
+      const sourceFile = createMockSourceFile();
+      const editor = createMockEditor();
+      const resourceLockComponent = createMockResourceLockComponent();
+      const app = createMockApp();
+      const pluginSettingsComponent = createMockPluginSettingsComponent({
+        shouldAskBeforeSplitting: true,
+        shouldConvertBlockMetadataToFrontmatterByDefault: true
+      });
+      mockSelectItem.mockResolvedValueOnce({ isNewTargetFile: true, targetFile: mockTargetFile });
+
+      const promise = prepareForSplitFile({ app, editor, heading: 'Heading', pluginNoticeComponent, pluginSettingsComponent, resourceLockComponent, shouldSkipModal: true, sourceFile });
+      await vi.advanceTimersByTimeAsync(0);
+      await vi.advanceTimersByTimeAsync(0);
+      await promise;
+      // Asked at the dialog, because only a note this split creates takes the block.
+      expect(checkIsBlockMetadataAvailable).toHaveBeenCalledWith(app);
+    } finally {
+      vi.mocked(checkIsBlockMetadataAvailable).mockReturnValue(false);
+    }
   });
 
   it('should lock the target note while the confirmation dialog is open and unlock both notes afterwards', async () => {

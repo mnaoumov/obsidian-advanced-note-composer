@@ -36,6 +36,10 @@ import type {
 import { getInsertModeFromEvent } from '../../composers/composer-base.ts';
 import { InsertMode } from '../../composers/insert-mode.ts';
 import { extractHeading } from '../../headings/headings.ts';
+import {
+  BLOCK_METADATA_DOCS_URL,
+  checkIsBlockMetadataAvailable
+} from '../../integrations/advanced-metadata-cache.ts';
 import { toEnumValue } from '../../settings/enum-value.ts';
 import {
   CommandCategory,
@@ -98,6 +102,7 @@ interface BuildSplitConfirmContentParams {
   readonly app: App;
   readonly editor: Editor;
   readonly fragment: DocumentFragment;
+  readonly shouldConvertBlockMetadataToFrontmatter: boolean;
   readonly sourceFile: TFile;
   readonly targetFile: TFile;
 }
@@ -107,7 +112,9 @@ interface ConfirmSplitParams {
   readonly app: App;
   readonly canSwitchToSmartCut: boolean;
   readonly editor: Editor;
+  readonly isNewTargetFile: boolean;
   readonly resourceLockComponent: ResourceLockComponent;
+  readonly shouldConvertBlockMetadataToFrontmatter: boolean;
   readonly sourceFile: TFile;
   readonly targetFile: TFile;
 }
@@ -244,6 +251,7 @@ interface PrepareForSplitFileResult {
   readonly selectedText: string;
   readonly shouldAllowOnlyCurrentFolder: boolean;
   readonly shouldAllowSplitIntoUnresolvedPath: boolean;
+  readonly shouldConvertBlockMetadataToFrontmatter: boolean;
   readonly shouldFixFootnotes: boolean;
   readonly shouldIncludeFrontmatter: boolean;
   readonly shouldMergeHeadings: boolean;
@@ -449,6 +457,7 @@ interface SplitFileModalSplitResult {
   readonly item: Item | null;
   readonly shouldAllowOnlyCurrentFolder: boolean;
   readonly shouldAllowSplitIntoUnresolvedPath: boolean;
+  readonly shouldConvertBlockMetadataToFrontmatter: boolean;
   readonly shouldFixFootnotes: boolean;
   readonly shouldIncludeFrontmatter: boolean;
   readonly shouldMergeHeadings: boolean;
@@ -506,6 +515,7 @@ class SplitFileModal extends SuggestModalBase {
   private nameRequiredHintEl?: HTMLElement;
   private readonly promiseResolve: PromiseResolve<null | SplitFileModalPickerResult>;
   private shouldAllowSplitIntoUnresolvedPath: boolean;
+  private shouldConvertBlockMetadataToFrontmatter: boolean;
   private shouldFixFootnotes: boolean;
   private shouldIncludeFrontmatter: boolean;
   private shouldMergeHeadings: boolean;
@@ -532,6 +542,7 @@ class SplitFileModal extends SuggestModalBase {
     this.shouldFixFootnotes = this.pluginSettingsComponent.settings.shouldFixFootnotesByDefault;
     this.shouldMergeHeadings = this.pluginSettingsComponent.settings.shouldMergeHeadingsByDefault;
     this.shouldAllowSplitIntoUnresolvedPath = this.pluginSettingsComponent.settings.shouldAllowSplitIntoUnresolvedPathByDefault;
+    this.shouldConvertBlockMetadataToFrontmatter = this.pluginSettingsComponent.settings.shouldConvertBlockMetadataToFrontmatterByDefault;
     this.frontmatterMergeStrategy = this.pluginSettingsComponent.settings.defaultFrontmatterMergeStrategy;
     this.splitTargetMode = resolveInitialSplitTargetMode({
       canMergeIntoExistingNote: this.canMergeIntoExistingNote,
@@ -654,6 +665,7 @@ class SplitFileModal extends SuggestModalBase {
       item,
       shouldAllowOnlyCurrentFolder: this.shouldAllowOnlyCurrentFolder,
       shouldAllowSplitIntoUnresolvedPath: this.shouldAllowSplitIntoUnresolvedPath,
+      shouldConvertBlockMetadataToFrontmatter: this.shouldConvertBlockMetadataToFrontmatter,
       shouldFixFootnotes: this.shouldFixFootnotes,
       shouldIncludeFrontmatter: this.shouldIncludeFrontmatter,
       shouldMergeHeadings: this.shouldMergeHeadings,
@@ -858,6 +870,24 @@ class SplitFileModal extends SuggestModalBase {
         dropdownComponent.setValue(this.frontmatterMergeStrategy);
       },
       purpose: 'Frontmatter merge strategy'
+    });
+
+    // Offered only while `Advanced Metadata Cache` reads block metadata (discussion #319): without it the code
+    // block is plain text, not metadata, and there is nothing to convert.
+    const isBlockMetadataAvailable = checkIsBlockMetadataAvailable(this.app);
+    builder.addCheckbox({
+      checkIsAvailable: () => isBlockMetadataAvailable,
+      key: '8',
+      modifiers: ['Alt'],
+      onChange: (isChecked: boolean) => {
+        this.shouldConvertBlockMetadataToFrontmatter = isChecked;
+      },
+      onInit: (checkboxEl) => {
+        checkboxEl.checked = isBlockMetadataAvailable && this.shouldConvertBlockMetadataToFrontmatter;
+      },
+      purpose: isBlockMetadataAvailable
+        ? 'Convert block metadata to properties'
+        : 'Convert block metadata to properties (needs Advanced Metadata Cache with its Block metadata module on)'
     });
 
     builder.build(this, { shouldShowInstructions: this.pluginSettingsComponent.settings.shouldShowModalInstructions });
@@ -1250,6 +1280,7 @@ export async function prepareForSplitFile(params: PrepareForSplitFileParams): Pr
       selectedText,
       shouldAllowOnlyCurrentFolder: splitFileModalResult.shouldAllowOnlyCurrentFolder,
       shouldAllowSplitIntoUnresolvedPath: splitFileModalResult.shouldAllowSplitIntoUnresolvedPath,
+      shouldConvertBlockMetadataToFrontmatter: splitFileModalResult.shouldConvertBlockMetadataToFrontmatter,
       shouldFixFootnotes: splitFileModalResult.shouldFixFootnotes,
       shouldIncludeFrontmatter: splitFileModalResult.shouldIncludeFrontmatter,
       shouldMergeHeadings: splitFileModalResult.shouldMergeHeadings,
@@ -1273,7 +1304,9 @@ export async function prepareForSplitFile(params: PrepareForSplitFileParams): Pr
       app: params.app,
       canSwitchToSmartCut,
       editor: params.editor,
+      isNewTargetFile: prepareForSplitFileResult.isNewTargetFile,
       resourceLockComponent: params.resourceLockComponent,
+      shouldConvertBlockMetadataToFrontmatter: prepareForSplitFileResult.shouldConvertBlockMetadataToFrontmatter,
       sourceFile: params.sourceFile,
       targetFile: prepareForSplitFileResult.targetFile
     });
@@ -1335,6 +1368,7 @@ async function buildSplitConfirmContent(params: BuildSplitConfirmContentParams):
     app,
     editor,
     fragment,
+    shouldConvertBlockMetadataToFrontmatter,
     sourceFile,
     targetFile
   } = params;
@@ -1355,6 +1389,15 @@ async function buildSplitConfirmContent(params: BuildSplitConfirmContentParams):
   fragment.append(await renderInternalLink({ app, pathOrAbstractFile: targetFile }));
   fragment.createEl('br');
   fragment.createEl('br');
+  if (shouldConvertBlockMetadataToFrontmatter) {
+    fragment.appendText('The ');
+    fragment.createEl('a', { href: BLOCK_METADATA_DOCS_URL, text: 'block metadata' });
+    fragment.appendText(' right under the extracted heading will become the properties of ');
+    appendCodeBlock(fragment, 'Target');
+    fragment.appendText('.');
+    fragment.createEl('br');
+    fragment.createEl('br');
+  }
   fragment.createEl('h2', { text: 'Source content to split' });
   const selectedText = getSelections(editor).map((selection) => editor.cm.state.sliceDoc(selection.startOffset, selection.endOffset))
     .join('\n');
@@ -1386,6 +1429,7 @@ function buildSynthesizedSplitFileModalResult(params: PrepareForSplitFileParams,
     item: null,
     shouldAllowOnlyCurrentFolder: params.shouldAllowOnlyCurrentFolderOverride ?? settings.shouldAllowOnlyCurrentFolderByDefault,
     shouldAllowSplitIntoUnresolvedPath: settings.shouldAllowSplitIntoUnresolvedPathByDefault,
+    shouldConvertBlockMetadataToFrontmatter: settings.shouldConvertBlockMetadataToFrontmatterByDefault,
     shouldFixFootnotes: settings.shouldFixFootnotesByDefault,
     shouldIncludeFrontmatter: settings.shouldIncludeFrontmatterWhenSplittingByDefault,
     shouldMergeHeadings: settings.shouldMergeHeadingsByDefault,
@@ -1401,11 +1445,21 @@ async function confirmSplit(params: ConfirmSplitParams): Promise<ConfirmDialogMo
   using _targetLock = params.resourceLockComponent.lockForPath({ abortController: params.abortController, operationName: 'Split note', pathOrFile: params.targetFile });
 
   const { app, editor, sourceFile, targetFile } = params;
+  const isBlockMetadataConverted = params.isNewTargetFile && params.shouldConvertBlockMetadataToFrontmatter && checkIsBlockMetadataAvailable(app);
   return await new Promise<ConfirmDialogModalResult>((promiseResolve) => {
     openConfirmDialogModal(
       new ConfirmDialogModal({
         app,
-        buildContent: (fragment): Promise<void> => buildSplitConfirmContent({ app, editor, fragment, sourceFile, targetFile }),
+        buildContent: (fragment): Promise<void> =>
+          buildSplitConfirmContent({
+            app,
+            editor,
+            fragment,
+            // Said only where it applies: a split into an existing note keeps the block (discussion #319).
+            shouldConvertBlockMetadataToFrontmatter: isBlockMetadataConverted,
+            sourceFile,
+            targetFile
+          }),
         // Always available: every split has a picker, even the heading-driven flows that skipped it on the
         // first pass (issue #205).
         canReselectTarget: true,
