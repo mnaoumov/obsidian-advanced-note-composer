@@ -39,7 +39,6 @@
     "version": "jiti scripts/version.ts"
   },
   "overrides": {
-    "@mnaoumov/obsidian-lib": "$@mnaoumov/obsidian-lib",
     "@microsoft/eslint-plugin-sdl": {
       "eslint-plugin-n": "^17.24.0"
     },
