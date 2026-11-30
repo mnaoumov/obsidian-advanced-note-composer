@@ -45,7 +45,7 @@ A note merged back under a heading often carries properties that describe that s
 ## Example
 ```advanced-metadata-cache
 status: done
-related: "[[Other note]]"
+priority: high
 ```
 
 Merged text...
