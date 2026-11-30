@@ -88,7 +88,7 @@ The persistent notice also has a **Swap with selection** button. Instead of movi
 
 ## Move to top / bottom hotkeys
 
-`Move marked selection to top of file` and `... to bottom of file` ship with **no default hotkey**. The block below binds `Alt+Shift+Up` to the "move to top" command. Manual equivalent: assign a hotkey in **Settings → Hotkeys**.
+`Move marked selection to top of file` and `... to bottom of file` ship with **no default hotkey**. The block below binds `Alt+Shift+Up` to the `Move marked selection to top of file` command. Manual equivalent: assign a hotkey in **Settings → Hotkeys**.
 
 ```code-button
 ---
