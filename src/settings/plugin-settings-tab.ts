@@ -1833,6 +1833,30 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
               }),
               this.settingEx({
                 desc: createFragment((f) => {
+                  f.appendText('When a split or extract creates a note from a heading, whether the ');
+                  f.createEl('a', { href: BLOCK_METADATA_DOCS_URL, text: 'block metadata' });
+                  f.appendText(' code block right under that heading becomes the new note\'s properties, instead of staying under the heading.');
+                  f.createEl('br');
+                  f.appendText('Only that one block moves: a block under a sub-heading or after a paragraph stays where it is. A split into an existing note keeps the block, since the heading stays a heading there.');
+                  f.createEl('br');
+                  f.appendText('Needs ');
+                  appendCodeBlock(f.createEl('a', { href: 'https://github.com/mnaoumov/obsidian-advanced-metadata-cache' }), 'Advanced Metadata Cache');
+                  f.appendText(' with its ');
+                  appendCodeBlock(f, 'Block metadata');
+                  f.appendText(' module on. This is the default of the picker\'s ');
+                  appendCodeBlock(f, 'Convert block metadata to properties');
+                  f.appendText(' checkbox, and what the splits that skip the picker use.');
+                }),
+                disabled: () => !checkIsBlockMetadataAvailable(this.app),
+                name: 'Should convert block metadata to properties by default',
+                render: (setting) => {
+                  setting.addToggle((toggle) => {
+                    this.bind({ propertyName: 'shouldConvertBlockMetadataToFrontmatterByDefault', valueComponent: toggle });
+                  });
+                }
+              }),
+              this.settingEx({
+                desc: createFragment((f) => {
                   f.appendText('When the extracted selection lies entirely inside the note\'s properties, extract it as ');
                   f.appendText('properties: they are merged into the destination note\'s own properties through the ');
                   appendCodeBlock(f, 'Frontmatter merge strategy');

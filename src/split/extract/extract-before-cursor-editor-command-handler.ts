@@ -100,6 +100,7 @@ export class ExtractBeforeCursorEditorCommandHandler extends EditorCommandHandle
       pluginSettingsComponent: this.pluginSettingsComponent,
       resourceLockComponent: this.resourceLockComponent,
       selectedText: result.selectedText,
+      shouldConvertBlockMetadataToFrontmatter: result.shouldConvertBlockMetadataToFrontmatter,
       shouldFixFootnotes: result.shouldFixFootnotes,
       shouldIncludeFrontmatter: result.shouldIncludeFrontmatter,
       shouldMergeHeadings: result.shouldMergeHeadings,

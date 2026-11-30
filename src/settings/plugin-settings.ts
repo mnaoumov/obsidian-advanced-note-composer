@@ -849,6 +849,15 @@ export class PluginSettings {
    * it writes to the repository's history.
    */
   public shouldCommitBulkOperations = false;
+
+  /**
+   * Seeds the split picker's `Convert block metadata to properties` checkbox (discussion #319), and is what the
+   * splits that skip the picker read: the `Advanced Metadata Cache` block metadata right under the extracted
+   * heading becomes the new note's properties. Read only while that plugin's `Block metadata` module is on, and
+   * only for a split that creates its note. Off by default, so no vault changes.
+   */
+  public shouldConvertBlockMetadataToFrontmatterByDefault = false;
+
   public shouldConvertFoldersToHeadingsWhenMergingFolder = false;
 
   /**

@@ -440,6 +440,7 @@ describe('PluginSettingsTab', () => {
     expect(containers.get('Frontmatter properties')).toEqual([
       'Frontmatter merge strategy',
       'Should include frontmatter when splitting',
+      'Should convert block metadata to properties by default',
       'Should extract a properties selection as properties'
     ]);
   });
@@ -862,6 +863,11 @@ describe('shouldConvertSourceFrontmatterToBlockMetadataByDefault', () => {
   it('should disable the row while Advanced Metadata Cache does not publish block metadata', async () => {
     const tab = await createSettingsTab();
     expect(isRowDisabled(tab, 'Should convert source properties to block metadata by default')).toBe(true);
+  });
+
+  it('should disable the split row while Advanced Metadata Cache does not publish block metadata', async () => {
+    const tab = await createSettingsTab();
+    expect(isRowDisabled(tab, 'Should convert block metadata to properties by default')).toBe(true);
   });
 });
 

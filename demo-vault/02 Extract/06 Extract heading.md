@@ -58,6 +58,26 @@ This affects the **editor's right-click menu only**. All three stay in the comma
 
 Two related rules are unchanged: `Split note by headings - H<n>` (and its `content` variant) is offered whenever the cursor or selection sits anywhere inside a heading of that level, and `Extract this heading...` — with nothing selected — works from anywhere inside a heading's section rather than only from the heading line. `Split heading recursively...` resolves its heading the same way.
 
+## Turn the heading's block metadata into properties
+
+With [Advanced Metadata Cache](https://github.com/mnaoumov/obsidian-advanced-metadata-cache) installed and its `Block metadata` module on, a heading can carry its own properties in a [block metadata](https://mnaoumov.dev/obsidian-advanced-metadata-cache/guides/block-metadata/) code block right under it. Once that heading becomes a note of its own, the note is what the block described, so the picker's `Convert block metadata to properties` checkbox (`Alt+8`) makes the block the new note's properties instead of keeping it under the heading:
+
+````markdown
+## Example
+```advanced-metadata-cache
+status: done
+related: "[[Other note]]"
+```
+
+Text...
+````
+
+becomes a note whose properties are `status: done` and `related: "[[Other note]]"`, with the heading and its text below them. Only the block right under the extracted heading moves (with only blank lines between). A block under a sub-heading, or after a paragraph, still describes something that stays a block of the new note, so it stays. `Extract this heading's content...` converts the block its content starts with, since that content is what the heading described.
+
+The block moves only when the split creates its note. A split into an existing note keeps it, because the heading stays a heading there. A block whose YAML does not hold a list of properties is kept as it is, and a notice says so. The properties go through the same frontmatter merge as anything else the split brings, so a quoted `[[link]]` stays a link.
+
+**Should convert block metadata to properties by default** (under `Frontmatter`, `Frontmatter properties`, off by default) sets the checkbox, and is what the splits that skip the picker use: `Should split headings automatically`, `Split note by headings - H<n>` and the recursive splits, where each note created takes its own heading's block. Without `Advanced Metadata Cache`, or with its module off, both are disabled. This is the reverse of the merge picker's `Convert source properties to block metadata` (see [01 Merge file](<../01 Merge/01 Merge file.md>)).
+
 ## Ideas worth their own note
 
 This whole section - heading and body - becomes a separate note. Put your cursor right here, on this body line, and the extraction still grabs the entire section. The heading text becomes the new note's title, so invalid characters and slashes matter here (see [28 Invalid titles](<../09 Titles, links and frontmatter/28 Invalid titles.md>) and [29 Treat title as path](<../09 Titles, links and frontmatter/29 Treat title as path.md>)).

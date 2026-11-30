@@ -97,6 +97,7 @@ export class ExtractCurrentSelectionEditorCommandHandler extends ActiveEditorCom
       pluginSettingsComponent: this.pluginSettingsComponent,
       resourceLockComponent: this.resourceLockComponent,
       selectedText: result.selectedText,
+      shouldConvertBlockMetadataToFrontmatter: result.shouldConvertBlockMetadataToFrontmatter,
       shouldFixFootnotes: result.shouldFixFootnotes,
       shouldIncludeFrontmatter: result.shouldIncludeFrontmatter,
       shouldMergeHeadings: result.shouldMergeHeadings,
