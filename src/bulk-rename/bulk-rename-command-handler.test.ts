@@ -96,18 +96,21 @@ describe('BulkRenameCommandHandler', () => {
     expect(handler.shouldAddToAbstractFilesMenu(castTo<AbstractFileCommandHandlerShouldAddToAbstractFilesMenuParams>({ abstractFiles: [] }))).toBe(true);
     expect(handler.shouldAddToCommandPalette()).toBe(false);
     expect(handler.canExecute()).toBe(false);
-    expect(handler.shouldAddCommandToSubmenu()).toBe(true);
   });
 
-  it('should keep a submenu answer the registering menu surface forced off, and use the setting when it set none', async () => {
+  it('should keep a submenu answer the registering menu surface forced off or on, and fall back to the library default when it set none', async () => {
     initApp({ 'a.md': '' });
     const forcedOff = createHandler(null).handler;
     await registerCommandHandlerStub({ handler: forcedOff, shouldAddCommandToSubmenu: false });
     expect(forcedOff.shouldAddCommandToSubmenu()).toBe(false);
 
+    const forcedOn = createHandler(null).handler;
+    await registerCommandHandlerStub({ handler: forcedOn, shouldAddCommandToSubmenu: true });
+    expect(forcedOn.shouldAddCommandToSubmenu()).toBe(true);
+
     const unset = createHandler(null).handler;
     await registerCommandHandlerStub({ handler: unset });
-    expect(unset.shouldAddCommandToSubmenu()).toBe(true);
+    expect(unset.shouldAddCommandToSubmenu()).toBe(false);
   });
 
   it('should be offered when one selected item can be renamed, never for the vault root alone', () => {
@@ -274,7 +277,6 @@ function createHandler(options: null | Partial<BulkRenameRequest>, settingsOverr
       settings: strictProxy<PluginSettings>({
         folderNoteLocation: FolderNoteLocation.InsideFolder,
         folderNoteNameTemplate: '{{folderName}}',
-        shouldAddCommandsToSubmenu: true,
         shouldBlockCommandOnPath: () => false,
         shouldBlockVaultDuringOperations: false,
         shouldShowOperationNotices: true,

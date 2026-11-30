@@ -33,7 +33,6 @@ const VIEWPORT_MENU_SOURCE = 'gutter';
 
 interface CreateHandlerParams {
   readonly canSelect?: boolean;
-  readonly shouldAddCommandsToSubmenu?: boolean;
   readonly shouldBlockCommandOnPath?: boolean;
 }
 
@@ -75,7 +74,6 @@ function createEditor(): Editor {
 function createHandler(params: CreateHandlerParams = {}): TestableHandler {
   const settings = strictProxy<PluginSettings>({
     commandMenuPlacement: vi.fn().mockReturnValue(CommandMenuPlacement.EditorMenu),
-    shouldAddCommandsToSubmenu: params.shouldAddCommandsToSubmenu ?? true,
     shouldBlockCommandOnPath: vi.fn().mockReturnValue(params.shouldBlockCommandOnPath ?? false)
   });
   const handler = new TestSelectEditorCommandHandler(
@@ -95,7 +93,6 @@ describe('SelectEditorCommandHandlerBase', () => {
   it('asks the command filter under the Select category', () => {
     const settings = strictProxy<PluginSettings>({
       commandMenuPlacement: vi.fn(),
-      shouldAddCommandsToSubmenu: true,
       shouldBlockCommandOnPath: vi.fn().mockReturnValue(false)
     });
     const handler = castTo<TestableHandler>(
@@ -124,11 +121,6 @@ describe('SelectEditorCommandHandlerBase', () => {
   it('is unavailable with no file in context', () => {
     // A missing file is never blocked by the path filter, so availability is still the subclass's call.
     expect(createHandler({ canSelect: false }).canExecuteEditor(createEditor(), createContext(null))).toBe(false);
-  });
-
-  it('follows the submenu setting', () => {
-    expect(createHandler({ shouldAddCommandsToSubmenu: true }).shouldAddCommandToSubmenu()).toBe(true);
-    expect(createHandler({ shouldAddCommandsToSubmenu: false }).shouldAddCommandToSubmenu()).toBe(false);
   });
 
   /*

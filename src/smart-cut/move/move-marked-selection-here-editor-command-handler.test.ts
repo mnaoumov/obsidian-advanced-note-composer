@@ -111,7 +111,6 @@ interface CreateMockParamsOptions {
   readonly isAdvanced?: boolean;
   readonly isPathIgnored?: boolean;
   readonly moveSelectionBuffer?: MoveSelectionBuffer;
-  readonly shouldAddCommandsToSubmenu?: boolean;
   readonly shouldApplyTextAfterExtractionToSameFile?: boolean;
   readonly shouldBlockCommandOnPath?: boolean;
   readonly textAfterExtractionMode?: TextAfterExtractionMode;
@@ -189,7 +188,6 @@ function createMockParams(options: CreateMockParamsOptions = {}): HandlerParams 
         commandMenuPlacement: vi.fn().mockReturnValue(CommandMenuPlacement.EditorMenu),
         defaultFrontmatterMergeStrategy: FrontmatterMergeStrategy.MergeAndPreferNewValues,
         isPathIgnored: vi.fn().mockReturnValue(options.isPathIgnored ?? false),
-        shouldAddCommandsToSubmenu: options.shouldAddCommandsToSubmenu ?? true,
         shouldApplyTextAfterExtractionToSameFile: options.shouldApplyTextAfterExtractionToSameFile ?? false,
         shouldBlockCommandOnPath: vi.fn().mockReturnValue(options.shouldBlockCommandOnPath ?? false),
         shouldFixFootnotesByDefault: true,
@@ -538,11 +536,6 @@ describe('MoveMarkedSelectionHereEditorCommandHandler', () => {
   it('should add to the editor menu', () => {
     const handler = toTestable(new MoveMarkedSelectionHereEditorCommandHandler(createMockParams()));
     expect(handler.shouldAddToEditorMenu()).toBe(true);
-  });
-
-  it('should reflect the submenu setting', () => {
-    expect(toTestable(new MoveMarkedSelectionHereEditorCommandHandler(createMockParams({ shouldAddCommandsToSubmenu: true }))).shouldAddCommandToSubmenu()).toBe(true);
-    expect(toTestable(new MoveMarkedSelectionHereEditorCommandHandler(createMockParams({ shouldAddCommandsToSubmenu: false }))).shouldAddCommandToSubmenu()).toBe(false);
   });
 });
 

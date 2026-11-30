@@ -95,7 +95,7 @@ function createMockFile(path = 'test/note.md'): TFile {
   return strictProxy<TFile>({ basename: 'note', path });
 }
 
-function createMockParams(shouldAddCommandsToSubmenu = true, shouldBlockCommandOnPath = false): ConstructorParameters<typeof SplitNoteByHorizontalRulesEditorCommandHandler>[0] {
+function createMockParams(shouldBlockCommandOnPath = false): ConstructorParameters<typeof SplitNoteByHorizontalRulesEditorCommandHandler>[0] {
   return {
     app: strictProxy<App>({
       metadataCache: strictProxy<MetadataCache>({
@@ -110,7 +110,6 @@ function createMockParams(shouldAddCommandsToSubmenu = true, shouldBlockCommandO
     pluginSettingsComponent: strictProxy<PluginSettingsComponent>({
       settings: strictProxy<PluginSettings>({
         commandMenuPlacement: vi.fn().mockReturnValue(CommandMenuPlacement.EditorMenu),
-        shouldAddCommandsToSubmenu,
         shouldBlockCommandOnPath: vi.fn().mockReturnValue(shouldBlockCommandOnPath),
         shouldBlockVaultDuringOperations: false,
         shouldShowOperationNotices: true
@@ -184,7 +183,7 @@ describe('SplitNoteByHorizontalRulesEditorCommandHandler', () => {
   });
 
   it('should not be offered where the command is blocked', () => {
-    const params = createMockParams(true, true);
+    const params = createMockParams(true);
     const handler = toTestable(new SplitNoteByHorizontalRulesEditorCommandHandler(params));
     vi.mocked(params.app.metadataCache.getFileCache).mockReturnValue(CACHE);
     expect(handler.canExecuteEditor(createMockEditor(), strictProxy<MarkdownFileInfo>({ file: createMockFile() }))).toBe(false);
@@ -266,10 +265,8 @@ describe('SplitNoteByHorizontalRulesEditorCommandHandler', () => {
     expect(mockPrepareForSplitFile).toHaveBeenCalledWith(expect.objectContaining({ heading: 'note 2' }));
   });
 
-  it('should follow the submenu and menu placement settings', () => {
-    const handler = toTestable(new SplitNoteByHorizontalRulesEditorCommandHandler(createMockParams(true)));
-    expect(handler.shouldAddCommandToSubmenu()).toBe(true);
-    expect(toTestable(new SplitNoteByHorizontalRulesEditorCommandHandler(createMockParams(false))).shouldAddCommandToSubmenu()).toBe(false);
+  it('should follow the menu placement settings', () => {
+    const handler = toTestable(new SplitNoteByHorizontalRulesEditorCommandHandler(createMockParams()));
     expect(handler.shouldAddToEditorMenu(createMockEditor(), strictProxy<MarkdownFileInfo>({ file: createMockFile() }))).toBe(true);
     expect(handler.shouldAddToViewportMenu(strictProxy<MarkdownView>({}), 'source', 'gutter')).toBe(false);
   });

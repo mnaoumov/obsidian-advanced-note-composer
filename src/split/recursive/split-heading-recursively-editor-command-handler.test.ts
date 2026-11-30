@@ -241,7 +241,6 @@ function createMockParams(options?: MockParamsOptions): SplitHeadingRecursivelyE
         commandMenuPlacement: vi.fn().mockReturnValue(CommandMenuPlacement.EditorMenu),
         isPathIgnored: vi.fn().mockReturnValue(options?.isPathIgnored ?? false),
         reorderedFolderNameTemplate: '{{index}}. {{safeFolderName}}',
-        shouldAddCommandsToSubmenu: true,
         shouldAskBeforeSplitting: options?.shouldAskBeforeSplitting ?? false,
         shouldBlockCommandOnPath: vi.fn().mockReturnValue(options?.shouldBlockCommandOnPath ?? false),
         shouldBlockVaultDuringOperations: false,

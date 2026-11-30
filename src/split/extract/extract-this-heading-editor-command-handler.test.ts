@@ -100,7 +100,6 @@ function createMockFile(): TFile {
 
 function createMockParams(
   isPathIgnored = false,
-  shouldAddCommandsToSubmenu = true,
   shouldBlockCommandOnPath = false,
   shouldSplitHeadingsAutomatically = false
 ): HandlerParams {
@@ -116,7 +115,6 @@ function createMockParams(
       settings: strictProxy<PluginSettings>({
         commandMenuPlacement: vi.fn().mockReturnValue(CommandMenuPlacement.EditorMenu),
         isPathIgnored: vi.fn().mockReturnValue(isPathIgnored),
-        shouldAddCommandsToSubmenu,
         shouldBlockCommandOnPath: vi.fn().mockReturnValue(shouldBlockCommandOnPath),
         shouldSplitHeadingsAutomatically
       })
@@ -198,7 +196,7 @@ describe('ExtractThisHeadingEditorCommandHandler', () => {
   });
 
   it('should return false from canExecuteEditor when the command is blocked on the path', () => {
-    const params = createMockParams(false, true, true);
+    const params = createMockParams(false, true);
     const handler = toTestable(new ExtractThisHeadingEditorCommandHandler(params));
     const editor = createMockEditor();
     const context = createMockContext(createMockFile());
@@ -312,7 +310,7 @@ describe('ExtractThisHeadingEditorCommandHandler', () => {
   });
 
   it('should skip the target picker and name the note after the heading when splitting headings automatically', async () => {
-    const params = createMockParams(false, true, false, true);
+    const params = createMockParams(false, false, true);
     const handler = toTestable(new ExtractThisHeadingEditorCommandHandler(params));
     const editor = createMockEditor();
     const context = createMockContext(createMockFile());
@@ -334,7 +332,7 @@ describe('ExtractThisHeadingEditorCommandHandler', () => {
   });
 
   it('should keep the target picker when splitting headings automatically is disabled', async () => {
-    const params = createMockParams(false, true, false, false);
+    const params = createMockParams(false, false, false);
     const handler = toTestable(new ExtractThisHeadingEditorCommandHandler(params));
     const editor = createMockEditor();
     const context = createMockContext(createMockFile());
@@ -384,18 +382,6 @@ describe('ExtractThisHeadingEditorCommandHandler', () => {
     });
 
     expect(handler.canExecuteEditor(editor, context)).toBe(true);
-  });
-
-  it('should return shouldAddCommandsToSubmenu setting value', () => {
-    const params = createMockParams(false, true);
-    const handler = toTestable(new ExtractThisHeadingEditorCommandHandler(params));
-    expect(handler.shouldAddCommandToSubmenu()).toBe(true);
-  });
-
-  it('should return false from shouldAddCommandToSubmenu when setting is false', () => {
-    const params = createMockParams(false, false);
-    const handler = toTestable(new ExtractThisHeadingEditorCommandHandler(params));
-    expect(handler.shouldAddCommandToSubmenu()).toBe(false);
   });
 });
 

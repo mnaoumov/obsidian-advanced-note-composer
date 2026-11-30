@@ -31,8 +31,6 @@ interface CleaningSettings {
   // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Test setup and callbacks reassign this shared fixture state.
   defaultSplitTargetMode: string;
   // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Test setup and callbacks reassign this shared fixture state.
-  shouldAddCommandsToSubmenu: boolean;
-  // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Test setup and callbacks reassign this shared fixture state.
   shouldAskBeforeSplitting: boolean;
   // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Test setup and callbacks reassign this shared fixture state.
   shouldAskForTargetFolderWhenSplitting: boolean;
@@ -54,6 +52,15 @@ interface ComponentTreeNode {
   readonly _children?: ComponentTreeNode[];
   readonly editAndSave?: unknown;
   readonly settings?: CleaningSettings;
+}
+
+interface LibraryRecordCarrier {
+  readonly pluginSettingsComponent?: LibraryRecordSettingsComponent;
+}
+
+interface LibraryRecordSettingsComponent {
+  readonly getLibraryRecordValue: (key: string) => unknown;
+  readonly setLibraryRecordValue: (key: string, value: unknown) => Promise<void>;
 }
 
 interface MenuItemLike {
@@ -85,15 +92,20 @@ describe('clean the typed name of a created empty note (issue #283)', () => {
         const MENU_ITEM_TITLE = 'Create empty note in folder...';
 
         const settingsComponent = findSettingsComponent();
+        const libraryRecordComponent = (app.plugins.getPlugin(pluginId) as LibraryRecordCarrier | null)?.pluginSettingsComponent;
+        if (!libraryRecordComponent) {
+          throw new Error('Plugin settings component was not found.');
+        }
+        const originalCommandSwitches = libraryRecordComponent.getLibraryRecordValue('commandSwitches');
         const original = {
-          shouldAddCommandsToSubmenu: settingsComponent.settings.shouldAddCommandsToSubmenu,
           shouldSplitIntoFolder: settingsComponent.settings.shouldSplitIntoFolder,
           shouldTitleCaseCreatedNoteName: settingsComponent.settings.shouldTitleCaseCreatedNoteName,
           splitTemplate: settingsComponent.settings.splitTemplate
         };
         try {
+          // Flat menu items (no submenu) so the command's item is directly in `menu.items`.
+          await libraryRecordComponent.setLibraryRecordValue('commandSwitches', { ...(originalCommandSwitches as object | undefined), shouldAddCommandsToSubmenu: false });
           await settingsComponent.editAndSave((settings) => {
-            settings.shouldAddCommandsToSubmenu = false;
             settings.shouldSplitIntoFolder = false;
             settings.shouldTitleCaseCreatedNoteName = true;
             settings.splitTemplate = '';
@@ -146,8 +158,8 @@ describe('clean the typed name of a created empty note (issue #283)', () => {
 
           return { createdPaths, expectedPath: EXPECTED_PATH };
         } finally {
+          await libraryRecordComponent.setLibraryRecordValue('commandSwitches', originalCommandSwitches);
           await settingsComponent.editAndSave((settings) => {
-            settings.shouldAddCommandsToSubmenu = original.shouldAddCommandsToSubmenu;
             settings.shouldSplitIntoFolder = original.shouldSplitIntoFolder;
             settings.shouldTitleCaseCreatedNoteName = original.shouldTitleCaseCreatedNoteName;
             settings.splitTemplate = original.splitTemplate;

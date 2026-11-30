@@ -85,7 +85,6 @@ function createMockFile(): TFile {
 
 function createMockParams(
   isPathIgnored = false,
-  shouldAddCommandsToSubmenu = true,
   shouldBlockCommandOnPath = false,
   splitTemplate = ''
 ): HandlerParams {
@@ -99,7 +98,6 @@ function createMockParams(
       settings: strictProxy<PluginSettings>({
         commandMenuPlacement: vi.fn().mockReturnValue(CommandMenuPlacement.EditorMenu),
         isPathIgnored: vi.fn().mockReturnValue(isPathIgnored),
-        shouldAddCommandsToSubmenu,
         shouldBlockCommandOnPath: vi.fn().mockReturnValue(shouldBlockCommandOnPath),
         splitTemplate
       })
@@ -224,7 +222,7 @@ describe('CreateEmptyNoteAtCursorEditorCommandHandler', () => {
   });
 
   it('should name the configured split template as the created note\'s template (issue #244)', async () => {
-    const params = createMockParams(false, true, false, '# {{newTitle}}\n\n{{content}}');
+    const params = createMockParams(false, false, '# {{newTitle}}\n\n{{content}}');
     const handler = toTestable(new CreateEmptyNoteAtCursorEditorCommandHandler(params));
     const targetFile = createMockFile();
 
@@ -270,23 +268,13 @@ describe('CreateEmptyNoteAtCursorEditorCommandHandler', () => {
     expect(handler.canExecuteEditor(createMockEditor(true), createMockContext(createMockFile()))).toBe(true);
   });
 
-  it('should return shouldAddCommandsToSubmenu setting value', () => {
-    const handler = toTestable(new CreateEmptyNoteAtCursorEditorCommandHandler(createMockParams(false, true)));
-    expect(handler.shouldAddCommandToSubmenu()).toBe(true);
-  });
-
-  it('should return false from shouldAddCommandToSubmenu when setting is false', () => {
-    const handler = toTestable(new CreateEmptyNoteAtCursorEditorCommandHandler(createMockParams(false, false)));
-    expect(handler.shouldAddCommandToSubmenu()).toBe(false);
-  });
-
   it('should block canExecuteEditor when the command is blocked on the path', () => {
-    const handler = toTestable(new CreateEmptyNoteAtCursorEditorCommandHandler(createMockParams(false, true, true)));
+    const handler = toTestable(new CreateEmptyNoteAtCursorEditorCommandHandler(createMockParams(false, true)));
     expect(handler.canExecuteEditor(createMockEditor(), createMockContext(createMockFile()))).toBe(false);
   });
 
   it('should allow canExecuteEditor with no selection, which is the whole point', () => {
-    const handler = toTestable(new CreateEmptyNoteAtCursorEditorCommandHandler(createMockParams(false, true, false)));
+    const handler = toTestable(new CreateEmptyNoteAtCursorEditorCommandHandler(createMockParams(false, false)));
     expect(handler.canExecuteEditor(createMockEditor(), createMockContext(createMockFile()))).toBe(true);
   });
 });

@@ -217,8 +217,7 @@ interface TestableHandler {
 
 function createHarness(getFileCache: () => CacheEx | null = () => NOTE_CACHE): Harness {
   const settings = strictProxy<PluginSettings>({
-    attachmentExtensions: [],
-    shouldAddCommandsToSubmenu: true
+    attachmentExtensions: []
   });
   const showNotice = vi.fn();
   const parentWrites: string[] = [];
@@ -301,14 +300,18 @@ describe('InlineAttachmentNoteCommandHandler', () => {
     expect(createHarness().handler.shouldAddToFileMenu({ file: NOTE_FILE, source: 'file-explorer' })).toBe(true);
   });
 
-  it('should keep a submenu answer the registering menu surface forced off, and use the setting when it set none', async () => {
+  it('should keep a submenu answer the registering menu surface forced off or on, and fall back to the library default when it set none', async () => {
     const forcedOff = createHarness().handler;
     await registerCommandHandlerStub({ handler: forcedOff, shouldAddCommandToSubmenu: false });
     expect(forcedOff.shouldAddCommandToSubmenu()).toBe(false);
 
+    const forcedOn = createHarness().handler;
+    await registerCommandHandlerStub({ handler: forcedOn, shouldAddCommandToSubmenu: true });
+    expect(forcedOn.shouldAddCommandToSubmenu()).toBe(true);
+
     const unset = createHarness().handler;
     await registerCommandHandlerStub({ handler: unset });
-    expect(unset.shouldAddCommandToSubmenu()).toBe(true);
+    expect(unset.shouldAddCommandToSubmenu()).toBe(false);
   });
 
   describe('canExecuteFile', () => {

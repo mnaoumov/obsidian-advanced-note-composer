@@ -35,8 +35,6 @@ interface EmptyNoteSettings {
   // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Test setup and callbacks reassign this shared fixture state.
   defaultSplitTargetMode: string;
   // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Test setup and callbacks reassign this shared fixture state.
-  shouldAddCommandsToSubmenu: boolean;
-  // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Test setup and callbacks reassign this shared fixture state.
   shouldAskBeforeSplitting: boolean;
   // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Test setup and callbacks reassign this shared fixture state.
   shouldAskForTargetFolderWhenSplitting: boolean;
@@ -48,6 +46,15 @@ interface EmptyNoteSettings {
   shouldSplitIntoFolder: boolean;
   // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Test setup and callbacks reassign this shared fixture state.
   textAfterExtractionMode: string;
+}
+
+interface LibraryRecordCarrier {
+  readonly pluginSettingsComponent?: LibraryRecordSettingsComponent;
+}
+
+interface LibraryRecordSettingsComponent {
+  readonly getLibraryRecordValue: (key: string) => unknown;
+  readonly setLibraryRecordValue: (key: string, value: unknown) => Promise<void>;
 }
 
 interface MenuItemLike {
@@ -281,13 +288,15 @@ describe('create an empty note (issue #244)', () => {
         const MENU_ITEM_TITLE = 'Create empty note in folder...';
 
         const settingsComponent = findSettingsComponent();
+        const libraryRecordComponent = (app.plugins.getPlugin(pluginId) as LibraryRecordCarrier | null)?.pluginSettingsComponent;
+        if (!libraryRecordComponent) {
+          throw new Error('Plugin settings component was not found.');
+        }
+        const originalCommandSwitches = libraryRecordComponent.getLibraryRecordValue('commandSwitches');
         const original = { ...settingsComponent.settings };
         try {
           // Flat menu items (no submenu) so the command's item is directly in `menu.items`.
-          await settingsComponent.editAndSave((settings) => {
-            settings.shouldAddCommandsToSubmenu = false;
-          });
-
+          await libraryRecordComponent.setLibraryRecordValue('commandSwitches', { ...(originalCommandSwitches as object | undefined), shouldAddCommandsToSubmenu: false });
           await trashIfExists(NOTE_PATH);
           await trashIfExists(`${FOLDER_PATH}/${FOLDER_NOTE_NAME}`);
           await ensureFolder();
@@ -308,8 +317,8 @@ describe('create an empty note (issue #244)', () => {
             noteContent: note instanceof obsidianModule.TFile ? await app.vault.read(note) : 'MISSING'
           };
         } finally {
+          await libraryRecordComponent.setLibraryRecordValue('commandSwitches', originalCommandSwitches);
           await settingsComponent.editAndSave((settings) => {
-            settings.shouldAddCommandsToSubmenu = original.shouldAddCommandsToSubmenu;
             settings.shouldSplitIntoFolder = original.shouldSplitIntoFolder;
           });
         }

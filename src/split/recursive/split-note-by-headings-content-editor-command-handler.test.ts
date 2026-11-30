@@ -125,7 +125,6 @@ function createMockFile(): TFile {
 function createMockParams(
   headingLevel: Level,
   isPathIgnored = false,
-  shouldAddCommandsToSubmenu = true,
   shouldKeepHeadingsWhenSplittingContent = true,
   shouldBlockCommandOnPath = false
 ): SplitNoteByHeadingsContentEditorCommandHandlerConstructorParams {
@@ -142,7 +141,6 @@ function createMockParams(
       settings: strictProxy<PluginSettings>({
         commandMenuPlacement: vi.fn().mockReturnValue(CommandMenuPlacement.EditorMenu),
         isPathIgnored: vi.fn().mockReturnValue(isPathIgnored),
-        shouldAddCommandsToSubmenu,
         shouldBlockCommandOnPath: vi.fn().mockReturnValue(shouldBlockCommandOnPath),
         shouldBlockVaultDuringOperations: false,
         shouldKeepHeadingsWhenSplittingContent,
@@ -242,7 +240,7 @@ describe('SplitNoteByHeadingsContentEditorCommandHandler', () => {
   });
 
   it('should return false from canExecuteEditor when the command is blocked on the path', () => {
-    const params = createMockParams(2, false, true, true, true);
+    const params = createMockParams(2, false, true, true);
     const handler = toTestable(new SplitNoteByHeadingsContentEditorCommandHandler(params));
     const editor = createMockEditor();
     const file = createMockFile();
@@ -374,7 +372,7 @@ describe('SplitNoteByHeadingsContentEditorCommandHandler', () => {
   });
 
   it('should increment headingIndex when shouldKeepHeadingsWhenSplittingContent is true', async () => {
-    const params = createMockParams(2, false, true, true);
+    const params = createMockParams(2, false, true);
     const handler = toTestable(new SplitNoteByHeadingsContentEditorCommandHandler(params));
     const editor = createMockEditor();
     const file = createMockFile();
@@ -416,7 +414,7 @@ describe('SplitNoteByHeadingsContentEditorCommandHandler', () => {
   });
 
   it('should call replaceRange when shouldKeepHeadingsWhenSplittingContent is false', async () => {
-    const params = createMockParams(2, false, true, false);
+    const params = createMockParams(2, false, false);
     const handler = toTestable(new SplitNoteByHeadingsContentEditorCommandHandler(params));
     const editor = createMockEditor();
     const file = createMockFile();
@@ -468,18 +466,6 @@ describe('SplitNoteByHeadingsContentEditorCommandHandler', () => {
     const noticeParams = vi.mocked(params.pluginNoticeComponent.showNoticeAfterDelay).mock.calls[0]?.[0];
     expect(noticeParams).toBeDefined();
     expect(noticeParams?.abortController).toBeUndefined();
-  });
-
-  it('should return shouldAddCommandsToSubmenu setting when super returns undefined', () => {
-    const params = createMockParams(2, false, true);
-    const handler = toTestable(new SplitNoteByHeadingsContentEditorCommandHandler(params));
-    expect(handler.shouldAddCommandToSubmenu()).toBe(true);
-  });
-
-  it('should return false from shouldAddCommandToSubmenu when setting is false', () => {
-    const params = createMockParams(2, false, false);
-    const handler = toTestable(new SplitNoteByHeadingsContentEditorCommandHandler(params));
-    expect(handler.shouldAddCommandToSubmenu()).toBe(false);
   });
 
   it('should return true from shouldAddToEditorMenu', () => {

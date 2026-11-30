@@ -208,7 +208,6 @@ function createHandler(settingsOverrides?: Partial<PluginSettings>): HandlerCont
         newFolderContentTemplate: '',
         newFolderNameTemplate: '{{index}}. {{safeFolderName}}',
         replacement: '_',
-        shouldAddCommandsToSubmenu: true,
         shouldAskBeforeCreatingFolder: false,
         shouldBlockCommandOnPath: () => false,
         shouldBlockVaultDuringOperations: false,
@@ -327,22 +326,25 @@ describe('CreateFolderWithNotesCommandHandler', () => {
     expect(handler.canExecuteFolder(getFolder('parent'))).toBe(false);
   });
 
-  it('should add itself to the folder menu and follow the submenu setting', () => {
+  it('should add itself to the folder menu', () => {
     initApp({ 'parent/note.md': 'note' });
     const { handler } = createHandler();
     expect(handler.shouldAddToFolderMenu(castTo<FolderCommandHandlerShouldAddToFolderMenuParams>({ source: 'file-explorer-context-menu' }))).toBe(true);
-    expect(handler.shouldAddCommandToSubmenu()).toBe(true);
   });
 
-  it('should keep a submenu answer the registering menu surface forced off, and use the setting when it set none', async () => {
+  it('should keep a submenu answer the registering menu surface forced off or on, and fall back to the library default when it set none', async () => {
     initApp({ 'parent/note.md': 'note' });
     const forcedOff = createHandler().handler;
     await registerCommandHandlerStub({ handler: forcedOff, shouldAddCommandToSubmenu: false });
     expect(forcedOff.shouldAddCommandToSubmenu()).toBe(false);
 
+    const forcedOn = createHandler().handler;
+    await registerCommandHandlerStub({ handler: forcedOn, shouldAddCommandToSubmenu: true });
+    expect(forcedOn.shouldAddCommandToSubmenu()).toBe(true);
+
     const unset = createHandler().handler;
     await registerCommandHandlerStub({ handler: unset });
-    expect(unset.shouldAddCommandToSubmenu()).toBe(true);
+    expect(unset.shouldAddCommandToSubmenu()).toBe(false);
   });
 
   describe('refusals', () => {

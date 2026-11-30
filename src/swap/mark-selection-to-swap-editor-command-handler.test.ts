@@ -63,7 +63,7 @@ function createMockFile(mtime = 1000): TFile {
   });
 }
 
-function createMockParams(isPathIgnored = false, shouldAddCommandsToSubmenu = true, shouldBlockCommandOnPath = false): HandlerParams {
+function createMockParams(isPathIgnored = false, shouldBlockCommandOnPath = false): HandlerParams {
   return {
     app: strictProxy<App>({}),
     pluginNoticeComponent: strictProxy<PluginNoticeComponent>({ showNotice: vi.fn().mockReturnValue({ hide: vi.fn() }) }),
@@ -71,7 +71,6 @@ function createMockParams(isPathIgnored = false, shouldAddCommandsToSubmenu = tr
       settings: strictProxy<PluginSettings>({
         commandMenuPlacement: vi.fn().mockReturnValue(CommandMenuPlacement.EditorMenu),
         isPathIgnored: vi.fn().mockReturnValue(isPathIgnored),
-        shouldAddCommandsToSubmenu,
         shouldBlockCommandOnPath: vi.fn().mockReturnValue(shouldBlockCommandOnPath)
       })
     }),
@@ -102,12 +101,12 @@ describe('MarkSelectionToSwapEditorCommandHandler', () => {
   });
 
   it('should block canExecuteEditor when the command is blocked on the path', () => {
-    const handler = toTestable(new MarkSelectionToSwapEditorCommandHandler(createMockParams(false, true, true)));
+    const handler = toTestable(new MarkSelectionToSwapEditorCommandHandler(createMockParams(false, true)));
     expect(handler.canExecuteEditor(createMockEditor(true), createMockContext(createMockFile()))).toBe(false);
   });
 
   it('should allow canExecuteEditor when the command is not blocked on the path', () => {
-    const handler = toTestable(new MarkSelectionToSwapEditorCommandHandler(createMockParams(false, true, false)));
+    const handler = toTestable(new MarkSelectionToSwapEditorCommandHandler(createMockParams(false, false)));
     expect(handler.canExecuteEditor(createMockEditor(true), createMockContext(createMockFile()))).toBe(true);
   });
 
@@ -149,11 +148,6 @@ describe('MarkSelectionToSwapEditorCommandHandler', () => {
   it('should add to the editor menu', () => {
     const handler = toTestable(new MarkSelectionToSwapEditorCommandHandler(createMockParams()));
     expect(handler.shouldAddToEditorMenu()).toBe(true);
-  });
-
-  it('should reflect the submenu setting', () => {
-    expect(toTestable(new MarkSelectionToSwapEditorCommandHandler(createMockParams(false, true))).shouldAddCommandToSubmenu()).toBe(true);
-    expect(toTestable(new MarkSelectionToSwapEditorCommandHandler(createMockParams(false, false))).shouldAddCommandToSubmenu()).toBe(false);
   });
 });
 

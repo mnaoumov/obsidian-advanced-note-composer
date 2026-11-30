@@ -57,7 +57,7 @@ describe('recent folder ordering (issue #158)', () => {
         const EDIT_SAVE_DELAY_IN_MILLISECONDS = 300;
         const MERGE_ITEM_TITLE = 'Merge entire folder with...';
         const MOVE_ITEM_TITLE = 'Move folder to...';
-        const SUBMENU_SETTING_NAME = 'Should add commands to submenu';
+        const SUBMENU_SETTING_NAME = 'Group commands into a submenu';
         const pluginName = app.plugins.manifests[pluginId]?.name ?? '';
 
         // Flat menu items (no submenu) so the folder commands are directly in `menu.items`.

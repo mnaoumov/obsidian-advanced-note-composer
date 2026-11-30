@@ -156,7 +156,7 @@ describe('block commands on excluded paths (issues #93, #198)', () => {
         }
 
         async function setSubmenuToggle(shouldEnable: boolean): Promise<void> {
-          const settingName = 'Should add commands to submenu';
+          const settingName = 'Group commands into a submenu';
           const settingTab = await openSettingTab();
           const settingItem = await findSettingItem({ app, name: settingName, settingTab });
           const toggleEl = settingItem?.querySelector('.checkbox-container');

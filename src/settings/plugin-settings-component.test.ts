@@ -1073,3 +1073,63 @@ describe('PluginSettingsComponent', () => {
     });
   });
 });
+
+interface LoadedComponentWithSaves {
+  readonly component: TestablePluginSettingsComponent;
+  readonly savedRecords: GenericObject[];
+}
+
+describe('retired shouldAddCommandsToSubmenu', () => {
+  async function loadAndCaptureSave(record: GenericObject): Promise<LoadedComponentWithSaves> {
+    const savedRecords: GenericObject[] = [];
+    const component = new TestablePluginSettingsComponent({
+      dataHandler: strictProxy<DataHandler>({
+        loadData: () => Promise.resolve(record),
+        recoveryStore: null,
+        saveData: async (data: unknown) => {
+          savedRecords.push(castTo<GenericObject>(data));
+          await noopAsync();
+        }
+      }),
+      pluginEventSource: strictProxy<PluginEventSource>({
+        on: () => strictProxy<AsyncEventRef>({})
+      })
+    });
+    await component.loadWithPromises();
+    return { component, savedRecords };
+  }
+
+  it('should carry a stored false into the obsidian-lib command switches', async () => {
+    const { component, savedRecords } = await loadAndCaptureSave({ shouldAddCommandsToSubmenu: false });
+    expect(component.getLibraryRecordValue('commandSwitches')).toEqual({ shouldAddCommandsToSubmenu: false });
+    const lastSavedRecord = savedRecords.at(-1);
+    expect(lastSavedRecord?.['shouldAddCommandsToSubmenu']).toBeUndefined();
+    expect(lastSavedRecord?.['__obsidianLib']).toEqual({ commandSwitches: { shouldAddCommandsToSubmenu: false } });
+  });
+
+  it('should write no switch for the old default', async () => {
+    const { component } = await loadAndCaptureSave({ shouldAddCommandsToSubmenu: true });
+    expect(component.getLibraryRecordValue('commandSwitches')).toBeUndefined();
+  });
+
+  it('should write no switch when the key was never stored', async () => {
+    const { component } = await loadAndCaptureSave({});
+    expect(component.getLibraryRecordValue('commandSwitches')).toBeUndefined();
+  });
+
+  it('should keep a submenu choice already made in the switches', async () => {
+    const { component } = await loadAndCaptureSave({
+      __obsidianLib: { commandSwitches: { hiddenCommandIds: ['a'], shouldAddCommandsToSubmenu: true } },
+      shouldAddCommandsToSubmenu: false
+    });
+    expect(component.getLibraryRecordValue('commandSwitches')).toEqual({ hiddenCommandIds: ['a'], shouldAddCommandsToSubmenu: true });
+  });
+
+  it('should keep the hidden commands when carrying the value over', async () => {
+    const { component } = await loadAndCaptureSave({
+      __obsidianLib: { commandSwitches: { hiddenCommandIds: ['a'] } },
+      shouldAddCommandsToSubmenu: false
+    });
+    expect(component.getLibraryRecordValue('commandSwitches')).toEqual({ hiddenCommandIds: ['a'], shouldAddCommandsToSubmenu: false });
+  });
+});

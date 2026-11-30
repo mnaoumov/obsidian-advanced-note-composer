@@ -274,10 +274,6 @@ export class MergeFolderIntoFileCommandHandler extends FolderCommandHandler {
     }
   }
 
-  protected override getDefaultShouldAddCommandToSubmenu(): boolean {
-    return this.pluginSettingsComponent.settings.shouldAddCommandsToSubmenu;
-  }
-
   // eslint-disable-next-line typescript-dev-toolkit/params-options-name-match -- Override must keep the base param type.
   protected override shouldAddToFolderMenu(params: FolderCommandHandlerShouldAddToFolderMenuParams): boolean {
     super.shouldAddToFolderMenu(params);

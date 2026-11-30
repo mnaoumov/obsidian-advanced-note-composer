@@ -109,10 +109,6 @@ export class ExtractBeforeCursorEditorCommandHandler extends EditorCommandHandle
     await composer.splitFile();
   }
 
-  protected override getDefaultShouldAddCommandToSubmenu(): boolean {
-    return this.pluginSettingsComponent.settings.shouldAddCommandsToSubmenu;
-  }
-
   protected override shouldAddToEditorMenu(): boolean {
     return checkShouldAddCommandToEditorMenu({
       commandId: this.id,

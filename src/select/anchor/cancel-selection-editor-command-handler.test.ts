@@ -51,7 +51,6 @@ function createEditor(): Editor {
 function createHandler(hasAnchor: boolean): CreatedHandler {
   const settings = strictProxy<PluginSettings>({
     commandMenuPlacement: vi.fn().mockReturnValue(CommandMenuPlacement.EditorMenu),
-    shouldAddCommandsToSubmenu: true,
     shouldBlockCommandOnPath: vi.fn().mockReturnValue(false)
   });
   const params: HandlerParams = {

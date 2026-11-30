@@ -133,7 +133,6 @@ function createMockParams(options: CreateParamsOptions = {}): HandlerParams {
         commandMenuPlacement: vi.fn().mockReturnValue(CommandMenuPlacement.EditorMenu),
         headingNumberTemplate: '{{index}}. {{headingText}}',
         isPathIgnored: vi.fn().mockReturnValue(options.isPathIgnored ?? false),
-        shouldAddCommandsToSubmenu: true,
         shouldBlockCommandOnPath: vi.fn().mockReturnValue(options.shouldBlockCommandOnPath ?? false),
         shouldBlockVaultDuringOperations: false,
         shouldNumberHeadingsWhenReorderingByDefault: options.shouldNumberHeadingsWhenReorderingByDefault ?? false,
@@ -385,10 +384,9 @@ describe('ReorderHeadingsEditorCommandHandler', () => {
     });
   });
 
-  it('should add to the editor menu and reflect the submenu setting', () => {
+  it('should add to the editor menu', () => {
     const handler = toTestable(new ReorderHeadingsEditorCommandHandler(createMockParams()));
     expect(handler.shouldAddToEditorMenu()).toBe(true);
-    expect(handler.shouldAddCommandToSubmenu()).toBe(true);
   });
 });
 

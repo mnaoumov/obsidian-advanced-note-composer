@@ -60,7 +60,6 @@ function createEditor(): Editor {
 function createHandler(anchorOffset: null | number, hasAnchor = anchorOffset !== null, lastSelectionStartOffset: null | number = null): CreatedHandler {
   const settings = strictProxy<PluginSettings>({
     commandMenuPlacement: vi.fn().mockReturnValue(CommandMenuPlacement.EditorMenu),
-    shouldAddCommandsToSubmenu: true,
     shouldBlockCommandOnPath: vi.fn().mockReturnValue(false)
   });
   const anchorComponent = strictProxy<SelectionAnchorComponent>({

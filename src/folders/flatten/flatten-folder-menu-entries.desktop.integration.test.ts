@@ -12,7 +12,7 @@ import { findSettingItemInObsidian } from '../../settings/settings-tab-navigatio
 // `npx vitest run --project integration-tests:desktop src/folders/flatten/flatten-folder-menu-entries.desktop.integration.test.ts`.
 const PLUGIN_ID = 'advanced-note-composer';
 const PLUGIN_NAME = 'Advanced Note Composer';
-const SUBMENU_SETTING_NAME = 'Should add commands to submenu';
+const SUBMENU_SETTING_NAME = 'Group commands into a submenu';
 
 interface MenuItemLike {
   readonly dom?: HTMLElement;
@@ -39,11 +39,11 @@ interface MenuProbe {
  * command is invoked instead of being pre-committed in settings.
  *
  * This is also the answer to "how noisy does that make the menu?": the entries are counted in a real
- * Obsidian with `Should add commands to submenu` both ON and OFF, so the trade-off is measured rather
+ * Obsidian with `Group commands into a submenu` both ON and OFF, so the trade-off is measured rather
  * than imagined.
  */
 describe('flatten folder menu entries (issue #177)', () => {
-  it('offers one entry per flatten variant, with the submenu setting on and off', async () => {
+  it('offers one entry per flatten variant, with the submenu switch on and off', async () => {
     const result = await evalInObsidian({
       async callback({ app, findSettingItem, obsidianModule, pluginId, pluginName, submenuSettingName }): Promise<MenuProbe> {
         const RENDER_DELAY_IN_MILLISECONDS = 300;
@@ -76,7 +76,7 @@ describe('flatten folder menu entries (issue #177)', () => {
         /**
          * Builds the context menu of `flat-menu-src` and returns the titles of the plugin's flatten entries.
          *
-         * With the submenu setting ON the plugin's items are nested, so the whole section's rendered text
+         * With the `Group commands into a submenu` switch ON the plugin's items are nested, so the whole section's rendered text
          * is searched rather than only the top-level item titles.
          *
          * @returns The flatten entry titles found, in menu order.

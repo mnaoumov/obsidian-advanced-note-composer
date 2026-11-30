@@ -180,10 +180,6 @@ export class ReorderHeadingsEditorCommandHandler extends ActiveEditorCommandHand
     });
   }
 
-  protected override getDefaultShouldAddCommandToSubmenu(): boolean {
-    return this.pluginSettingsComponent.settings.shouldAddCommandsToSubmenu;
-  }
-
   protected override shouldAddToEditorMenu(): boolean {
     return checkShouldAddCommandToEditorMenu({
       commandId: this.id,

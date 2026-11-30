@@ -700,7 +700,6 @@ export class PluginSettings {
    */
   public reorderedFolderNameTemplate = '{{index}}. {{safeFolderName}}';
   public replacement = '_';
-  public shouldAddCommandsToSubmenu = true;
   public shouldAddInvalidTitleToNoteAlias = true;
 
   /**

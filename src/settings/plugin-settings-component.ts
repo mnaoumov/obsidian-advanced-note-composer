@@ -1,7 +1,12 @@
+import type { ReadonlyPluginSettingsState } from '@mnaoumov/obsidian-lib/components/plugin-settings-component';
 import type { DataHandler } from '@mnaoumov/obsidian-lib/data-handler';
 import type { PluginEventSource } from '@mnaoumov/obsidian-lib/plugin/plugin-event-source';
 import type { MaybeReturn } from '@mnaoumov/typescript-lib/type';
 
+import {
+  COMMAND_SWITCHES_RECORD_KEY,
+  parseCommandSwitchesRecord
+} from '@mnaoumov/obsidian-lib/command-handlers/command-switches';
 import { PluginSettingsComponentBase } from '@mnaoumov/obsidian-lib/components/plugin-settings-component';
 import { pathsValidator } from '@mnaoumov/obsidian-lib/path-settings';
 
@@ -180,6 +185,11 @@ class LegacySettings {
   public renameExcludePaths: string[] = [];
   public renameIncludePaths: string[] = [];
   public reorderCommandMenuPlacement?: CommandMenuPlacement;
+
+  /**
+   * The plugin's own submenu switch, retired when obsidian-lib's command switches took the job (issue #317).
+   */
+  public shouldAddCommandsToSubmenu = true;
   public shouldAddInvalidTitleToFrontmatterTitleKey = true;
   public shouldBlockCommandsOnExcludedPaths = false;
   public smartCutAndPasteCommandMenuPlacement?: CommandMenuPlacement;
@@ -189,11 +199,41 @@ class LegacySettings {
 /* v8 ignore stop */
 
 export class PluginSettingsComponent extends PluginSettingsComponentBase<PluginSettings> {
+  /**
+   * The retired `shouldAddCommandsToSubmenu` value a load just read, held until the load finishes, because the
+   * library record it moves into is read before the legacy converters run and only writable once the load is done.
+   */
+  private retiredShouldAddCommandsToSubmenu: boolean | undefined;
+
   public constructor(params: PluginSettingsComponentConstructorParams) {
     super({
       ...params,
       pluginSettingsClass: PluginSettings
     });
+  }
+
+  /**
+   * Carries a retired `shouldAddCommandsToSubmenu: false` into obsidian-lib's command switches (issue #317), so a
+   * vault that turned the submenu off keeps its flat menus. `true` was the default, which an absent switch already
+   * means, and a submenu choice already made in the switches is never overwritten.
+   *
+   * @param loadedState - The loaded settings state.
+   * @param isInitialLoad - Whether this is the initial load.
+   */
+  protected override async onLoadSettings(loadedState: ReadonlyPluginSettingsState<PluginSettings>, isInitialLoad: boolean): Promise<void> {
+    await super.onLoadSettings(loadedState, isInitialLoad);
+    const retiredShouldAddCommandsToSubmenu = this.retiredShouldAddCommandsToSubmenu;
+    this.retiredShouldAddCommandsToSubmenu = undefined;
+    if (retiredShouldAddCommandsToSubmenu !== false) {
+      return;
+    }
+
+    const commandSwitchesRecord = parseCommandSwitchesRecord(this.getLibraryRecordValue(COMMAND_SWITCHES_RECORD_KEY));
+    if (commandSwitchesRecord.shouldAddCommandsToSubmenu !== undefined) {
+      return;
+    }
+
+    await this.setLibraryRecordValue(COMMAND_SWITCHES_RECORD_KEY, { ...commandSwitchesRecord, shouldAddCommandsToSubmenu: false });
   }
 
   protected override registerLegacySettingsConverters(): void {
@@ -208,6 +248,12 @@ export class PluginSettingsComponent extends PluginSettingsComponentBase<PluginS
     });
 
     this.registerLegacySettingsConverter(LegacySettings, (legacySettings) => {
+      // Moved into obsidian-lib's command switches once the load finishes; see `onLoadSettings`. Set only when
+      // present: the load reads its own normalized record again, which no longer holds the key, before it finishes.
+      if (legacySettings.shouldAddCommandsToSubmenu !== undefined) {
+        this.retiredShouldAddCommandsToSubmenu = legacySettings.shouldAddCommandsToSubmenu;
+      }
+
       if (legacySettings.shouldAddInvalidTitleToFrontmatterTitleKey !== undefined) {
         legacySettings.frontmatterTitleMode = legacySettings.shouldAddInvalidTitleToFrontmatterTitleKey
           ? FrontmatterTitleMode.UseForInvalidTitleOnly

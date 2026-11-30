@@ -33,6 +33,15 @@ interface ComponentTreeNode {
   readonly settings?: TemplaterSettings;
 }
 
+interface LibraryRecordCarrier {
+  readonly pluginSettingsComponent?: LibraryRecordSettingsComponent;
+}
+
+interface LibraryRecordSettingsComponent {
+  readonly getLibraryRecordValue: (key: string) => unknown;
+  readonly setLibraryRecordValue: (key: string, value: unknown) => Promise<void>;
+}
+
 interface MenuItemLike {
   readonly callback?: (this: void) => unknown;
   readonly dom?: HTMLElement;
@@ -52,8 +61,6 @@ interface TemplaterSettings {
   // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Test setup and callbacks reassign this shared fixture state.
   folderNoteAliasesTemplate: string;
   // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Test setup and callbacks reassign this shared fixture state.
-  shouldAddCommandsToSubmenu: boolean;
-  // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Test setup and callbacks reassign this shared fixture state.
   shouldRunTemplaterOnDestinationFile: boolean;
   // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Test setup and callbacks reassign this shared fixture state.
   splitTemplate: string;
@@ -70,13 +77,19 @@ describe('Templater in the split and folder-note templates (issue #284)', () => 
         const NOTE_PATH = `${FOLDER_PATH}/${NOTE_NAME}.md`;
 
         const settingsComponent = findSettingsComponent();
+        const libraryRecordComponent = (app.plugins.getPlugin(pluginId) as LibraryRecordCarrier | null)?.pluginSettingsComponent;
+        if (!libraryRecordComponent) {
+          throw new Error('Plugin settings component was not found.');
+        }
+        const originalCommandSwitches = libraryRecordComponent.getLibraryRecordValue('commandSwitches');
         const original = { ...settingsComponent.settings };
         const pluginsRecord: Record<string, unknown> = app.plugins.plugins;
         const originalTemplaterPlugin = pluginsRecord['templater-obsidian'];
         const contentsSeenByTemplater: string[] = [];
         try {
+          // Flat menu items (no submenu) so the command's item is directly in `menu.items`.
+          await libraryRecordComponent.setLibraryRecordValue('commandSwitches', { ...(originalCommandSwitches as object | undefined), shouldAddCommandsToSubmenu: false });
           await settingsComponent.editAndSave((settings) => {
-            settings.shouldAddCommandsToSubmenu = false;
             settings.shouldRunTemplaterOnDestinationFile = true;
             settings.splitTemplate = '# {{newTitle}}\n\n{{content}}\n\nstamp: <% "RENDERED" %>';
           });
@@ -164,9 +177,9 @@ describe('Templater in the split and folder-note templates (issue #284)', () => 
             noteContent: note ? await app.vault.read(note) : null
           };
         } finally {
+          await libraryRecordComponent.setLibraryRecordValue('commandSwitches', originalCommandSwitches);
           pluginsRecord['templater-obsidian'] = originalTemplaterPlugin;
           await settingsComponent.editAndSave((settings) => {
-            settings.shouldAddCommandsToSubmenu = original.shouldAddCommandsToSubmenu;
             settings.shouldRunTemplaterOnDestinationFile = original.shouldRunTemplaterOnDestinationFile;
             settings.splitTemplate = original.splitTemplate;
           });
@@ -223,13 +236,19 @@ describe('Templater in the split and folder-note templates (issue #284)', () => 
         const NEW_NOTE_PATH = `${ROOT}/${NEW_FOLDER_NAME}/${NEW_FOLDER_NAME}.md`;
 
         const settingsComponent = findSettingsComponent();
+        const libraryRecordComponent = (app.plugins.getPlugin(pluginId) as LibraryRecordCarrier | null)?.pluginSettingsComponent;
+        if (!libraryRecordComponent) {
+          throw new Error('Plugin settings component was not found.');
+        }
+        const originalCommandSwitches = libraryRecordComponent.getLibraryRecordValue('commandSwitches');
         const original = { ...settingsComponent.settings };
         const pluginsRecord: Record<string, unknown> = app.plugins.plugins;
         const originalTemplaterPlugin = pluginsRecord['templater-obsidian'];
         const recordedTargetPaths: string[] = [];
         try {
+          // Flat menu items (no submenu) so the command's item is directly in `menu.items`.
+          await libraryRecordComponent.setLibraryRecordValue('commandSwitches', { ...(originalCommandSwitches as object | undefined), shouldAddCommandsToSubmenu: false });
           await settingsComponent.editAndSave((settings) => {
-            settings.shouldAddCommandsToSubmenu = false;
             settings.folderNoteAliasesTemplate = '<% TOKENS.safeFolderName.toUpperCase() %>';
           });
           pluginsRecord['templater-obsidian'] = {
@@ -326,10 +345,10 @@ describe('Templater in the split and folder-note templates (issue #284)', () => 
             recordedTargetPaths: [...new Set(recordedTargetPaths)]
           };
         } finally {
+          await libraryRecordComponent.setLibraryRecordValue('commandSwitches', originalCommandSwitches);
           pluginsRecord['templater-obsidian'] = originalTemplaterPlugin;
           await settingsComponent.editAndSave((settings) => {
             settings.folderNoteAliasesTemplate = original.folderNoteAliasesTemplate;
-            settings.shouldAddCommandsToSubmenu = original.shouldAddCommandsToSubmenu;
           });
           await trashRootIfExists();
         }

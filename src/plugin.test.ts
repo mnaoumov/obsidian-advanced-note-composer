@@ -250,6 +250,8 @@ describe('Plugin', () => {
     await internals.onloadImpl();
 
     expect(PluginSettingsTabComponent).toHaveBeenCalledOnce();
+    // Issue #317: the tab gets obsidian-lib's command switches, which need the component that registered the commands.
+    expect(PluginSettingsTabComponent).toHaveBeenCalledWith(expect.objectContaining({ commandHandlerComponent: internals.commandHandlerComponent }));
     expect(PluginSettingsTab).toHaveBeenCalledOnce();
     // The plugin's own settings component must REPLACE the placeholder one obsidian-dev-utils 93.2.0
     // registers, or every obsidian-lib helper reading `plugin.pluginSettingsComponent` sees empty settings.

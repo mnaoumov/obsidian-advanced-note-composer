@@ -74,7 +74,6 @@ function createMocks(shouldBlockCommandOnPath = false): Mocks {
   const lockForPath = vi.fn().mockReturnValue({ [Symbol.dispose]: releaseLock });
   const settings = strictProxy<PluginSettings>({
     commandMenuPlacement: vi.fn().mockReturnValue(CommandMenuPlacement.Both),
-    shouldAddCommandsToSubmenu: true,
     shouldBlockCommandOnPath: vi.fn().mockReturnValue(shouldBlockCommandOnPath)
   });
   const handler = new MoveSelectionUnderHeadingEditorCommandHandler({
@@ -98,9 +97,8 @@ describe('MoveSelectionUnderHeadingEditorCommandHandler', () => {
     vi.clearAllMocks();
   });
 
-  it('should follow the menu placement and submenu settings', () => {
+  it('should follow the menu placement settings', () => {
     const { handler } = createMocks();
-    expect(handler.shouldAddCommandToSubmenu()).toBe(true);
     expect(handler.shouldAddToEditorMenu()).toBe(true);
     expect(handler.shouldAddToViewportMenu(strictProxy<MarkdownView>({}), 'source', '')).toBe(true);
   });

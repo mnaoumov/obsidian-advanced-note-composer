@@ -180,7 +180,7 @@ describe('flatten folder menu with an excluded or configured attachment folder (
         /**
          * Builds the folder context menu and returns the titles of the plugin's flatten entries.
          *
-         * With the submenu setting ON the plugin's items are nested, so the whole section's rendered text
+         * With the `Group commands into a submenu` switch ON the plugin's items are nested, so the whole section's rendered text
          * is searched rather than only the top-level item titles.
          *
          * @param targetFolder - The folder to build the menu for.

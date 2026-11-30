@@ -50,7 +50,6 @@ interface HandlerParams {
 
 interface MockParamsOptions {
   readonly isPathIgnored?: boolean;
-  readonly shouldAddCommandsToSubmenu?: boolean;
   readonly shouldBlockCommandOnPath?: boolean;
   readonly shouldLockAllNotesWhenMarkingSelection?: boolean;
 }
@@ -122,7 +121,6 @@ function createMockParams(options: MockParamsOptions = {}): HandlerParams {
       settings: strictProxy<PluginSettings>({
         commandMenuPlacement: vi.fn().mockReturnValue(CommandMenuPlacement.EditorMenu),
         isPathIgnored: vi.fn().mockReturnValue(options.isPathIgnored ?? false),
-        shouldAddCommandsToSubmenu: options.shouldAddCommandsToSubmenu ?? true,
         shouldBlockCommandOnPath: vi.fn().mockReturnValue(options.shouldBlockCommandOnPath ?? false),
         shouldLockAllNotesWhenMarkingSelection: options.shouldLockAllNotesWhenMarkingSelection ?? false
       })
@@ -272,11 +270,6 @@ describe('MarkHeadingToMoveEditorCommandHandler', () => {
     const context = createMockContext(createMockFile());
     expect(handler.shouldAddToEditorMenu(createMockEditor(false), context)).toBe(true);
     expect(handler.shouldAddToEditorMenu(createMockEditor(true), context)).toBe(false);
-  });
-
-  it('should reflect the submenu setting', () => {
-    expect(toTestable(new MarkHeadingToMoveEditorCommandHandler(createMockParams({ shouldAddCommandsToSubmenu: true }))).shouldAddCommandToSubmenu()).toBe(true);
-    expect(toTestable(new MarkHeadingToMoveEditorCommandHandler(createMockParams({ shouldAddCommandsToSubmenu: false }))).shouldAddCommandToSubmenu()).toBe(false);
   });
 });
 

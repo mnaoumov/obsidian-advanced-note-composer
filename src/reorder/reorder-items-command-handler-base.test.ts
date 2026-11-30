@@ -104,22 +104,25 @@ describe('ReorderChildFoldersCommandHandler', () => {
     expect(handler.icon).toBe('lucide-list-ordered');
   });
 
-  it('should offer itself in the folder menu and follow the submenu setting', () => {
+  it('should offer itself in the folder menu', () => {
     initApp();
     const { handler } = createChildHandler();
     expect(handler.shouldAddToFolderMenu(castTo<FolderCommandHandlerShouldAddToFolderMenuParams>({}))).toBe(true);
-    expect(handler.shouldAddCommandToSubmenu()).toBe(true);
   });
 
-  it('should keep a submenu answer the registering menu surface forced off, and use the setting when it set none', async () => {
+  it('should keep a submenu answer the registering menu surface forced off or on, and fall back to the library default when it set none', async () => {
     initApp();
     const forcedOff = createChildHandler().handler;
     await registerCommandHandlerStub({ handler: forcedOff, shouldAddCommandToSubmenu: false });
     expect(forcedOff.shouldAddCommandToSubmenu()).toBe(false);
 
+    const forcedOn = createChildHandler().handler;
+    await registerCommandHandlerStub({ handler: forcedOn, shouldAddCommandToSubmenu: true });
+    expect(forcedOn.shouldAddCommandToSubmenu()).toBe(true);
+
     const unset = createChildHandler().handler;
     await registerCommandHandlerStub({ handler: unset });
-    expect(unset.shouldAddCommandToSubmenu()).toBe(true);
+    expect(unset.shouldAddCommandToSubmenu()).toBe(false);
   });
 
   it('should be unavailable with fewer than two child folders', () => {
@@ -683,7 +686,6 @@ function createHandlerParams(showNotice: PluginNoticeComponent['showNotice'], se
         reorderedFileNameTemplate: '{{index}}. {{safeName}}',
         reorderedFileTitleTemplate: '',
         reorderedFolderNameTemplate: '{{index}}. {{safeFolderName}}',
-        shouldAddCommandsToSubmenu: true,
         shouldBlockCommandOnPath: () => false,
         shouldBlockVaultDuringOperations: false,
         shouldIncludeFilesWhenReorderingByDefault: false,

@@ -87,7 +87,7 @@ function createMockFile(): TFile {
   return strictProxy<TFile>({ path: 'test/note.md' });
 }
 
-function createMockParams(isPathIgnored = false, shouldAddCommandsToSubmenu = true, shouldBlockCommandOnPath = false): HandlerParams {
+function createMockParams(isPathIgnored = false, shouldBlockCommandOnPath = false): HandlerParams {
   return {
     app: strictProxy<App>({}),
     consoleDebugComponent: strictProxy<ConsoleDebugComponent>({
@@ -100,7 +100,6 @@ function createMockParams(isPathIgnored = false, shouldAddCommandsToSubmenu = tr
       settings: strictProxy<PluginSettings>({
         commandMenuPlacement: vi.fn().mockReturnValue(CommandMenuPlacement.EditorMenu),
         isPathIgnored: vi.fn().mockReturnValue(isPathIgnored),
-        shouldAddCommandsToSubmenu,
         shouldBlockCommandOnPath: vi.fn().mockReturnValue(shouldBlockCommandOnPath)
       })
     }),
@@ -224,26 +223,14 @@ describe('ExtractAfterCursorEditorCommandHandler', () => {
     expect(handler.shouldAddToEditorMenu()).toBe(true);
   });
 
-  it('should return shouldAddCommandsToSubmenu setting value', () => {
-    const params = createMockParams(false, true);
-    const handler = toTestable(new ExtractAfterCursorEditorCommandHandler(params));
-    expect(handler.shouldAddCommandToSubmenu()).toBe(true);
-  });
-
-  it('should return false from shouldAddCommandToSubmenu when setting is false', () => {
-    const params = createMockParams(false, false);
-    const handler = toTestable(new ExtractAfterCursorEditorCommandHandler(params));
-    expect(handler.shouldAddCommandToSubmenu()).toBe(false);
-  });
-
   it('should block canExecuteEditor when the command is blocked on the path', () => {
-    const params = createMockParams(false, true, true);
+    const params = createMockParams(false, true);
     const handler = toTestable(new ExtractAfterCursorEditorCommandHandler(params));
     expect(handler.canExecuteEditor(createMockEditor(), createMockContext(createMockFile()))).toBe(false);
   });
 
   it('should allow canExecuteEditor when the command is not blocked on the path', () => {
-    const params = createMockParams(false, true, false);
+    const params = createMockParams(false, false);
     const handler = toTestable(new ExtractAfterCursorEditorCommandHandler(params));
     expect(handler.canExecuteEditor(createMockEditor(), createMockContext(createMockFile()))).toBe(true);
   });
