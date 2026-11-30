@@ -258,6 +258,7 @@ describe('settings page navigation', () => {
     expect(result.frontmatterPropertiesRows).toEqual([
       'Frontmatter merge strategy',
       'Should include frontmatter when splitting',
+      'Should convert block metadata to properties by default',
       'Should extract a properties selection as properties'
     ]);
 

@@ -66,8 +66,13 @@ describe('merging every linked note back at once (issue #315)', () => {
 
           await app.workspace.getLeaf(false).openFile(target);
           await waitUntil({
-            message: 'the target note did not become active',
-            predicate: () => app.workspace.getActiveFile()?.path === TARGET_PATH,
+            message: 'the target note did not become active and indexed',
+            predicate: () => {
+              // The command plans from the metadata cache, so it must hold the target's links and embeds first.
+              const cache = app.metadataCache.getFileCache(target);
+              return app.workspace.getActiveFile()?.path === TARGET_PATH && (cache?.links?.length ?? 0) === 3
+                && (cache?.embeds?.length ?? 0) === 1;
+            },
             timeoutInMilliseconds: WAIT_TIMEOUT_IN_MILLISECONDS
           });
 
