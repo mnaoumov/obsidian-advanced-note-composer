@@ -18,6 +18,10 @@ import { ensureNonNullable } from '@mnaoumov/typescript-lib/type-guards';
 import type { MenuPlaceableCommand } from './command-visibility/menu-placeable-commands.ts';
 import type { PluginSettings } from './plugin-settings.ts';
 
+import {
+  BLOCK_METADATA_DOCS_URL,
+  checkIsBlockMetadataAvailable
+} from '../integrations/advanced-metadata-cache.ts';
 import { TOKENIZED_STRING_LANGUAGE } from '../templates/tokenized-string-language.ts';
 import {
   isMenuIncludedInPlacement,
@@ -322,6 +326,32 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
                 render: (setting) => {
                   setting.addToggle((toggle) => {
                     this.bind({ propertyName: 'shouldMergeAtSourceLinkByDefault', valueComponent: toggle });
+                  });
+                }
+              }),
+              this.settingEx({
+                desc: createFragment((f) => {
+                  f.appendText('When ');
+                  appendCodeBlock(f, 'Merge current file with another file...');
+                  f.appendText(' merges a note, whether its properties are written into the destination as a ');
+                  f.createEl('a', { href: BLOCK_METADATA_DOCS_URL, text: 'block metadata' });
+                  f.appendText(' code block under the heading the merged content belongs to, instead of being merged into the destination\'s frontmatter.');
+                  f.createEl('br');
+                  f.appendText('The block goes under the heading the merged note opens with, or else under the destination heading the note lands right under. With neither, the properties are merged as frontmatter and a notice says so.');
+                  f.createEl('br');
+                  f.appendText('Needs ');
+                  appendCodeBlock(f.createEl('a', { href: 'https://github.com/mnaoumov/obsidian-advanced-metadata-cache' }), 'Advanced Metadata Cache');
+                  f.appendText(' with its ');
+                  appendCodeBlock(f, 'Block metadata');
+                  f.appendText(' module on. This is the default of the picker\'s ');
+                  appendCodeBlock(f, 'Convert source properties to block metadata');
+                  f.appendText(' checkbox.');
+                }),
+                disabled: () => !checkIsBlockMetadataAvailable(this.app),
+                name: 'Should convert source properties to block metadata by default',
+                render: (setting) => {
+                  setting.addToggle((toggle) => {
+                    this.bind({ propertyName: 'shouldConvertSourceFrontmatterToBlockMetadataByDefault', valueComponent: toggle });
                   });
                 }
               }),

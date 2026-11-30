@@ -24,7 +24,11 @@ import {
   collectAttachmentsOwnedByNote,
   relocateAttachments
 } from '../attachments/attachments.ts';
-import { ComposerBase } from '../composers/composer-base.ts';
+import {
+  ComposerBase,
+  resolveInsertOffset
+} from '../composers/composer-base.ts';
+import { extractFrontmatter } from '../composers/frontmatter-merge.ts';
 import { runLockedTransaction } from '../composers/locked-transaction.ts';
 import { openFileAfterOperation } from '../composers/open-after-operation.ts';
 import { movePermanentLinksKeys } from '../integrations/permanent-links.ts';
@@ -35,6 +39,13 @@ import {
   showOperationCompletionNotice,
   showOperationProgressNotice
 } from '../ui/operation-notices.ts';
+import {
+  buildBlockMetadataCodeBlock,
+  getOpeningHeading,
+  hasHeading,
+  isRightUnderHeading,
+  placeBlockMetadata
+} from './block-metadata.ts';
 import { addMergedNoteAlias } from './merged-note-alias.ts';
 import {
   findHeadingAboveResidualLink,
@@ -42,6 +53,7 @@ import {
 } from './residual-source-link.ts';
 
 const ALIASES_PROPERTY_NAME = 'aliases';
+const CONTENT_TEMPLATE_TOKEN = '{{content}}';
 
 interface MergeComposerConstructorParams extends ComposerBaseConstructorParamsBase {
   readonly consoleDebugComponent: ConsoleDebugComponent;
@@ -61,6 +73,14 @@ interface MergeComposerConstructorParams extends ComposerBaseConstructorParamsBa
    * single-file merge passes the picker's checkbox.
    */
   readonly shouldAddSourceNameToAliases?: boolean;
+
+  /**
+   * Whether the source note's properties are written into the target as an `Advanced Metadata Cache` block metadata
+   * code block, under the heading that owns the merged content, instead of being merged into the target's
+   * frontmatter (discussion #318). Where no heading can own the block, the properties are merged as frontmatter and
+   * a notice says so. Defaults to `false`: only the single-file merge, which asks the user, converts.
+   */
+  readonly shouldConvertSourceFrontmatterToBlockMetadata?: boolean;
 
   /**
    * Whether the source note goes in place of the one link or embed to it the target holds (the residual an
@@ -92,6 +112,7 @@ export class MergeComposer extends ComposerBase {
 
   private readonly consoleDebugComponent: ConsoleDebugComponent;
   private readonly shouldAddSourceNameToAliases: boolean;
+  private readonly shouldConvertSourceFrontmatterToBlockMetadata: boolean;
   private readonly shouldMergeAtSourceLink: boolean;
   private readonly shouldMoveAttachments: boolean;
   private readonly shouldOpenAfterMerge: boolean;
@@ -104,6 +125,7 @@ export class MergeComposer extends ComposerBase {
 
     this.consoleDebugComponent = params.consoleDebugComponent;
     this.shouldAddSourceNameToAliases = params.shouldAddSourceNameToAliases ?? params.pluginSettingsComponent.settings.shouldAddMergedNoteNameToAliases;
+    this.shouldConvertSourceFrontmatterToBlockMetadata = params.shouldConvertSourceFrontmatterToBlockMetadata ?? false;
     this.shouldMergeAtSourceLink = params.shouldMergeAtSourceLink ?? false;
     this.shouldOpenAfterMerge = params.shouldOpenAfterMerge ?? params.pluginSettingsComponent.settings.shouldOpenNoteAfterMerge;
     this.shouldMoveAttachments = params.shouldMoveAttachments ?? params.pluginSettingsComponent.settings.shouldMoveAttachmentsWhenMergingFile;
@@ -229,6 +251,36 @@ export class MergeComposer extends ComposerBase {
     }
   }
 
+  protected override async convertSourceFrontmatterToBlockMetadata(content: string): Promise<null | string> {
+    if (!this.shouldConvertSourceFrontmatterToBlockMetadata) {
+      return null;
+    }
+
+    const { content: body, frontmatter } = extractFrontmatter(content);
+    if (Object.keys(frontmatter).length === 0) {
+      return null;
+    }
+
+    const targetContent = await this.app.vault.read(this.targetFile);
+    // The heading-aware merge pours a section into the target's section of the same heading, below what that
+    // section already holds, where a block would describe the block above it rather than the heading.
+    const openingHeading = getOpeningHeading(body);
+    const isPouredIntoTargetSection = this.isHeadingAwareMerge() && openingHeading !== null && hasHeading(targetContent, openingHeading);
+    const convertedContent = isPouredIntoTargetSection
+      ? null
+      : placeBlockMetadata({
+        body,
+        canPlaceAboveContent: this.canPlaceBlockMetadataAboveContent(targetContent),
+        codeBlock: buildBlockMetadataCodeBlock(frontmatter)
+      });
+    if (convertedContent === null) {
+      this.pluginNoticeComponent.showNotice(
+        `Merged the properties of ${this.sourceFile.basename} as frontmatter: the merged content neither opens with a heading nor lands right under one, so no heading could own a block metadata code block.`
+      );
+    }
+    return convertedContent;
+  }
+
   // eslint-disable-next-line typescript-dev-toolkit/params-options-name-match -- Override must keep the base param type.
   protected override async fixBacklinks(params: ComposerBaseFixBacklinksParams): Promise<void> {
     const { updatedFilePaths, updatedLinks } = params;
@@ -296,6 +348,43 @@ export class MergeComposer extends ComposerBase {
       });
       return aliases ? setFrontmatter(content, { ...frontmatter, [ALIASES_PROPERTY_NAME]: aliases }) : content;
     });
+  }
+
+  /**
+   * Whether the merged content lands right under a heading of the target, so a block metadata code block written
+   * above the content describes that heading.
+   *
+   * @param targetContent - The target's content, with the insert token in place when there is one.
+   * @returns Whether the block can go above the content.
+   */
+  private canPlaceBlockMetadataAboveContent(targetContent: string): boolean {
+    // The heading-aware merge places the content by its own headings, so only a heading the content opens with
+    // can own the block there.
+    if (this.isHeadingAwareMerge()) {
+      return false;
+    }
+
+    // Text the template writes before the content would stand between the heading and the block.
+    const template = this.getTemplate();
+    const contentTokenIndex = template.indexOf(CONTENT_TEMPLATE_TOKEN);
+    if (contentTokenIndex === -1 || template.slice(0, contentTokenIndex).trim() !== '') {
+      return false;
+    }
+
+    const insertOffset = this.insertToken === null
+      ? resolveInsertOffset(targetContent, this.insertMode)
+      : targetContent.indexOf(this.insertToken);
+    return isRightUnderHeading(targetContent.slice(0, insertOffset));
+  }
+
+  /**
+   * Whether the content goes through the heading-aware merge, which interleaves it under the target's headings,
+   * rather than a positional insert. A merge at the link is always positional.
+   *
+   * @returns Whether the merge is heading-aware.
+   */
+  private isHeadingAwareMerge(): boolean {
+    return this.shouldMergeHeadings && this.insertToken === null;
   }
 
   /**

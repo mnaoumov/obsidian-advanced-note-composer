@@ -4,6 +4,8 @@
     "coverage",
     "dist",
     "node_modules",
+    "src/integrations/advanced-metadata-cache-api/api-contract.ts",
+    "src/integrations/advanced-metadata-cache-api/api.d.ts",
     "tsconfig.tsbuildinfo"
   ],
   "dictionaryDefinitions": [],

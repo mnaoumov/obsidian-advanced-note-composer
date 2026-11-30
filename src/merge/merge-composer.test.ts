@@ -13,6 +13,7 @@ import type {
 } from 'obsidian';
 
 import { getPath } from '@mnaoumov/obsidian-lib/file-system';
+import { getFrontmatterSafe } from '@mnaoumov/obsidian-lib/metadata-cache';
 import { publishPluginApi } from '@mnaoumov/obsidian-lib/plugin/plugin-api';
 import { ResourceLockComponent } from '@mnaoumov/obsidian-lib/resource-lock';
 import { VaultTransaction } from '@mnaoumov/obsidian-lib/vault-transaction';
@@ -31,6 +32,7 @@ import {
   vi
 } from 'vitest';
 
+import type { ExtractFrontmatterResult } from '../composers/frontmatter-merge.ts';
 import type { PluginSettingsComponent } from '../settings/plugin-settings-component.ts';
 import type { PluginSettings } from '../settings/plugin-settings.ts';
 
@@ -228,6 +230,155 @@ describe('MergeComposer', () => {
       const content = await app.vault.adapter.read('target.md');
       expect(extractFrontmatter(content).content.startsWith('before\n')).toBe(true);
       expect(content.endsWith('source body')).toBe(true);
+    });
+  });
+
+  // Discussion #318: the merged note's properties describe the section it becomes, so they can go into a block
+  // metadata code block under its heading instead of into the destination's frontmatter.
+  describe('convert source properties to block metadata', () => {
+    const SOURCE_PROPERTIES = '---\nrelated: "[[Other]]"\nstatus: done\n---\n';
+    const CODE_BLOCK = '```advanced-metadata-cache\nrelated: "[[Other]]"\nstatus: done\n```';
+
+    let showNotice: ReturnType<typeof vi.fn<PluginNoticeComponent['showNotice']>>;
+
+    function createConvertingComposer(settingsOverrides?: Partial<PluginSettings>, shouldMergeAtSourceLink = true): MergeComposer {
+      showNotice = vi.fn<PluginNoticeComponent['showNotice']>();
+      return new MergeComposer({
+        app,
+        consoleDebugComponent: strictProxy<ConsoleDebugComponent>({ consoleDebug: vi.fn() }),
+        isNewTargetFile: false,
+        pluginNoticeComponent: strictProxy<PluginNoticeComponent>({
+          showNotice,
+          showNoticeAfterDelay: vi.fn().mockReturnValue({ setContent: vi.fn(), [Symbol.dispose]: vi.fn() })
+        }),
+        pluginSettingsComponent: createPluginSettingsComponentStub(settingsOverrides),
+        resourceLockComponent,
+        shouldConvertSourceFrontmatterToBlockMetadata: true,
+        shouldMergeAtSourceLink,
+        sourceFile: getSourceFile(),
+        targetFile: getTargetFile()
+      });
+    }
+
+    function isFallbackNoticeShown(): boolean {
+      return showNotice.mock.calls.some(([message]) => typeof message === 'string' && message.startsWith('Merged the properties of source as frontmatter'));
+    }
+
+    async function readTargetBody(): Promise<string> {
+      const target = await readTarget();
+      return target.content;
+    }
+
+    async function readTarget(): Promise<ExtractFrontmatterResult> {
+      return extractFrontmatter(await app.vault.adapter.read('target.md'));
+    }
+
+    beforeEach(() => {
+      app.vault.setConfig('newLinkFormat', 'absolute');
+      app.vault.setConfig('useMarkdownLinks', false);
+    });
+
+    it('should put the block right under the heading the source opens with and keep the target\'s properties', async () => {
+      vi.mocked(getFrontmatterSafe).mockResolvedValueOnce({ kept: 1 });
+      await app.vault.modify(getSourceFile(), `${SOURCE_PROPERTIES}## Example\n\nsource body`);
+      await app.vault.modify(getTargetFile(), '---\nkept: 1\n---\nbefore\n[[source]]\nafter');
+
+      // `Replace with new frontmatter` would empty the target's properties if the strategy ran on the source's.
+      await createConvertingComposer({ defaultFrontmatterMergeStrategy: FrontmatterMergeStrategy.ReplaceWithNewFrontmatter }).mergeFile();
+
+      const target = await readTarget();
+      expect(target.content).toBe(`before\n## Example\n${CODE_BLOCK}\n\nsource body\nafter`);
+      expect(target.frontmatter).toEqual({ kept: 1 });
+      expect(isFallbackNoticeShown()).toBe(false);
+    });
+
+    it('should put the block above the content when the link sits right under a heading', async () => {
+      await app.vault.modify(getSourceFile(), `${SOURCE_PROPERTIES}source body`);
+      await app.vault.modify(getTargetFile(), '## Example\n\n[[source]]\nafter');
+
+      await createConvertingComposer().mergeFile();
+
+      expect(await readTargetBody()).toBe(`## Example\n\n${CODE_BLOCK}\nsource body\nafter`);
+    });
+
+    it('should put the block above content appended right under the target\'s last heading', async () => {
+      await app.vault.modify(getSourceFile(), `${SOURCE_PROPERTIES}source body`);
+      await app.vault.modify(getTargetFile(), 'intro\n## Example\n');
+
+      await createConvertingComposer({ mergeTemplate: '\n{{content}}' }, false).mergeFile();
+
+      expect(await readTargetBody()).toBe(`intro\n## Example\n\n${CODE_BLOCK}\nsource body`);
+    });
+
+    it('should merge the properties as frontmatter and say so when no heading can own the block', async () => {
+      await app.vault.modify(getSourceFile(), `${SOURCE_PROPERTIES}source body`);
+      await app.vault.modify(getTargetFile(), 'target body');
+
+      await createConvertingComposer(undefined, false).mergeFile();
+
+      const target = await readTarget();
+      expect(target.content).not.toContain('advanced-metadata-cache');
+      expect(target.frontmatter).toEqual({ related: '[[Other]]', status: 'done' });
+      expect(isFallbackNoticeShown()).toBe(true);
+    });
+
+    it('should not put the block above content the template writes text before', async () => {
+      await app.vault.modify(getSourceFile(), `${SOURCE_PROPERTIES}source body`);
+      await app.vault.modify(getTargetFile(), '## Example\n');
+
+      await createConvertingComposer({ mergeTemplate: 'From source:\n{{content}}' }, false).mergeFile();
+
+      expect(await readTargetBody()).not.toContain('advanced-metadata-cache');
+      expect(isFallbackNoticeShown()).toBe(true);
+    });
+
+    it('should not put the block above content when the template has no content token', async () => {
+      await app.vault.modify(getSourceFile(), `${SOURCE_PROPERTIES}source body`);
+      await app.vault.modify(getTargetFile(), '## Example\n');
+
+      await createConvertingComposer({ mergeTemplate: 'nothing' }, false).mergeFile();
+
+      expect(isFallbackNoticeShown()).toBe(true);
+    });
+
+    it('should write no block and no notice for a source with no properties', async () => {
+      await app.vault.modify(getSourceFile(), 'source body');
+      await app.vault.modify(getTargetFile(), '## Example\n\n[[source]]');
+
+      await createConvertingComposer().mergeFile();
+
+      expect(await readTargetBody()).toBe('## Example\n\nsource body');
+      expect(isFallbackNoticeShown()).toBe(false);
+    });
+
+    it('should put the block under a new section\'s heading in the heading-aware merge', async () => {
+      await app.vault.modify(getSourceFile(), `${SOURCE_PROPERTIES}## New\n\nsource body`);
+      await app.vault.modify(getTargetFile(), '## Old\n\ntarget body\n');
+
+      await createConvertingComposer({ shouldMergeHeadingsByDefault: true }, false).mergeFile();
+
+      const { content } = await readTarget();
+      expect(content).toMatch(/## New\n+```advanced-metadata-cache\n/);
+      expect(isFallbackNoticeShown()).toBe(false);
+    });
+
+    it('should merge the properties as frontmatter when the heading-aware merge pours the section into the target\'s', async () => {
+      await app.vault.modify(getSourceFile(), `${SOURCE_PROPERTIES}## Old\n\nsource body`);
+      await app.vault.modify(getTargetFile(), '## Old\n\ntarget body\n');
+
+      await createConvertingComposer({ shouldMergeHeadingsByDefault: true }, false).mergeFile();
+
+      expect(await readTargetBody()).not.toContain('advanced-metadata-cache');
+      expect(isFallbackNoticeShown()).toBe(true);
+    });
+
+    it('should not put the block above content in the heading-aware merge', async () => {
+      await app.vault.modify(getSourceFile(), `${SOURCE_PROPERTIES}source body`);
+      await app.vault.modify(getTargetFile(), '## Old\n');
+
+      await createConvertingComposer({ shouldMergeHeadingsByDefault: true }, false).mergeFile();
+
+      expect(isFallbackNoticeShown()).toBe(true);
     });
   });
 

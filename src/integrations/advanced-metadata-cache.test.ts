@@ -25,6 +25,7 @@ import type {
 
 import {
   ADVANCED_METADATA_CACHE_PLUGIN_ID,
+  checkIsBlockMetadataAvailable,
   readHeadingTimes
 } from './advanced-metadata-cache.ts';
 
@@ -78,6 +79,39 @@ function publish(apiVersion: string, times: HeadingTimes[]): ReturnType<typeof v
   });
   return getHeadingTimes;
 }
+
+describe('checkIsBlockMetadataAvailable', () => {
+  function publishBlockMetadata(apiVersion: string, answer: [] | null): void {
+    const component = new Component();
+    component.load();
+    providerComponents.push(component);
+    publishPluginApi({
+      api: { getBlockMetadata: vi.fn().mockReturnValue(answer) },
+      apiVersion,
+      component,
+      plugin: castTo<Plugin>({ manifest: { id: ADVANCED_METADATA_CACHE_PLUGIN_ID } })
+    });
+  }
+
+  it('should be available while the Block metadata module is on', () => {
+    publishBlockMetadata('1.16.0', []);
+    expect(checkIsBlockMetadataAvailable(app)).toBe(true);
+  });
+
+  it('should not be available while the Block metadata module is off', () => {
+    publishBlockMetadata('1.16.0', null);
+    expect(checkIsBlockMetadataAvailable(app)).toBe(false);
+  });
+
+  it('should not be available when the contract predates getBlockMetadata', () => {
+    publishBlockMetadata('1.15.0', []);
+    expect(checkIsBlockMetadataAvailable(app)).toBe(false);
+  });
+
+  it('should not be available when nothing is published', () => {
+    expect(checkIsBlockMetadataAvailable(app)).toBe(false);
+  });
+});
 
 describe('readHeadingTimes', () => {
   it('should return the published times when they describe the same headings', () => {
