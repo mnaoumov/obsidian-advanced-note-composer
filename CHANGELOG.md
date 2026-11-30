@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## 6.7.0
+
+This release has 3 new features, 1 fix and 3 documentation changes. 6 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### New
+
+- **merge:** write merged properties as block metadata (<https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/318>)
+- Default to *not* enabling all menu options (#317)
+- **bulk-rename:** compact the dialog on a phone
+
+### Fixed
+
+- **bulk-rename:** keep the name preview visible in the phone dialog (#316)
+
+### Documentation
+
+- **demo-vault:** keep the block metadata example free of wikilinks
+- **demo-vault:** show command names as code in the demo notices
+- say the Open demo vault command is desktop-only
+
 ## 6.6.0
 
 This release has 6 new features and 2 documentation changes. 1 maintenance commit (tests, build, CI, refactoring, dependencies) is not listed.
