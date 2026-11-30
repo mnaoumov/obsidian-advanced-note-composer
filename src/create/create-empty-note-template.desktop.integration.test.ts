@@ -38,6 +38,15 @@ interface ComponentTreeNode {
   readonly settings?: TemplateSettings;
 }
 
+interface LibraryRecordCarrier {
+  readonly pluginSettingsComponent?: LibraryRecordSettingsComponent;
+}
+
+interface LibraryRecordSettingsComponent {
+  readonly getLibraryRecordValue: (key: string) => unknown;
+  readonly setLibraryRecordValue: (key: string, value: unknown) => Promise<void>;
+}
+
 interface MenuItemLike {
   readonly callback?: (this: void) => unknown;
   readonly dom?: HTMLElement;
@@ -55,8 +64,6 @@ interface SettingsCarrier {
 
 interface TemplateSettings {
   readonly defaultSplitTargetMode: string;
-  // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Test setup and callbacks reassign this shared fixture state.
-  shouldAddCommandsToSubmenu: boolean;
   // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Test setup and callbacks reassign this shared fixture state.
   shouldAskBeforeSplitting: boolean;
   // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Test setup and callbacks reassign this shared fixture state.
@@ -279,11 +286,16 @@ describe('the split template on the create-empty-note commands (issue #244)', ()
         const MENU_ITEM_TITLE = 'Create empty note in folder...';
 
         const settingsComponent = findSettingsComponent();
+        const libraryRecordComponent = (app.plugins.getPlugin(pluginId) as LibraryRecordCarrier | null)?.pluginSettingsComponent;
+        if (!libraryRecordComponent) {
+          throw new Error('Plugin settings component was not found.');
+        }
+        const originalCommandSwitches = libraryRecordComponent.getLibraryRecordValue('commandSwitches');
         const original = { ...settingsComponent.settings };
         try {
+          // Flat menu items (no submenu) so the command's item is directly in `menu.items`.
+          await libraryRecordComponent.setLibraryRecordValue('commandSwitches', { ...(originalCommandSwitches as object | undefined), shouldAddCommandsToSubmenu: false });
           await settingsComponent.editAndSave((settings) => {
-            // Flat menu items (no submenu) so the command's item is directly in `menu.items`.
-            settings.shouldAddCommandsToSubmenu = false;
             settings.splitTemplate = splitTemplate;
           });
 
@@ -328,8 +340,8 @@ describe('the split template on the create-empty-note commands (issue #244)', ()
             noteContent
           };
         } finally {
+          await libraryRecordComponent.setLibraryRecordValue('commandSwitches', originalCommandSwitches);
           await settingsComponent.editAndSave((settings) => {
-            settings.shouldAddCommandsToSubmenu = original.shouldAddCommandsToSubmenu;
             settings.splitTemplate = original.splitTemplate;
           });
         }

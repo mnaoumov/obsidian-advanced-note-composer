@@ -21,7 +21,7 @@ import { findSettingItemInObsidian } from '../settings-tab-navigation.ts';
  * folds a section into its submenu - runs when a menu is shown.
  *
  * Desktop-only: the editor context menu is a desktop surface.
- * Isolation: `npx vitest run --project integration-tests:desktop src/settings/command-visibility/command-menus-hide-all.desktop.integration.test.ts`.
+ * Isolation: `npx vitest run --project integration-tests:desktop src/settings/command-visibility/command-switches.desktop.integration.test.ts`.
  */
 const PLUGIN_ID = 'advanced-note-composer';
 
@@ -39,18 +39,19 @@ interface MenuProbe {
   readonly topLevelTitles: string[];
 }
 
-describe('command menus for all commands (issue #317)', () => {
-  it('keeps the commands under one submenu entry, and hides and resets them all in one click', async () => {
+describe('command switches (issue #317)', () => {
+  it('folds the commands into one submenu entry, unfolds them, and hides and resets them all in one click', async () => {
     const result = await evalInObsidian({
       async callback({ app, findSettingItem, lib: { waitUntil }, obsidianModule, pluginId }) {
         /**
-         * The waits below are four menu probes plus two settings openings, all fast on a healthy machine; the
+         * The waits below are five menu probes plus four settings openings, all fast on a healthy machine; the
          * sum stays well under the transport's 30 s per-closure cap.
          */
         const WAIT_TIMEOUT_IN_MILLISECONDS = 4000;
         const RENDER_DELAY_IN_MILLISECONDS = 150;
         const SUBMENU_TITLE = 'Advanced Note Composer';
-        const ALL_COMMANDS_ROW_NAME = 'Command menus for all commands';
+        const ALL_COMMANDS_ROW_NAME = 'All commands';
+        const SUBMENU_ROW_NAME = 'Group commands into a submenu';
 
         const file = await app.vault.create('anc-317-menus.md', ['# Chapter 1', '', 'Body of chapter 1.', '', '## Section A', '', 'Body of section A.'].join('\n'));
         await app.workspace.getLeaf(false).openFile(file);
@@ -61,12 +62,16 @@ describe('command menus for all commands (issue #317)', () => {
         });
 
         const byDefault = probeEditorMenu();
+        await setSubmenuToggle(false);
+        const withoutSubmenu = probeEditorMenu();
+        await clickAllCommandsButton('Reset');
+        const afterSubmenuReset = probeEditorMenu();
         await clickAllCommandsButton('Hide all');
         const afterHideAll = probeEditorMenu();
         await clickAllCommandsButton('Reset');
         const afterReset = probeEditorMenu();
 
-        return { afterHideAll, afterReset, byDefault };
+        return { afterHideAll, afterReset, afterSubmenuReset, byDefault, withoutSubmenu };
 
         function probeEditorMenu(): MenuProbe {
           const view = app.workspace.getActiveViewOfType(obsidianModule.MarkdownView);
@@ -103,6 +108,21 @@ describe('command menus for all commands (issue #317)', () => {
           await sleep(RENDER_DELAY_IN_MILLISECONDS);
         }
 
+        async function setSubmenuToggle(isOn: boolean): Promise<void> {
+          const settingTab = await openSettingTab();
+          const settingItem = await findSettingItem({ app, name: SUBMENU_ROW_NAME, settingTab });
+          const checkbox = settingItem?.querySelector<HTMLElement>('.checkbox-container');
+          if (!checkbox) {
+            throw new Error(`"${SUBMENU_ROW_NAME}" has no toggle.`);
+          }
+          if (checkbox.classList.contains('is-enabled') !== isOn) {
+            checkbox.click();
+          }
+          await sleep(RENDER_DELAY_IN_MILLISECONDS);
+          app.setting.close();
+          await sleep(RENDER_DELAY_IN_MILLISECONDS);
+        }
+
         async function openSettingTab(): Promise<PluginSettingsTab> {
           app.setting.open();
           app.setting.openTabById(pluginId);
@@ -125,6 +145,11 @@ describe('command menus for all commands (issue #317)', () => {
     expect(result.byDefault.topLevelTitles.filter((title) => title === 'Advanced Note Composer')).toHaveLength(1);
     expect(result.byDefault.pluginSubmenuItemCount).toBeGreaterThan(1);
     expect(result.byDefault.topLevelTitles).not.toContain('Split note by headings recursively...');
+
+    // With the submenu off the commands are in the menu itself, and Reset folds them back.
+    expect(result.withoutSubmenu.topLevelTitles).not.toContain('Advanced Note Composer');
+    expect(result.withoutSubmenu.topLevelTitles).toContain('Split note by headings recursively...');
+    expect(result.afterSubmenuReset.pluginSubmenuItemCount).toBe(result.byDefault.pluginSubmenuItemCount);
 
     // One click took every command out of the menu.
     expect(result.afterHideAll.topLevelTitles).not.toContain('Advanced Note Composer');

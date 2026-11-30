@@ -164,10 +164,6 @@ export class ExtractAttachmentIntoNoteEditorCommandHandler extends EditorCommand
     await this.extract(plan);
   }
 
-  protected override getDefaultShouldAddCommandToSubmenu(): boolean {
-    return this.pluginSettingsComponent.settings.shouldAddCommandsToSubmenu;
-  }
-
   protected override shouldAddToEditorMenu(): boolean {
     return checkShouldAddCommandToEditorMenu({
       commandId: this.id,

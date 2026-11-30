@@ -19,6 +19,15 @@ interface ComponentTreeNode {
   readonly settings?: MergeSettings;
 }
 
+interface LibraryRecordCarrier {
+  readonly pluginSettingsComponent?: LibraryRecordSettingsComponent;
+}
+
+interface LibraryRecordSettingsComponent {
+  readonly getLibraryRecordValue: (key: string) => unknown;
+  readonly setLibraryRecordValue: (key: string, value: unknown) => Promise<void>;
+}
+
 interface MenuItemLike {
   readonly dom?: HTMLElement;
 }
@@ -28,8 +37,6 @@ interface MenuLike {
 }
 
 interface MergeSettings {
-  // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Test setup and callbacks reassign this shared fixture state.
-  shouldAddCommandsToSubmenu: boolean;
   // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Test setup and callbacks reassign this shared fixture state.
   shouldAskBeforeMerging: boolean;
 }
@@ -46,13 +53,18 @@ describe('merge multiple selected files into one file (issue #92)', () => {
         const RENDER_DELAY_IN_MILLISECONDS = 400;
 
         const settingsComponent = findSettingsComponent();
+        const libraryRecordComponent = (app.plugins.getPlugin(pluginId) as LibraryRecordCarrier | null)?.pluginSettingsComponent;
+        if (!libraryRecordComponent) {
+          throw new Error('Plugin settings component was not found.');
+        }
+        const originalCommandSwitches = libraryRecordComponent.getLibraryRecordValue('commandSwitches');
         const isOriginalShouldAsk = settingsComponent.settings.shouldAskBeforeMerging;
-        const isOriginalSubmenu = settingsComponent.settings.shouldAddCommandsToSubmenu;
         try {
+          // Flat menu items (no submenu) so the command's item is directly in `menu.items`.
+          await libraryRecordComponent.setLibraryRecordValue('commandSwitches', { ...(originalCommandSwitches as object | undefined), shouldAddCommandsToSubmenu: false });
           await settingsComponent.editAndSave((settings) => {
-            // Skip the confirmation dialog and keep the item flat in `menu.items`.
+            // Skip the confirmation dialog.
             settings.shouldAskBeforeMerging = false;
-            settings.shouldAddCommandsToSubmenu = false;
           });
 
           await trashIfExists('multi-merge-a.md');
@@ -101,9 +113,9 @@ describe('merge multiple selected files into one file (issue #92)', () => {
             hasTarget: targetContent.includes('target body')
           };
         } finally {
+          await libraryRecordComponent.setLibraryRecordValue('commandSwitches', originalCommandSwitches);
           await settingsComponent.editAndSave((settings) => {
             settings.shouldAskBeforeMerging = isOriginalShouldAsk;
-            settings.shouldAddCommandsToSubmenu = isOriginalSubmenu;
           });
         }
 
@@ -146,8 +158,7 @@ describe('merge multiple selected files into one file (issue #92)', () => {
 
         function isSettingsComponent(node: ComponentTreeNode): node is SettingsCarrier {
           return typeof node.editAndSave === 'function'
-            && typeof node.settings?.shouldAskBeforeMerging === 'boolean'
-            && typeof node.settings.shouldAddCommandsToSubmenu === 'boolean';
+            && typeof node.settings?.shouldAskBeforeMerging === 'boolean';
         }
 
         async function trashIfExists(path: string): Promise<void> {

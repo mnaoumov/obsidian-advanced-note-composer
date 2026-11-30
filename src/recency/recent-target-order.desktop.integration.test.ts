@@ -25,6 +25,15 @@ interface ComponentTreeNode {
   readonly settings?: OrderingSettings;
 }
 
+interface LibraryRecordCarrier {
+  readonly pluginSettingsComponent?: LibraryRecordSettingsComponent;
+}
+
+interface LibraryRecordSettingsComponent {
+  readonly getLibraryRecordValue: (key: string) => unknown;
+  readonly setLibraryRecordValue: (key: string, value: unknown) => Promise<void>;
+}
+
 interface MenuItemLike {
   readonly callback?: () => void;
   readonly dom?: HTMLElement;
@@ -42,8 +51,6 @@ interface MenuLike {
 }
 
 interface OrderingSettings {
-  // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Test setup and callbacks reassign this shared fixture state.
-  shouldAddCommandsToSubmenu: boolean;
   // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Test setup and callbacks reassign this shared fixture state.
   shouldAskBeforeMovingFolder: boolean;
 }
@@ -71,15 +78,19 @@ describe('recent target ordering (issues #206, #256)', () => {
         const pluginName = app.plugins.manifests[pluginId]?.name ?? '';
 
         const settingsComponent = findSettingsComponent();
+        const libraryRecordComponent = (app.plugins.getPlugin(pluginId) as LibraryRecordCarrier | null)?.pluginSettingsComponent;
+        if (!libraryRecordComponent) {
+          throw new Error('Plugin settings component was not found.');
+        }
+        const originalCommandSwitches = libraryRecordComponent.getLibraryRecordValue('commandSwitches');
         const originalSettings = {
-          shouldAddCommandsToSubmenu: settingsComponent.settings.shouldAddCommandsToSubmenu,
           shouldAskBeforeMovingFolder: settingsComponent.settings.shouldAskBeforeMovingFolder
         };
         try {
+          // Flat menu items (no submenu) so the command's item is directly in `menu.items`.
+          await libraryRecordComponent.setLibraryRecordValue('commandSwitches', { ...(originalCommandSwitches as object | undefined), shouldAddCommandsToSubmenu: false });
           await settingsComponent.editAndSave((settings) => {
-            // Flat menu items (no submenu) so the folder commands are directly in `menu.items`, and no
-            // confirmation dialog between the picker and the move.
-            settings.shouldAddCommandsToSubmenu = false;
+            // No confirmation dialog between the picker and the move.
             settings.shouldAskBeforeMovingFolder = false;
           });
 
@@ -158,8 +169,8 @@ describe('recent target ordering (issues #206, #256)', () => {
 
           return { suggestionsAfterMove, suggestionsBeforeMove };
         } finally {
+          await libraryRecordComponent.setLibraryRecordValue('commandSwitches', originalCommandSwitches);
           await settingsComponent.editAndSave((settings) => {
-            settings.shouldAddCommandsToSubmenu = originalSettings.shouldAddCommandsToSubmenu;
             settings.shouldAskBeforeMovingFolder = originalSettings.shouldAskBeforeMovingFolder;
           });
         }

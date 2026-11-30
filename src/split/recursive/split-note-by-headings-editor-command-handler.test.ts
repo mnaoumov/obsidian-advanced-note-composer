@@ -121,7 +121,7 @@ function createMockFile(): TFile {
   return strictProxy<TFile>({ path: 'test/note.md' });
 }
 
-function createMockParams(headingLevel: Level, isPathIgnored = false, shouldAddCommandsToSubmenu = true, shouldBlockCommandOnPath = false): SplitNoteByHeadingsEditorCommandHandlerConstructorParams {
+function createMockParams(headingLevel: Level, isPathIgnored = false, shouldBlockCommandOnPath = false): SplitNoteByHeadingsEditorCommandHandlerConstructorParams {
   return {
     app: strictProxy<App>({
       metadataCache: strictProxy<MetadataCache>({
@@ -135,7 +135,6 @@ function createMockParams(headingLevel: Level, isPathIgnored = false, shouldAddC
       settings: strictProxy<PluginSettings>({
         commandMenuPlacement: vi.fn().mockReturnValue(CommandMenuPlacement.EditorMenu),
         isPathIgnored: vi.fn().mockReturnValue(isPathIgnored),
-        shouldAddCommandsToSubmenu,
         shouldBlockCommandOnPath: vi.fn().mockReturnValue(shouldBlockCommandOnPath),
         shouldBlockVaultDuringOperations: false,
         shouldShowOperationNotices: true
@@ -232,7 +231,7 @@ describe('SplitNoteByHeadingsEditorCommandHandler', () => {
   });
 
   it('should return false from canExecuteEditor when the command is blocked on the path', () => {
-    const params = createMockParams(2, false, true, true);
+    const params = createMockParams(2, false, true);
     const handler = toTestable(new SplitNoteByHeadingsEditorCommandHandler(params));
     const editor = createMockEditor();
     const file = createMockFile();
@@ -455,18 +454,6 @@ describe('SplitNoteByHeadingsEditorCommandHandler', () => {
     const noticeParams = vi.mocked(params.pluginNoticeComponent.showNoticeAfterDelay).mock.calls[0]?.[0];
     expect(noticeParams).toBeDefined();
     expect(noticeParams?.abortController).toBeUndefined();
-  });
-
-  it('should return shouldAddCommandsToSubmenu setting when super returns undefined', () => {
-    const params = createMockParams(2, false, true);
-    const handler = toTestable(new SplitNoteByHeadingsEditorCommandHandler(params));
-    expect(handler.shouldAddCommandToSubmenu()).toBe(true);
-  });
-
-  it('should return false from shouldAddCommandToSubmenu when setting is false', () => {
-    const params = createMockParams(2, false, false);
-    const handler = toTestable(new SplitNoteByHeadingsEditorCommandHandler(params));
-    expect(handler.shouldAddCommandToSubmenu()).toBe(false);
   });
 
   it('should return true from shouldAddToEditorMenu', () => {

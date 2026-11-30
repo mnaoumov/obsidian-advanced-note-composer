@@ -106,22 +106,25 @@ describe('RenameFolderCommandHandler', () => {
     expect(handler.icon).toBe('lucide-pencil');
   });
 
-  it('should offer itself in the folder menu and follow the submenu setting', () => {
+  it('should offer itself in the folder menu', () => {
     initApp();
     const { handler } = createHandler();
     expect(handler.shouldAddToFolderMenu(castTo<FolderCommandHandlerShouldAddToFolderMenuParams>({}))).toBe(true);
-    expect(handler.shouldAddCommandToSubmenu()).toBe(true);
   });
 
-  it('should keep a submenu answer the registering menu surface forced off, and use the setting when it set none', async () => {
+  it('should keep a submenu answer the registering menu surface forced off or on, and fall back to the library default when it set none', async () => {
     initApp();
     const forcedOff = createHandler().handler;
     await registerCommandHandlerStub({ handler: forcedOff, shouldAddCommandToSubmenu: false });
     expect(forcedOff.shouldAddCommandToSubmenu()).toBe(false);
 
+    const forcedOn = createHandler().handler;
+    await registerCommandHandlerStub({ handler: forcedOn, shouldAddCommandToSubmenu: true });
+    expect(forcedOn.shouldAddCommandToSubmenu()).toBe(true);
+
     const unset = createHandler().handler;
     await registerCommandHandlerStub({ handler: unset });
-    expect(unset.shouldAddCommandToSubmenu()).toBe(true);
+    expect(unset.shouldAddCommandToSubmenu()).toBe(false);
   });
 
   it('should be available on an ordinary folder', () => {
@@ -454,7 +457,6 @@ function createHandlerParams(
         nameTransformTemplate: '',
         reorderedFolderNameTemplate: '{{index}}. {{safeFolderName}}',
         replacement: '_',
-        shouldAddCommandsToSubmenu: true,
         shouldBlockCommandOnPath: () => false,
         shouldBlockVaultDuringOperations: false,
         shouldReplaceInvalidTitleCharacters: false,

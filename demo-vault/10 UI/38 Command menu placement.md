@@ -5,7 +5,7 @@ Obsidian has **two** context menus over an open note, and a right-click only eve
 - Right-click **the text** and you get the editor menu — `Cut`, `Copy`, `Format`, and every `Advanced Note Composer` command that applies.
 - Right-click **the empty space beside the text**, the margin `Readable line length` leaves, and you get a much smaller menu: `Readable line length`, `Line numbers`, `Inline title`. The line-number gutter raises that same menu.
 
-The first menu gets long. This plugin alone can put nine items in it, and they sit under everything Obsidian already puts there. By default they take up one row: `Settings -> UI -> Should add commands to submenu` is on, so they open from a single `Advanced Note Composer` entry. Turn it off and each one is listed in the menu itself. Either way, **every command picks which menu it appears in, one command at a time**.
+The first menu gets long. This plugin alone can put nine items in it, and they sit under everything Obsidian already puts there. So **every command picks which menu it appears in, one command at a time**.
 
 ## Try it
 
@@ -56,14 +56,14 @@ Every command that reaches an editor menu at all. Each category's rows are on th
 
 The category sections are there to find a row by, and nothing more: placing one command never moves the rest of its group. That was the whole point of the change — the recursive split could not be demoted to the margin without taking every extract with it.
 
-## Many commands at once
+## Fewer entries in the menus
 
-Each `<Category> command menus` page starts with an `All <Category> commands` row, and the `UI` page has a `Command menus for all commands` row. Each has two buttons:
+Placement decides *which* menu a command reaches. Two more switches decide how much of the menu this plugin takes at all, in the `Commands and menus` section at the end of the plugin settings:
 
-- `Hide all` takes those commands out of both menus. They still run from the command palette and from your hotkeys.
-- `Reset` puts each of them back in the editor menu, its default.
+- `Group commands into a submenu` is on by default, so the editor menu gains **one** `Advanced Note Composer` entry that opens the commands as a submenu. Turning it off lists every command in the menu itself, which is what makes the menu taller than the screen.
+- One switch per command shows or hides it in the context menus. `Hide all` takes every command out at once, and `Reset` shows them all again and puts the submenu switch back on its default.
 
-So keeping only a few commands in the menu is one click on `Hide all`, then turning those few back on.
+A hidden command is gone from both menus, whatever its placement says, and still runs from the command palette and from any hotkey you assigned.
 
 ## What placement does not change
 
@@ -73,4 +73,4 @@ So keeping only a few commands in the menu is one click on `Hide all`, then turn
 
 ## Where the keys live
 
-`commandMenuPlacements`, one entry per command you have moved — see [36 Settings](<./36 Settings.md>).
+`commandMenuPlacements`, one entry per command you have moved — see [36 Settings](<./36 Settings.md>). The `Commands and menus` switches are stored under `__obsidianLib` in the same `data.json`.

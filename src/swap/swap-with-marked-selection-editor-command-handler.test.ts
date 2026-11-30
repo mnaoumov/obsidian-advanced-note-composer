@@ -121,7 +121,6 @@ function createMockParams(options: CreateParamsOptions = {}): HandlerParams {
       settings: strictProxy<PluginSettings>({
         commandMenuPlacement: vi.fn().mockReturnValue(CommandMenuPlacement.EditorMenu),
         isPathIgnored: vi.fn().mockReturnValue(options.isPathIgnored ?? false),
-        shouldAddCommandsToSubmenu: true,
         shouldBlockCommandOnPath: vi.fn().mockReturnValue(options.shouldBlockCommandOnPath ?? false),
         shouldShowOperationNotices: true
       })
@@ -343,10 +342,9 @@ describe('SwapWithMarkedSelectionEditorCommandHandler', () => {
     });
   });
 
-  it('should add to the editor menu and reflect the submenu setting', () => {
+  it('should add to the editor menu', () => {
     const handler = toTestable(new SwapWithMarkedSelectionEditorCommandHandler(createMockParams()));
     expect(handler.shouldAddToEditorMenu()).toBe(true);
-    expect(handler.shouldAddCommandToSubmenu()).toBe(true);
   });
 });
 

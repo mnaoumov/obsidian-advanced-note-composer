@@ -59,7 +59,6 @@ function createContext(file: null | TFile = FILE): MarkdownFileInfo {
 function createHarness(): Harness {
   const settings = strictProxy<PluginSettings>({
     commandMenuPlacement: vi.fn().mockReturnValue(CommandMenuPlacement.EditorMenu),
-    shouldAddCommandsToSubmenu: true,
     shouldBlockCommandOnPath: vi.fn().mockReturnValue(false)
   });
   const generateMarkdownLink = vi.fn().mockReturnValue('[[#Section one]]');

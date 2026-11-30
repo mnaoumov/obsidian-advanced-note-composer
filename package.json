@@ -39,6 +39,7 @@
     "version": "jiti scripts/version.ts"
   },
   "overrides": {
+    "@mnaoumov/obsidian-lib": "$@mnaoumov/obsidian-lib",
     "@microsoft/eslint-plugin-sdl": {
       "eslint-plugin-n": "^17.24.0"
     },
@@ -52,7 +53,7 @@
     "typescript": "$typescript"
   },
   "dependencies": {
-    "@mnaoumov/obsidian-lib": "^12.0.0"
+    "@mnaoumov/obsidian-lib": "^13.1.0"
   },
   "devDependencies": {
     "@codemirror/state": "6.7.6",

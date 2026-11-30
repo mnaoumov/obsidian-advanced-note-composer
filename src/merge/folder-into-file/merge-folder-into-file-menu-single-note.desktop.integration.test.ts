@@ -88,7 +88,7 @@ describe('merge folder into file menu with too few notes (issue #209)', () => {
         /**
          * Builds the folder context menu and reports whether the plugin contributed the merge-folder entry.
          *
-         * With the submenu setting ON the plugin's items are nested, so the whole section's rendered text
+         * With the `Group commands into a submenu` switch ON the plugin's items are nested, so the whole section's rendered text
          * is searched rather than only the top-level item titles.
          *
          * @param targetFolder - The folder to build the menu for.

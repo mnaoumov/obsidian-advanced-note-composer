@@ -542,7 +542,7 @@ describe('name transform with no note open (issue #218)', () => {
             if (item.callback && (item.dom?.textContent ?? '').includes(itemTitle)) {
               return item;
             }
-            // With the submenu setting on — the default — the plugin's items are one level down.
+            // With the `Group commands into a submenu` switch on — the default — the plugin's items are one level down.
             const nested = item.submenu ? findInMenu(item.submenu, itemTitle) : undefined;
             if (nested) {
               return nested;

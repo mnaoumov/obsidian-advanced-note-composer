@@ -72,10 +72,6 @@ export abstract class SelectEditorCommandHandlerBase extends EditorCommandHandle
    */
   protected abstract canSelect(editor: Editor, context: MarkdownFileInfo): boolean;
 
-  protected override getDefaultShouldAddCommandToSubmenu(): boolean {
-    return this.pluginSettingsComponent.settings.shouldAddCommandsToSubmenu;
-  }
-
   protected override shouldAddToEditorMenu(): boolean {
     /*
      * No `!editor.somethingSelected()` gate, unlike `Extract this heading...` (issue #188). That gate

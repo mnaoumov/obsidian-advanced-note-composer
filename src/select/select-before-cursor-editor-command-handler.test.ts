@@ -52,7 +52,6 @@ function createEditorWithSelection(from: EditorPosition, to: EditorPosition): Ed
 function createHandler(): TestableHandler {
   const settings = strictProxy<PluginSettings>({
     commandMenuPlacement: vi.fn().mockReturnValue(CommandMenuPlacement.EditorMenu),
-    shouldAddCommandsToSubmenu: true,
     shouldBlockCommandOnPath: vi.fn().mockReturnValue(false)
   });
   return castTo<TestableHandler>(

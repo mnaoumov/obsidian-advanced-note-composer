@@ -86,7 +86,7 @@ function createMockFile(mtime = 1000): TFile {
 
 const ROOT_FOLDER = strictProxy<TFolder>({ path: '/' });
 
-function createMockParams(isPathIgnored = false, shouldAddCommandsToSubmenu = true, shouldLockAllNotesWhenMarkingSelection = false, shouldBlockCommandOnPath = false): HandlerParams {
+function createMockParams(isPathIgnored = false, shouldLockAllNotesWhenMarkingSelection = false, shouldBlockCommandOnPath = false): HandlerParams {
   return {
     app: strictProxy<App>({
       vault: strictProxy<Vault>({
@@ -103,7 +103,6 @@ function createMockParams(isPathIgnored = false, shouldAddCommandsToSubmenu = tr
       settings: strictProxy<PluginSettings>({
         commandMenuPlacement: vi.fn().mockReturnValue(CommandMenuPlacement.EditorMenu),
         isPathIgnored: vi.fn().mockReturnValue(isPathIgnored),
-        shouldAddCommandsToSubmenu,
         shouldBlockCommandOnPath: vi.fn().mockReturnValue(shouldBlockCommandOnPath),
         shouldLockAllNotesWhenMarkingSelection
       })
@@ -148,12 +147,12 @@ describe('MarkSelectionToMoveEditorCommandHandler', () => {
   });
 
   it('should block canExecuteEditor when the command is blocked on the path', () => {
-    const handler = toTestable(new MarkSelectionToMoveEditorCommandHandler(createMockParams(false, true, false, true)));
+    const handler = toTestable(new MarkSelectionToMoveEditorCommandHandler(createMockParams(false, false, true)));
     expect(handler.canExecuteEditor(createMockEditor(true), createMockContext(createMockFile()))).toBe(false);
   });
 
   it('should allow canExecuteEditor when the command is not blocked on the path', () => {
-    const handler = toTestable(new MarkSelectionToMoveEditorCommandHandler(createMockParams(false, true, false, false)));
+    const handler = toTestable(new MarkSelectionToMoveEditorCommandHandler(createMockParams(false, false, false)));
     expect(handler.canExecuteEditor(createMockEditor(true), createMockContext(createMockFile()))).toBe(true);
   });
 
@@ -199,7 +198,7 @@ describe('MarkSelectionToMoveEditorCommandHandler', () => {
   });
 
   it('should subtree-lock the vault root when shouldLockAllNotesWhenMarkingSelection is on', async () => {
-    const params = createMockParams(false, true, true);
+    const params = createMockParams(false, true);
     const handler = toTestable(new MarkSelectionToMoveEditorCommandHandler(params));
     const file = createMockFile(2000);
 
@@ -246,11 +245,6 @@ describe('MarkSelectionToMoveEditorCommandHandler', () => {
   it('should add to the editor menu', () => {
     const handler = toTestable(new MarkSelectionToMoveEditorCommandHandler(createMockParams()));
     expect(handler.shouldAddToEditorMenu()).toBe(true);
-  });
-
-  it('should reflect the submenu setting', () => {
-    expect(toTestable(new MarkSelectionToMoveEditorCommandHandler(createMockParams(false, true))).shouldAddCommandToSubmenu()).toBe(true);
-    expect(toTestable(new MarkSelectionToMoveEditorCommandHandler(createMockParams(false, false))).shouldAddCommandToSubmenu()).toBe(false);
   });
 });
 

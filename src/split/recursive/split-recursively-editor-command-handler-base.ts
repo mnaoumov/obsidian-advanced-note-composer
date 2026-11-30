@@ -316,10 +316,6 @@ export abstract class SplitRecursivelyEditorCommandHandlerBase extends ActiveEdi
     });
   }
 
-  protected override getDefaultShouldAddCommandToSubmenu(): boolean {
-    return this.pluginSettingsComponent.settings.shouldAddCommandsToSubmenu;
-  }
-
   /**
    * Resolves what this invocation will split, from the cursor and the note's heading cache.
    *

@@ -61,7 +61,6 @@ function createEditor(): Editor {
 function createHandler(range: null | SelectionRange): TestSelectRangeEditorCommandHandler {
   const settings = strictProxy<PluginSettings>({
     commandMenuPlacement: vi.fn().mockReturnValue(CommandMenuPlacement.EditorMenu),
-    shouldAddCommandsToSubmenu: true,
     shouldBlockCommandOnPath: vi.fn().mockReturnValue(false)
   });
   return new TestSelectRangeEditorCommandHandler(strictProxy<App>({}), strictProxy<PluginSettingsComponent>({ settings }), range);

@@ -241,10 +241,6 @@ export abstract class ReorderItemsCommandHandlerBase extends FolderCommandHandle
     });
   }
 
-  protected override getDefaultShouldAddCommandToSubmenu(): boolean {
-    return this.pluginSettingsComponent.settings.shouldAddCommandsToSubmenu;
-  }
-
   /**
    * Resolves the folder whose children are reordered — the whole difference between the two commands.
    *

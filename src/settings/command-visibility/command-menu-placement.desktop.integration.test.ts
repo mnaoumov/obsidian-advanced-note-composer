@@ -203,7 +203,7 @@ describe('command menu placement (issues #252, #254)', () => {
         }
 
         async function setToggle(shouldEnable: boolean): Promise<void> {
-          const settingName = 'Should add commands to submenu';
+          const settingName = 'Group commands into a submenu';
           const settingTab = await openSettingTab();
           const settingItem = await findSettingItem({ app, name: settingName, settingTab });
           const toggleEl = settingItem?.querySelector('.checkbox-container');

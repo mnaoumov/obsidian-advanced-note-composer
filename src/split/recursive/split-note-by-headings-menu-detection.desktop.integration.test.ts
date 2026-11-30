@@ -163,7 +163,7 @@ describe('better split detection on right click (issue #94)', () => {
         }
 
         async function setShouldAddCommandsToSubmenu(shouldEnable: boolean): Promise<void> {
-          const SETTING_NAME = 'Should add commands to submenu';
+          const SETTING_NAME = 'Group commands into a submenu';
           const settingTab = await openSettingTab();
           const settingItem = await findSettingItem({ app, name: SETTING_NAME, settingTab });
           const toggleEl = settingItem?.querySelector('.checkbox-container');

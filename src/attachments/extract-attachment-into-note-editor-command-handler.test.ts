@@ -162,8 +162,7 @@ function createContext(file: null | TFile = PARENT_FILE): MarkdownFileInfo {
 function createHarness(): Harness {
   const settings = strictProxy<PluginSettings>({
     attachmentExtensions: [],
-    replacement: '_',
-    shouldAddCommandsToSubmenu: true
+    replacement: '_'
   });
   const getFileCache = vi.fn().mockReturnValue(CACHE);
   const showNotice = vi.fn();
@@ -214,9 +213,8 @@ describe('ExtractAttachmentIntoNoteEditorCommandHandler', () => {
     expect(handler.name).toBe('Extract attachment into its own note');
   });
 
-  it('should delegate the menu placement and the submenu flag to the settings', () => {
+  it('should delegate the menu placement to the settings', () => {
     const { handler } = createHarness();
-    expect(handler.shouldAddCommandToSubmenu()).toBe(true);
     expect(handler.shouldAddToEditorMenu()).toBe(true);
     expect(handler.shouldAddToViewportMenu(strictProxy<MarkdownView>({}), 'source', '')).toBe(false);
     expect(vi.mocked(checkShouldAddCommandToEditorMenu)).toHaveBeenCalledWith(expect.objectContaining({ commandId: 'extract-attachment-into-own-note' }));

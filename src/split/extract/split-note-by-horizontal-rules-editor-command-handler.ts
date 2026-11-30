@@ -172,10 +172,6 @@ export class SplitNoteByHorizontalRulesEditorCommandHandler extends EditorComman
     });
   }
 
-  protected override getDefaultShouldAddCommandToSubmenu(): boolean {
-    return this.pluginSettingsComponent.settings.shouldAddCommandsToSubmenu;
-  }
-
   protected override shouldAddToEditorMenu(editor: Editor, context: MarkdownFileInfo): boolean {
     super.shouldAddToEditorMenu(editor, context);
     return checkShouldAddCommandToEditorMenu({

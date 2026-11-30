@@ -317,7 +317,6 @@ describe('PluginSettings', () => {
     expect(settings.nameTransformTemplate).toBe('');
     expect(settings.releaseNotesShown).toEqual([]);
     expect(settings.replacement).toBe('_');
-    expect(settings.shouldAddCommandsToSubmenu).toBe(true);
     expect(settings.shouldAddInvalidTitleToNoteAlias).toBe(true);
     expect(settings.shouldAllowOnlyCurrentFolderByDefault).toBe(false);
     expect(settings.shouldAllowSplitIntoUnresolvedPathByDefault).toBe(true);

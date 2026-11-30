@@ -62,7 +62,6 @@ interface CapturedConfirmParams {
 
 interface MockParamsOptions {
   readonly isPathIgnored?: boolean;
-  readonly shouldAddCommandsToSubmenu?: boolean;
   readonly shouldAskBeforeSplitting?: boolean;
   readonly shouldBlockCommandOnPath?: boolean;
   readonly shouldSplitRecursivelyIntoDefaultNewNoteFolder?: boolean;
@@ -277,7 +276,6 @@ function createMockParams(options?: MockParamsOptions): SplitNoteByHeadingsRecur
         commandMenuPlacement: vi.fn().mockReturnValue(CommandMenuPlacement.EditorMenu),
         isPathIgnored: vi.fn().mockReturnValue(options?.isPathIgnored ?? false),
         reorderedFolderNameTemplate: '{{index}}. {{safeFolderName}}',
-        shouldAddCommandsToSubmenu: options?.shouldAddCommandsToSubmenu ?? true,
         shouldAskBeforeSplitting: options?.shouldAskBeforeSplitting ?? false,
         shouldBlockCommandOnPath: vi.fn().mockReturnValue(options?.shouldBlockCommandOnPath ?? false),
         shouldBlockVaultDuringOperations: false,
@@ -853,16 +851,6 @@ describe('SplitNoteByHeadingsRecursivelyEditorCommandHandler', () => {
     expect(renderedCodeBlocks).toContain('A');
     expect(renderedCodeBlocks).toContain('    B');
     expect(fragment.querySelector('h2')?.textContent).toBe('Notes that will be created');
-  });
-
-  it('should return the shouldAddCommandsToSubmenu setting when super returns undefined', () => {
-    const handler = toTestable(new SplitNoteByHeadingsRecursivelyEditorCommandHandler(createMockParams({ shouldAddCommandsToSubmenu: true })));
-    expect(handler.shouldAddCommandToSubmenu()).toBe(true);
-  });
-
-  it('should return false from shouldAddCommandToSubmenu when the setting is false', () => {
-    const handler = toTestable(new SplitNoteByHeadingsRecursivelyEditorCommandHandler(createMockParams({ shouldAddCommandsToSubmenu: false })));
-    expect(handler.shouldAddCommandToSubmenu()).toBe(false);
   });
 
   it('should return true from shouldAddToEditorMenu when nothing is selected', () => {

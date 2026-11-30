@@ -96,7 +96,7 @@ function createMockFile(): TFile {
   return strictProxy<TFile>({ path: 'test/note.md' });
 }
 
-function createMockParams(isPathIgnored = false, shouldAddCommandsToSubmenu = true, shouldBlockCommandOnPath = false): HandlerParams {
+function createMockParams(isPathIgnored = false, shouldBlockCommandOnPath = false): HandlerParams {
   return {
     app: strictProxy<App>({}),
     consoleDebugComponent: strictProxy<ConsoleDebugComponent>({
@@ -109,7 +109,6 @@ function createMockParams(isPathIgnored = false, shouldAddCommandsToSubmenu = tr
       settings: strictProxy<PluginSettings>({
         commandMenuPlacement: vi.fn().mockReturnValue(CommandMenuPlacement.EditorMenu),
         isPathIgnored: vi.fn().mockReturnValue(isPathIgnored),
-        shouldAddCommandsToSubmenu,
         shouldBlockCommandOnPath: vi.fn().mockReturnValue(shouldBlockCommandOnPath)
       })
     }),
@@ -152,7 +151,7 @@ describe('ExtractBetweenHorizontalRulesEditorCommandHandler', () => {
   });
 
   it('should return false from canExecuteEditor when the command is blocked on the path', () => {
-    const handler = toTestable(new ExtractBetweenHorizontalRulesEditorCommandHandler(createMockParams(false, true, true)));
+    const handler = toTestable(new ExtractBetweenHorizontalRulesEditorCommandHandler(createMockParams(false, true)));
     mockGetSelectionBetweenHorizontalRules.mockReturnValue(RANGE);
     expect(handler.canExecuteEditor(createMockEditor(), createMockContext(createMockFile()))).toBe(false);
   });
@@ -234,16 +233,6 @@ describe('ExtractBetweenHorizontalRulesEditorCommandHandler', () => {
   it('should return true from shouldAddToEditorMenu', () => {
     const handler = toTestable(new ExtractBetweenHorizontalRulesEditorCommandHandler(createMockParams()));
     expect(handler.shouldAddToEditorMenu(createMockEditor(), createMockContext(createMockFile()))).toBe(true);
-  });
-
-  it('should return shouldAddCommandsToSubmenu setting value', () => {
-    const handler = toTestable(new ExtractBetweenHorizontalRulesEditorCommandHandler(createMockParams(false, true)));
-    expect(handler.shouldAddCommandToSubmenu()).toBe(true);
-  });
-
-  it('should return false from shouldAddCommandToSubmenu when setting is false', () => {
-    const handler = toTestable(new ExtractBetweenHorizontalRulesEditorCommandHandler(createMockParams(false, false)));
-    expect(handler.shouldAddCommandToSubmenu()).toBe(false);
   });
 });
 

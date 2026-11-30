@@ -44,12 +44,14 @@ interface BulkRenameProbeResult {
   readonly previewText: string;
 }
 
-interface ComponentTreeNode {
-  readonly _children?: ComponentTreeNode[];
-  readonly editAndSave?: unknown;
-  readonly settings?: SubmenuSettings;
+interface LibraryRecordCarrier {
+  readonly pluginSettingsComponent?: LibraryRecordSettingsComponent;
 }
 
+interface LibraryRecordSettingsComponent {
+  readonly getLibraryRecordValue: (key: string) => unknown;
+  readonly setLibraryRecordValue: (key: string, value: unknown) => Promise<void>;
+}
 interface PhoneLayoutMeasurement {
   readonly areButtonsSideBySide: boolean;
   readonly areFlagsOnOneRow: boolean;
@@ -59,16 +61,6 @@ interface PhoneLayoutMeasurement {
   readonly previewFullHeight: number;
   readonly previewHeight: number;
   readonly visibleDescriptionCount: number;
-}
-
-interface SettingsCarrier {
-  readonly editAndSave: (editor: (settings: SubmenuSettings) => void) => Promise<void>;
-  readonly settings: SubmenuSettings;
-}
-
-interface SubmenuSettings {
-  // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Test setup and callbacks reassign this shared fixture state.
-  shouldAddCommandsToSubmenu: boolean;
 }
 
 async function runBulkRename(files: Readonly<Record<string, string>>, input: BulkRenameProbeArguments): Promise<BulkRenameProbeResult> {
@@ -85,18 +77,20 @@ async function runBulkRename(files: Readonly<Record<string, string>>, input: Bul
         await app.vault.create(path, content);
       }
 
-      const settingsComponent = findSettingsComponent();
-      const isOriginalSubmenu = settingsComponent.settings.shouldAddCommandsToSubmenu;
       // A phone carries both classes: `is-mobile` stacks the dialog buttons, `is-phone` lays the content out.
+      const settingsComponent = (app.plugins.getPlugin(pluginId) as LibraryRecordCarrier | null)?.pluginSettingsComponent;
+      if (!settingsComponent) {
+        throw new Error('Plugin settings component was not found.');
+      }
+      const originalCommandSwitches = settingsComponent.getLibraryRecordValue('commandSwitches');
       const PHONE_CLASSES = ['is-mobile', 'is-phone'];
       const originalPhoneClasses = new Set(PHONE_CLASSES.filter((cls) => document.body.hasClass(cls)));
       try {
         if (shouldUsePhoneLayout) {
           document.body.addClasses(PHONE_CLASSES);
         }
-        await settingsComponent.editAndSave((settings) => {
-          settings.shouldAddCommandsToSubmenu = false;
-        });
+        // Flat menu items, so the command's item is directly in `menu.items`.
+        await settingsComponent.setLibraryRecordValue('commandSwitches', { ...(originalCommandSwitches as object | undefined), shouldAddCommandsToSubmenu: false });
 
         const abstractFiles = paths.map((path) => {
           const abstractFile = app.vault.getAbstractFileByPath(path);
@@ -176,9 +170,7 @@ async function runBulkRename(files: Readonly<Record<string, string>>, input: Bul
         };
       } finally {
         document.body.removeClasses(PHONE_CLASSES.filter((cls) => !originalPhoneClasses.has(cls)));
-        await settingsComponent.editAndSave((settings) => {
-          settings.shouldAddCommandsToSubmenu = isOriginalSubmenu;
-        });
+        await settingsComponent.setLibraryRecordValue('commandSwitches', originalCommandSwitches);
       }
 
       function measurePhoneLayout(): PhoneLayoutMeasurement {
@@ -212,24 +204,6 @@ async function runBulkRename(files: Readonly<Record<string, string>>, input: Bul
           visibleDescriptionCount: [...document.querySelectorAll<HTMLElement>(`${modalSelector} .setting-item-description`)]
             .filter((el) => el.offsetHeight > 0).length
         };
-      }
-
-      function findSettingsComponent(): SettingsCarrier {
-        const plugin = app.plugins.getPlugin(pluginId) as ComponentTreeNode | null;
-        const queue: ComponentTreeNode[] = plugin ? [plugin] : [];
-        while (queue.length > 0) {
-          const node = queue.shift();
-          if (!node) {
-            continue;
-          }
-          if (typeof node.editAndSave === 'function' && typeof node.settings?.shouldAddCommandsToSubmenu === 'boolean') {
-            return node as SettingsCarrier;
-          }
-          if (node._children) {
-            queue.push(...node._children);
-          }
-        }
-        throw new Error('Settings component was not found.');
       }
     },
     input: { ...input, files, pluginId: PLUGIN_ID },

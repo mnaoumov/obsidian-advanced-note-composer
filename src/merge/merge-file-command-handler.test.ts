@@ -93,7 +93,6 @@ function createMockFile(path = 'test/note.md'): TFile {
 
 function createMockParams(
   isPathIgnored = false,
-  shouldAddCommandsToSubmenu = true,
   shouldBlockCommandOnPath = false,
   shouldOfferExcludedPathsAsMergeDestinations = false
 ): MergeFileCommandHandlerConstructorParams {
@@ -104,7 +103,6 @@ function createMockParams(
     pluginSettingsComponent: strictProxy<PluginSettingsComponent>({
       settings: strictProxy<PluginSettings>({
         isPathIgnored: vi.fn().mockReturnValue(isPathIgnored),
-        shouldAddCommandsToSubmenu,
         shouldBlockCommandOnPath: vi.fn().mockReturnValue(shouldBlockCommandOnPath),
         shouldMoveAttachmentsWhenMergingFile: true,
         shouldOfferExcludedPathsAsMergeDestinations
@@ -152,7 +150,7 @@ describe('MergeFileCommandHandler', () => {
   });
 
   it('should return false from canExecuteFile when the command is blocked on the path', () => {
-    const params = createMockParams(false, true, true);
+    const params = createMockParams(false, true);
     const handler = toTestable(new MergeFileCommandHandler(params));
     const file = createMockFile();
 
@@ -232,7 +230,7 @@ describe('MergeFileCommandHandler', () => {
   // setting, so what the picker was allowed to OFFER is exactly what the composer is allowed to write
   // into. The composer defaults the flag to `false`, which is why NOT passing it looked like working code.
   it('should let the merge into an excluded target through when excluded destinations are offered', async () => {
-    const params = createMockParams(false, true, false, true);
+    const params = createMockParams(false, false, true);
     const handler = toTestable(new MergeFileCommandHandler(params));
     const file = createMockFile();
     const targetFile = createMockFile();
@@ -256,26 +254,18 @@ describe('MergeFileCommandHandler', () => {
     expect(MockMergeComposer.mock.calls[0]?.[0]).toMatchObject({ shouldMergeIgnoredTarget: true });
   });
 
-  it('should return shouldAddCommandsToSubmenu setting when super returns undefined', () => {
-    const params = createMockParams(false, true);
-    const handler = toTestable(new MergeFileCommandHandler(params));
-    expect(handler.shouldAddCommandToSubmenu()).toBe(true);
-  });
-
-  it('should return false from shouldAddCommandToSubmenu when setting is false', () => {
-    const params = createMockParams(false, false);
-    const handler = toTestable(new MergeFileCommandHandler(params));
-    expect(handler.shouldAddCommandToSubmenu()).toBe(false);
-  });
-
-  it('should keep a submenu answer the registering menu surface forced off, and use the setting when it set none', async () => {
-    const forcedOff = toTestable(new MergeFileCommandHandler(createMockParams(false, true)));
+  it('should keep a submenu answer the registering menu surface forced off or on, and fall back to the library default when it set none', async () => {
+    const forcedOff = toTestable(new MergeFileCommandHandler(createMockParams(false)));
     await registerCommandHandlerStub({ handler: forcedOff, shouldAddCommandToSubmenu: false });
     expect(forcedOff.shouldAddCommandToSubmenu()).toBe(false);
 
-    const unset = toTestable(new MergeFileCommandHandler(createMockParams(false, true)));
+    const forcedOn = toTestable(new MergeFileCommandHandler(createMockParams(false)));
+    await registerCommandHandlerStub({ handler: forcedOn, shouldAddCommandToSubmenu: true });
+    expect(forcedOn.shouldAddCommandToSubmenu()).toBe(true);
+
+    const unset = toTestable(new MergeFileCommandHandler(createMockParams(false)));
     await registerCommandHandlerStub({ handler: unset });
-    expect(unset.shouldAddCommandToSubmenu()).toBe(true);
+    expect(unset.shouldAddCommandToSubmenu()).toBe(false);
   });
 
   it('should return false for link-context-menu source in shouldAddToFileMenu', () => {
@@ -327,7 +317,7 @@ describe('MergeFileCommandHandler', () => {
   });
 
   it('should refuse canExecuteFiles when the command is blocked on a path', () => {
-    const params = createMockParams(false, true, true);
+    const params = createMockParams(false, true);
     const handler = toTestable(new MergeFileCommandHandler(params));
     isMarkdownFileMock.mockReturnValue(true);
 
