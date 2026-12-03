@@ -1,5 +1,8 @@
+import { BULK_OPERATION_LOCK_FILE_NAME } from '@mnaoumov/obsidian-lib/bulk-operation';
 import { execFileSync } from 'node:child_process';
 import {
+  existsSync,
+  mkdirSync,
   rmSync,
   writeFileSync
 } from 'node:fs';
@@ -22,8 +25,12 @@ import {
  * removes the `.git` folder afterwards; Obsidian never indexes dot-folders, so no other suite sees it.
  */
 const PLUGIN_ID = 'advanced-note-composer';
-const POLL_INTERVAL_IN_MILLISECONDS = 250;
-const COMMIT_TIMEOUT_IN_MILLISECONDS = 25_000;
+// Only a guard against a run that never ends: the wait follows the run's own lock, because the run calls git several
+// times, and on a loaded machine each call can take seconds.
+const RUN_TIMEOUT_IN_MILLISECONDS = 180_000;
+const RUN_POLL_INTERVAL_IN_MILLISECONDS = 200;
+// The guard above has to expire before the test does, so a run that never ends is reported by name.
+const TEST_TIMEOUT_IN_MILLISECONDS = 240_000;
 
 interface BulkCommitSettings {
   // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Test setup and callbacks reassign this shared fixture state.
@@ -85,14 +92,37 @@ async function setSettings(input: SetSettingsInput): Promise<void> {
   });
 }
 
-async function waitForGit(description: string, isDone: () => boolean): Promise<void> {
-  const deadline = Date.now() + COMMIT_TIMEOUT_IN_MILLISECONDS;
-  while (!isDone()) {
-    if (Date.now() > deadline) {
-      throw new Error(`Timed out waiting for ${description}. git log:\n${git('log', '--format=%s')}`);
+/**
+ * Waits for the run to end and returns its commit.
+ *
+ * The run holds its lock file in the git directory from before its first commit until after its last one, so the
+ * wait ends when the lock has gone and the commit is there, however long the machine takes.
+ *
+ * @returns The commit's sha.
+ */
+async function waitForOperationCommit(): Promise<string> {
+  const lockPath = join(vaultPath, '.git', BULK_OPERATION_LOCK_FILE_NAME);
+  const start = performance.now();
+  let hasRunStarted = false;
+  while (performance.now() - start < RUN_TIMEOUT_IN_MILLISECONDS) {
+    if (existsSync(lockPath)) {
+      hasRunStarted = true;
+    } else {
+      // A quick run may have come and gone before the first look, so the commit counts on its own.
+      const sha = git('log', '--format=%H', '-1', '--grep=^OP[0-9]+: ', '--extended-regexp');
+      if (sha) {
+        return sha;
+      }
+
+      if (hasRunStarted) {
+        throw new Error('The run ended without an OP commit');
+      }
     }
-    await sleep(POLL_INTERVAL_IN_MILLISECONDS);
+
+    await sleep(RUN_POLL_INTERVAL_IN_MILLISECONDS);
   }
+
+  throw new Error(`The run ${hasRunStarted ? 'did not end' : 'never took its lock'} within ${String(RUN_TIMEOUT_IN_MILLISECONDS)} ms`);
 }
 
 describe('bulk-operation commits', () => {
@@ -101,6 +131,10 @@ describe('bulk-operation commits', () => {
     git('config', 'user.name', 'Integration Test');
     git('config', 'user.email', 'integration-test@example.invalid');
     git('config', 'commit.gpgsign', 'false');
+    // Hooks from the machine's global config must not decide whether the suite's commits land.
+    const hooksPath = join(vaultPath, '.git', 'test-hooks');
+    mkdirSync(hooksPath);
+    git('config', 'core.hooksPath', hooksPath);
     // Dot-folders hold the app's own state and the trash, which change on every click and are not what the
     // suite is about.
     writeFileSync(join(vaultPath, '.gitignore'), '.*/\n');
@@ -148,7 +182,7 @@ describe('bulk-operation commits', () => {
       vaultPath
     });
 
-    await waitForGit('the OP commit', () => git('log', '-1', '--format=%s').startsWith('OP'));
+    await waitForOperationCommit();
 
     const subjects = git('log', '--format=%s').split('\n');
     expect(subjects).toEqual(['OP1: Flatten folder bulk-src into /', 'chore: before OP1', 'baseline']);
@@ -180,5 +214,5 @@ describe('bulk-operation commits', () => {
 
     expect(state).toEqual({ alpha: 'alpha body', beta: 'beta body', isBetaGoneFromRoot: true, isPendingKept: true });
     expect(git('status', '--porcelain')).toBe('');
-  });
+  }, TEST_TIMEOUT_IN_MILLISECONDS);
 });
