@@ -1132,4 +1132,16 @@ describe('retired shouldAddCommandsToSubmenu', () => {
     });
     expect(component.getLibraryRecordValue('commandSwitches')).toEqual({ hiddenCommandIds: ['a'], shouldAddCommandsToSubmenu: false });
   });
+
+  it('should carry a false imported from an old export', async () => {
+    const { component } = await loadAndCaptureSave({});
+    await component.importFromJson(JSON.stringify({ shouldAddCommandsToSubmenu: false }));
+    expect(component.getLibraryRecordValue('commandSwitches')).toEqual({ shouldAddCommandsToSubmenu: false });
+  });
+
+  it('should write no switch when an imported export holds the old default', async () => {
+    const { component } = await loadAndCaptureSave({});
+    await component.importFromJson(JSON.stringify({ shouldAddCommandsToSubmenu: true }));
+    expect(component.getLibraryRecordValue('commandSwitches')).toBeUndefined();
+  });
 });
