@@ -1,4 +1,7 @@
-import type { ReadonlyPluginSettingsState } from '@mnaoumov/obsidian-lib/components/plugin-settings-component';
+import type {
+  PluginSettingsImportResult,
+  ReadonlyPluginSettingsState
+} from '@mnaoumov/obsidian-lib/components/plugin-settings-component';
 import type { DataHandler } from '@mnaoumov/obsidian-lib/data-handler';
 import type { PluginEventSource } from '@mnaoumov/obsidian-lib/plugin/plugin-event-source';
 import type { MaybeReturn } from '@mnaoumov/typescript-lib/type';
@@ -213,6 +216,21 @@ export class PluginSettingsComponent extends PluginSettingsComponentBase<PluginS
   }
 
   /**
+   * Imports the settings, carrying a retired `shouldAddCommandsToSubmenu: false` from an old export into the command
+   * switches. An import runs the legacy converters but no load, so `onLoadSettings` alone would leave the submenu on
+   * until the next reload.
+   *
+   * @param json - The JSON text.
+   * @param context - The save context.
+   * @returns The import result.
+   */
+  public override async importFromJson(json: string, context?: unknown): Promise<PluginSettingsImportResult> {
+    const result = await super.importFromJson(json, context);
+    await this.moveRetiredSubmenuSetting();
+    return result;
+  }
+
+  /**
    * Carries a retired `shouldAddCommandsToSubmenu: false` into obsidian-lib's command switches (issue #317), so a
    * vault that turned the submenu off keeps its flat menus. `true` was the default, which an absent switch already
    * means, and a submenu choice already made in the switches is never overwritten.
@@ -222,18 +240,7 @@ export class PluginSettingsComponent extends PluginSettingsComponentBase<PluginS
    */
   protected override async onLoadSettings(loadedState: ReadonlyPluginSettingsState<PluginSettings>, isInitialLoad: boolean): Promise<void> {
     await super.onLoadSettings(loadedState, isInitialLoad);
-    const retiredShouldAddCommandsToSubmenu = this.retiredShouldAddCommandsToSubmenu;
-    this.retiredShouldAddCommandsToSubmenu = undefined;
-    if (retiredShouldAddCommandsToSubmenu !== false) {
-      return;
-    }
-
-    const commandSwitchesRecord = parseCommandSwitchesRecord(this.getLibraryRecordValue(COMMAND_SWITCHES_RECORD_KEY));
-    if (commandSwitchesRecord.shouldAddCommandsToSubmenu !== undefined) {
-      return;
-    }
-
-    await this.setLibraryRecordValue(COMMAND_SWITCHES_RECORD_KEY, { ...commandSwitchesRecord, shouldAddCommandsToSubmenu: false });
+    await this.moveRetiredSubmenuSetting();
   }
 
   protected override registerLegacySettingsConverters(): void {
@@ -482,6 +489,21 @@ export class PluginSettingsComponent extends PluginSettingsComponentBase<PluginS
     this.registerValidator('keepSeparateFolderNames', pathsValidator);
     // Issue #296's sibling IS a path list, with the same all-or-nothing fallback on a broken entry.
     this.registerValidator('keepSeparateFolderPaths', pathsValidator);
+  }
+
+  private async moveRetiredSubmenuSetting(): Promise<void> {
+    const retiredShouldAddCommandsToSubmenu = this.retiredShouldAddCommandsToSubmenu;
+    this.retiredShouldAddCommandsToSubmenu = undefined;
+    if (retiredShouldAddCommandsToSubmenu !== false) {
+      return;
+    }
+
+    const commandSwitchesRecord = parseCommandSwitchesRecord(this.getLibraryRecordValue(COMMAND_SWITCHES_RECORD_KEY));
+    if (commandSwitchesRecord.shouldAddCommandsToSubmenu !== undefined) {
+      return;
+    }
+
+    await this.setLibraryRecordValue(COMMAND_SWITCHES_RECORD_KEY, { ...commandSwitchesRecord, shouldAddCommandsToSubmenu: false });
   }
 }
 
