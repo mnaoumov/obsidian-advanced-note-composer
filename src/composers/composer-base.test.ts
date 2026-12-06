@@ -578,32 +578,41 @@ describe('fixFootnotes', () => {
     stubProcessFrontMatterNoop();
     const composer = createComposer({ settingsOverrides: { shouldFixFootnotesByDefault: true } });
     composer.selectionsToReturn = [{ endOffset: 100, startOffset: 0 }];
-    vi.spyOn(app.vault, 'cachedRead')
-      .mockResolvedValueOnce('source [^fn1] and [^fn1] again')
-      .mockResolvedValueOnce('target [^fn1]');
-    vi.mocked(getCacheSafe).mockResolvedValue({
-      features: [],
+    vi.spyOn(app.vault, 'cachedRead').mockResolvedValueOnce('source [^fn1] and [^fn1] again');
+    vi.mocked(getCacheSafe)
+      .mockResolvedValueOnce({
+        features: [],
+        footnoteRefs: [
+          { id: 'fn1', position: { end: { col: 13, line: 0, offset: 13 }, start: { col: 7, line: 0, offset: 7 } } },
+          { id: 'fn1', position: { end: { col: 27, line: 0, offset: 27 }, start: { col: 18, line: 0, offset: 18 } } }
+        ],
+        footnotes: []
+      })
+      .mockResolvedValueOnce({
+        features: [],
+        footnoteRefs: [{ id: 'fn1', position: { end: { col: 13, line: 0, offset: 13 }, start: { col: 7, line: 0, offset: 7 } } }]
+      });
+    // What the parser finds in the moved content: two references, and not the `[^fn1]` in the code span.
+    vi.mocked(app.metadataCache.computeMetadataAsync).mockResolvedValueOnce({
       footnoteRefs: [
-        { id: 'fn1', position: { end: { col: 13, line: 0, offset: 13 }, start: { col: 7, line: 0, offset: 7 } } },
-        { id: 'fn1', position: { end: { col: 27, line: 0, offset: 27 }, start: { col: 18, line: 0, offset: 18 } } }
-      ],
-      footnotes: []
+        { id: 'fn1', position: { end: { col: 11, line: 0, offset: 11 }, start: { col: 5, line: 0, offset: 5 } } },
+        { id: 'fn1', position: { end: { col: 22, line: 0, offset: 22 }, start: { col: 16, line: 0, offset: 16 } } }
+      ]
     });
 
-    await composer.callInsertIntoTargetFile('text [^fn1] and [^fn1] again');
+    await composer.callInsertIntoTargetFile('text [^fn1] and [^fn1] in `[^fn1]`');
 
-    // The source id collides with the target's existing [^fn1], so it is renamed to [^fn1-1].
-    expect(await readTarget()).toContain('[^fn1-1]');
+    // The source id collides with the target's existing [^fn1], so each reference is renamed to [^fn1-1], and
+    // the code span keeps its text.
+    expect(await readTarget()).toContain('text [^fn1-1] and [^fn1-1] in `[^fn1]`');
   });
 
   it('should keep a fresh footnote id and skip refs outside the selection', async () => {
     stubProcessFrontMatterNoop();
     const composer = createComposer({ settingsOverrides: { shouldFixFootnotesByDefault: true } });
     composer.selectionsToReturn = [{ endOffset: 100, startOffset: 0 }];
-    vi.spyOn(app.vault, 'cachedRead')
-      .mockResolvedValueOnce('source [^uniq]')
-      .mockResolvedValueOnce('target with no footnotes');
-    vi.mocked(getCacheSafe).mockResolvedValue({
+    vi.spyOn(app.vault, 'cachedRead').mockResolvedValueOnce('source [^uniq]');
+    vi.mocked(getCacheSafe).mockResolvedValueOnce({
       features: [],
       footnoteRefs: [
         { id: 'uniq', position: { end: { col: 11, line: 0, offset: 11 }, start: { col: 5, line: 0, offset: 5 } } },

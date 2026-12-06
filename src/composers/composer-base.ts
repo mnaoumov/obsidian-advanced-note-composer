@@ -30,7 +30,6 @@ import {
   extractDefaultExportInterop,
   normalizeOptionalProperties
 } from '@mnaoumov/typescript-lib/object-utils';
-import { replaceAll } from '@mnaoumov/typescript-lib/string';
 import {
   App,
   Editor,
@@ -60,6 +59,10 @@ import { buildExtractedSubpathPredicate } from '../split/extracted-link-targets.
 import { resolveTemplateTokens } from '../templates/template-tokens.ts';
 import { recordPendingTemplaterCursor } from '../templates/templater/templater-cursor.ts';
 import { buildOperationNoticeContent } from '../ui/operation-notices.ts';
+import {
+  getFootnoteIds,
+  renameFootnoteIds
+} from './footnote-ids.ts';
 import {
   extractFrontmatter,
   mergeRecursively
@@ -702,10 +705,8 @@ export abstract class ComposerBase {
 
     const sourceCache = await getCacheSafe(this.app, this.sourceFile);
     const sourceContent = await this.app.vault.cachedRead(this.sourceFile);
-    const targetContent = await this.app.vault.cachedRead(this.targetFile);
-
-    const FOOTNOTE_ID_REG_EXP = /\[\^(?<FootnoteId>[^\s\]]+?)\]/g;
-    const existingTargetIds = new Set<string>([...targetContent.matchAll(FOOTNOTE_ID_REG_EXP)].map((match) => match.groups?.['FootnoteId'] ?? ''));
+    // Only the target's real footnotes count as taken: a `[^1]` in its code is text and claims no id.
+    const existingTargetIds = getFootnoteIds(await getCacheSafe(this.app, this.targetFile));
 
     const selections = await this.getSelections();
 
@@ -741,14 +742,8 @@ export abstract class ComposerBase {
       }
     }
 
-    targetContentToInsert = replaceAll({
-      $string: targetContentToInsert,
-      replacer: ({ groups }) => {
-        const footnoteId = groups?.['FootnoteId'] ?? '';
-        return `[^${targetFootnoteIdRenameMap.get(footnoteId) ?? footnoteId}]`;
-      },
-      searchValue: FOOTNOTE_ID_REG_EXP
-    });
+    // Renamed at the offsets the parser reports, so a `[^id]` in code, math or a comment keeps its text.
+    targetContentToInsert = await renameFootnoteIds({ app: this.app, content: targetContentToInsert, renameMap: targetFootnoteIdRenameMap });
 
     this.updateEditorSelections({ sourceCache, sourceFootnoteIdsToRemove, sourceFootnoteIdsToRestore });
 
