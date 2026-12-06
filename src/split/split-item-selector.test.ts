@@ -376,29 +376,6 @@ describe('SplitItemSelector', () => {
       expect(result.isNewTargetFile).toBe(true);
     });
 
-    it('should use empty string when unresolved item has no linktext', async () => {
-      const app = createMockApp();
-      const pluginSettingsComponent = createMockPluginSettingsComponent();
-      const sourceFile = createMockFile('source', 'source.md');
-      const item = mockItem({ type: 'unresolved' });
-
-      const selector = new SplitItemSelector({
-        app,
-        inputValue: 'ignored',
-        isModifier: false,
-        item,
-        pluginSettingsComponent,
-        shouldAllowOnlyCurrentFolder: false,
-        shouldTreatTitleAsPath: true,
-        sourceFile,
-        splitTargetMode: SplitTargetMode.Create
-      });
-
-      const result = await selector.selectItem();
-
-      expect(result.isNewTargetFile).toBe(true);
-    });
-
     it('should return existing file when item type is file with file property', async () => {
       const existingFile = createMockFile('existing', 'existing.md');
       const app = createMockApp();
@@ -501,9 +478,10 @@ describe('SplitItemSelector', () => {
       const app = createMockApp();
       const pluginSettingsComponent = createMockPluginSettingsComponent();
       const sourceFile = createMockFile('source', 'source.md');
-      // Not a `strictProxy`: a `Create` now asks any chosen item which folder it names (issue #238), so it
-      // reads `file` / `item` on a row that carries neither.
+      // Not a `strictProxy`: a `Create` now asks any chosen item which folder it names (issue #238). A bookmark
+      // of a folder names no note, so the folder comes from the settings.
       const item = mockItem({
+        item: { type: 'folder' },
         type: 'bookmark'
       });
 

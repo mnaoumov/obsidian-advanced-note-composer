@@ -91,7 +91,7 @@ export class SplitItemSelector extends ItemSelectorBase {
     if (this.item?.type === 'unresolved') {
       return {
         isNewTargetFile: true,
-        targetFile: await this.createNewMarkdownFileFromLinktext(this.item.linktext ?? '')
+        targetFile: await this.createNewMarkdownFileFromLinktext(this.item.linktext)
       };
     }
 

@@ -28,9 +28,9 @@ import type { Item } from './suggest-modal-base.ts';
  * @returns The existing note, or `null`.
  */
 export function resolveExistingItemFile(app: App, item: Item | null | undefined): null | TFile {
-  if (item?.file) {
+  if (item && 'file' in item) {
     return item.file;
   }
 
-  return item?.type === 'bookmark' && item.item?.type === 'file' ? app.vault.getFileByPath(item.item.path ?? '') : null;
+  return item?.type === 'bookmark' && item.item.type === 'file' ? app.vault.getFileByPath(item.item.path ?? '') : null;
 }

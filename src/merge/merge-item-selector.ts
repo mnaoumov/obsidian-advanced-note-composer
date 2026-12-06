@@ -19,7 +19,7 @@ export class MergeItemSelector extends ItemSelectorBase {
 
   public override async selectItem(): Promise<SelectItemResult> {
     if (this.isModifier || this.item?.type === 'unresolved') {
-      const fileName = this.item?.type === 'unresolved' ? this.item.linktext ?? '' : this.inputValue;
+      const fileName = this.item?.type === 'unresolved' ? this.item.linktext : this.inputValue;
       const parentFolder = this.app.fileManager.getNewFileParent(this.sourceFile.path, fileName);
 
       const existingFile = this.app.metadataCache.getFirstLinkpathDest(join(parentFolder.path, fileName), '');
@@ -36,7 +36,7 @@ export class MergeItemSelector extends ItemSelectorBase {
       };
     }
 
-    if (this.item?.type === 'bookmark' && this.item.item?.type === 'file') {
+    if (this.item?.type === 'bookmark' && this.item.item.type === 'file') {
       const bookmarkFile = this.app.vault.getFileByPath(this.item.item.path ?? '');
       if (bookmarkFile) {
         return {
@@ -48,7 +48,7 @@ export class MergeItemSelector extends ItemSelectorBase {
       throw new Error('Bookmark file not found');
     }
 
-    if (this.item?.file) {
+    if (this.item && 'file' in this.item) {
       return {
         isNewTargetFile: false,
         targetFile: this.item.file
