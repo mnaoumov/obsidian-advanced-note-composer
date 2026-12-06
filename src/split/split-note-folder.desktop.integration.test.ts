@@ -44,7 +44,7 @@ interface SplitNoteFolderSettings {
 describe('folder for split notes (discussion #309)', () => {
   it('puts every note a split by headings creates in the configured folder', async () => {
     const result = await evalInObsidian({
-      async callback({ app, lib: { waitUntil }, obsidianModule, pluginId }) {
+      async callback({ app, lib: { getVaultConfigOverride, useVaultConfig, waitUntil }, obsidianModule, pluginId }) {
         // Three waits share it, so the closure declares 3 x 7 000 = 21 000 ms, well under the ~30 s cap.
         const WAIT_TIMEOUT_IN_MILLISECONDS = 7000;
         const SPLIT_FOLDER = 'Issue 309 splits';
@@ -60,9 +60,8 @@ describe('folder for split notes (discussion #309)', () => {
           shouldSplitIntoFolder: settingsComponent.settings.shouldSplitIntoFolder,
           splitNoteFolderPath: settingsComponent.settings.splitNoteFolderPath
         };
-        const originalNewFileLocation = app.vault.getConfig('newFileLocation');
         try {
-          app.vault.setConfig('newFileLocation', 'root');
+          await useVaultConfig({ values: { newFileLocation: 'root' } });
           await settingsComponent.editAndSave((settings) => {
             settings.shouldAllowOnlyCurrentFolderByDefault = false;
             settings.shouldAskBeforeSplitting = false;
@@ -97,7 +96,7 @@ describe('folder for split notes (discussion #309)', () => {
             splitFolderChildren: (app.vault.getFolderByPath(SPLIT_FOLDER)?.children ?? []).map((child) => child.name).sort()
           };
         } finally {
-          app.vault.setConfig('newFileLocation', originalNewFileLocation);
+          await getVaultConfigOverride()?.restore();
           await settingsComponent.editAndSave((settings) => {
             Object.assign(settings, originalSettings);
           });

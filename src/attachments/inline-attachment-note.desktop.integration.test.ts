@@ -33,7 +33,7 @@ const REFUSED_FOLDER = 'InlineAttachRefused';
 
 async function runScenario(input: InlineScenarioInput): Promise<InlineScenarioResult> {
   return await evalInObsidian({
-    async callback({ app, lib: { waitUntil }, obsidianModule, scenario: { linkerContent, noteContent, parentContent, pluginId, root, shouldExpectInline } }) {
+    async callback({ app, lib: { getVaultConfigOverride, useVaultConfig, waitUntil }, obsidianModule, scenario: { linkerContent, noteContent, parentContent, pluginId, root, shouldExpectInline } }) {
       // Four waits share it, so their ceilings stay well inside the transport's 30 s cap.
       const WAIT_TIMEOUT_IN_MILLISECONDS = 5000;
       const SETTLE_DELAY_IN_MILLISECONDS = 1000;
@@ -41,11 +41,10 @@ async function runScenario(input: InlineScenarioInput): Promise<InlineScenarioRe
       const NEW_ATTACHMENT_PATH = `${root}/pic.png`;
       const NOTE_PATH = `${root}/Notes/Invoice.md`;
 
-      const originalAttachmentFolderPath = app.vault.getConfig('attachmentFolderPath');
       try {
         // Attachments beside their note: the parent sits in the root folder, so the attachment's proper path
         // becomes `<root>/pic.png`, and the move out of `Notes/` is observable.
-        app.vault.setConfig('attachmentFolderPath', './');
+        await useVaultConfig({ values: { attachmentFolderPath: './' } });
 
         await app.vault.createFolder(`${root}/Notes`);
         await app.vault.createBinary(OLD_ATTACHMENT_PATH, new ArrayBuffer(4));
@@ -90,7 +89,7 @@ async function runScenario(input: InlineScenarioInput): Promise<InlineScenarioRe
           parentContent: await app.vault.read(parentFile)
         };
       } finally {
-        app.vault.setConfig('attachmentFolderPath', originalAttachmentFolderPath);
+        await getVaultConfigOverride()?.restore();
       }
     },
     input: { scenario: input },

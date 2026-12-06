@@ -118,15 +118,14 @@ interface SettingsCarrier {
 describe('flatten folder menu with an excluded or configured attachment folder (issue #193)', () => {
   it('hides the folder-only flatten entries when nothing but an excluded folder could move', async () => {
     const result = await evalInObsidian({
-      async callback({ app, obsidianModule, pluginId, pluginName }): Promise<MenuProbe> {
+      async callback({ app, lib: { getVaultConfigOverride, useVaultConfig }, obsidianModule, pluginId, pluginName }): Promise<MenuProbe> {
         const settingsComponent = findSettingsComponent();
         const originalExcludePaths = [...settingsComponent.settings.moveAndFlattenExcludePaths];
-        const originalAttachmentFolderPath = app.vault.getConfig('attachmentFolderPath');
         const standInRecords: PublishedPluginApiRecordLike[] = [];
 
         try {
           stubAttachmentLocationPlugin();
-          app.vault.setConfig('attachmentFolderPath', './t366-cfg-assets');
+          await useVaultConfig({ values: { attachmentFolderPath: './t366-cfg-assets' } });
 
           await trashIfExists('t366-excluded');
           await trashIfExists('t366-configured');
@@ -173,7 +172,7 @@ describe('flatten folder menu with an excluded or configured attachment folder (
           await settingsComponent.editAndSave((settings) => {
             settings.moveAndFlattenExcludePaths = originalExcludePaths;
           });
-          app.vault.setConfig('attachmentFolderPath', originalAttachmentFolderPath);
+          await getVaultConfigOverride()?.restore();
           revokeAttachmentLocationPlugin();
         }
 

@@ -75,10 +75,12 @@ interface DialogProbeResult {
  * `PluginSettings` carries a `Map` (`commandCategoryPathSettings`) that serializes to `{}` - assigning that
  * back leaves every later suite in the shared instance failing on `.get is not a function`, which is what
  * this suite's own restore did on the first run after the split.
+ *
+ * The vault config half is not carried here: `configureSuite` sets it through the harness's
+ * `useVaultConfig`, which holds config reloads off and records what the vault had, and `restoreSuite` finds
+ * that override again with `getVaultConfigOverride`.
  */
 interface OriginalState {
-  readonly newFileFolderPath: string | undefined;
-  readonly newFileLocation: string;
   readonly settings: RestorableSettings;
 }
 
@@ -141,11 +143,9 @@ describe('hiding the rename buttons in the create-folder confirmation (issue #21
  */
 async function configureSuite(): Promise<OriginalState> {
   return evalInObsidian({
-    async callback({ app, findSettingsComponent, parent, pluginId }): Promise<OriginalState> {
+    async callback({ app, findSettingsComponent, lib: { useVaultConfig }, parent, pluginId }): Promise<OriginalState> {
       const settingsComponent = findSettingsComponent(app, pluginId);
       const original: OriginalState = {
-        newFileFolderPath: app.vault.getConfig('newFileFolderPath'),
-        newFileLocation: app.vault.getConfig('newFileLocation') as string,
         settings: {
           newFolderContentTemplate: settingsComponent.settings.newFolderContentTemplate,
           newFolderNameTemplate: settingsComponent.settings.newFolderNameTemplate,
@@ -173,8 +173,7 @@ async function configureSuite(): Promise<OriginalState> {
       }
       await app.vault.createFolder(parent);
 
-      app.vault.setConfig('newFileLocation', 'folder');
-      app.vault.setConfig('newFileFolderPath', parent);
+      await useVaultConfig({ values: { newFileFolderPath: parent, newFileLocation: 'folder' } });
       return original;
     },
     input: { findSettingsComponent: findSettingsComponentInObsidian, parent: PARENT, pluginId: PLUGIN_ID }
@@ -368,7 +367,7 @@ async function probeConfirmDialog(isFolderButtonShown: boolean, isNoteButtonShow
  */
 async function restoreSuite(originalState: OriginalState): Promise<void> {
   await evalInObsidian({
-    async callback({ app, findSettingsComponent, original, pluginId }): Promise<void> {
+    async callback({ app, findSettingsComponent, lib: { getVaultConfigOverride }, original, pluginId }): Promise<void> {
       await findSettingsComponent(app, pluginId).editAndSave((settings) => {
         // Field by field, so nothing this suite never wrote is overwritten with a transport round trip of
         // itself - see `OriginalState` for the `Map` that costs.
@@ -380,8 +379,7 @@ async function restoreSuite(originalState: OriginalState): Promise<void> {
         settings.shouldShowRenameButtonForCreatedFolder = original.settings.shouldShowRenameButtonForCreatedFolder;
         settings.shouldShowRenameButtonForCreatedNotes = original.settings.shouldShowRenameButtonForCreatedNotes;
       });
-      app.vault.setConfig('newFileLocation', original.newFileLocation);
-      app.vault.setConfig('newFileFolderPath', original.newFileFolderPath);
+      await getVaultConfigOverride()?.restore();
     },
     input: { findSettingsComponent: findSettingsComponentInObsidian, original: originalState, pluginId: PLUGIN_ID }
   });

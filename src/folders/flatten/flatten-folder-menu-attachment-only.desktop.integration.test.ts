@@ -42,11 +42,10 @@ interface MenuProbe {
 describe('flatten folder menu with an attachment-only folder (issue #185)', () => {
   it('hides the folder-only flatten entries when the sole child folder holds the staying note\'s attachments', async () => {
     const result = await evalInObsidian({
-      async callback({ app, obsidianModule, pluginName }): Promise<MenuProbe> {
-        const originalAttachmentFolderPath = app.vault.getConfig('attachmentFolderPath');
+      async callback({ app, lib: { getVaultConfigOverride, useVaultConfig }, obsidianModule, pluginName }): Promise<MenuProbe> {
         try {
           // A per-folder attachment sub-folder is the configuration the issue is reported against.
-          app.vault.setConfig('attachmentFolderPath', './att-only-assets');
+          await useVaultConfig({ values: { attachmentFolderPath: './att-only-assets' } });
 
           await trashIfExists('att-only-src');
           await trashIfExists('att-only-plain');
@@ -73,7 +72,7 @@ describe('flatten folder menu with an attachment-only folder (issue #185)', () =
             plainSubFolderTitles: collectFlattenTitles(getFolder('att-only-plain'))
           };
         } finally {
-          app.vault.setConfig('attachmentFolderPath', originalAttachmentFolderPath);
+          await getVaultConfigOverride()?.restore();
         }
 
         /**

@@ -41,7 +41,7 @@ interface SettingsCarrier {
 describe('create folder with notes... (issues #191, #194, #195, #219, #233)', () => {
   it('creates in Obsidian\'s default new-note location, normalizes the typed name, numbers it after its siblings, and fills the folder from the template', async () => {
     const result = await evalInObsidian({
-      async callback({ app, lib: { waitUntil }, pluginId }) {
+      async callback({ app, lib: { getVaultConfigOverride, useVaultConfig, waitUntil }, pluginId }) {
         const RENDER_DELAY_IN_MILLISECONDS = 400;
         const PARENT_PATH = 'create-parent';
         // Exercises every normalization rule at once: the surrounding and repeated whitespace collapse, `api`
@@ -55,8 +55,6 @@ describe('create folder with notes... (issues #191, #194, #195, #219, #233)', ()
 
         const settingsComponent = findSettingsComponent();
         const originalSettings = { ...settingsComponent.settings };
-        const originalNewFileLocation = app.vault.getConfig('newFileLocation');
-        const originalNewFileFolderPath = app.vault.getConfig('newFileFolderPath');
         try {
           await settingsComponent.editAndSave((settings) => {
             settings.newFolderNameTemplate = '{{index}}. {{safeFolderName}}';
@@ -87,8 +85,7 @@ describe('create folder with notes... (issues #191, #194, #195, #219, #233)', ()
           // The whole point of issue #194: the palette is given NO folder, and the destination comes from
           // Obsidian's own setting. `folder` is the mode that pins it somewhere specific, so the folder
           // landing in `PARENT_PATH` is only explicable by this resolution having run.
-          app.vault.setConfig('newFileLocation', 'folder');
-          app.vault.setConfig('newFileFolderPath', PARENT_PATH);
+          await useVaultConfig({ values: { newFileFolderPath: PARENT_PATH, newFileLocation: 'folder' } });
 
           app.commands.executeCommandById(`${pluginId}:create-folder-with-notes`);
 
@@ -159,8 +156,7 @@ describe('create folder with notes... (issues #191, #194, #195, #219, #233)', ()
           await settingsComponent.editAndSave((settings) => {
             Object.assign(settings, originalSettings);
           });
-          app.vault.setConfig('newFileLocation', originalNewFileLocation);
-          app.vault.setConfig('newFileFolderPath', originalNewFileFolderPath);
+          await getVaultConfigOverride()?.restore();
         }
 
         function findSettingsComponent(): SettingsCarrier {
@@ -482,9 +478,7 @@ describe('create folder with notes... (issues #191, #194, #195, #219, #233)', ()
 
   it('spell-checks the folder name prompt, following the vault\'s own Editor > Spellcheck setting (issue #233)', async () => {
     const result = await evalInObsidian({
-      async callback({ app, lib: { waitUntil }, pluginId }) {
-        const originalSpellcheck = app.vault.getConfig('spellcheck');
-
+      async callback({ app, lib: { getVaultConfigOverride, useVaultConfig, waitUntil }, pluginId }) {
         try {
           /*
            * Read in both directions: the defect is a hardcoded `spellcheck="false"`, so a single
@@ -499,11 +493,11 @@ describe('create folder with notes... (issues #191, #194, #195, #219, #233)', ()
             spellcheckWhenEnabled
           };
         } finally {
-          app.vault.setConfig('spellcheck', originalSpellcheck);
+          await getVaultConfigOverride()?.restore();
         }
 
         async function readPromptSpellcheckAttribute(isSpellcheckEnabled: boolean): Promise<null | string> {
-          app.vault.setConfig('spellcheck', isSpellcheckEnabled);
+          await useVaultConfig({ values: { spellcheck: isSpellcheckEnabled } });
           app.commands.executeCommandById(`${pluginId}:create-folder-with-notes`);
 
           await waitUntil({

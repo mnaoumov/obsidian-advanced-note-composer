@@ -424,7 +424,7 @@ describe('split headings recursively', () => {
 
   it('should root the tree in Obsidian\'s default new note folder, keeping it nested (issue #173)', async () => {
     const result = await evalInObsidian({
-      async callback({ app, findSettingItem, lib: { waitUntil }, obsidianModule, pluginId }) {
+      async callback({ app, findSettingItem, lib: { getVaultConfigOverride, useVaultConfig, waitUntil }, obsidianModule, pluginId }) {
         const RENDER_DELAY_IN_MILLISECONDS = 400;
         /*
          * The source lives in its OWN folder, which is what makes the assertion discriminating: without the
@@ -456,8 +456,6 @@ describe('split headings recursively', () => {
           ''
         ].join('\n');
 
-        const originalNewFileLocation = app.vault.getConfig('newFileLocation');
-        const originalNewFileFolderPath = app.vault.getConfig('newFileFolderPath');
         // `Should split into folder` stays OFF here too: the recursive split builds the folder tree itself,
         // and the redirect must not quietly depend on that setting. The up-front dialog is covered by the
         // first case, so it is skipped here.
@@ -471,8 +469,7 @@ describe('split headings recursively', () => {
           await app.vault.createFolder(DEFAULT_NEW_NOTE_FOLDER);
           await app.vault.createFolder(SOURCE_FOLDER);
 
-          app.vault.setConfig('newFileLocation', 'folder');
-          app.vault.setConfig('newFileFolderPath', DEFAULT_NEW_NOTE_FOLDER);
+          await useVaultConfig({ values: { newFileFolderPath: DEFAULT_NEW_NOTE_FOLDER, newFileLocation: 'folder' } });
 
           const sourceFile = await app.vault.create(SOURCE_PATH, SOURCE_CONTENT);
           const editor = await openAndGetEditor(sourceFile);
@@ -513,8 +510,7 @@ describe('split headings recursively', () => {
             sourceStillInPlace: app.vault.getAbstractFileByPath(SOURCE_PATH) instanceof obsidianModule.TFile
           };
         } finally {
-          app.vault.setConfig('newFileLocation', originalNewFileLocation);
-          app.vault.setConfig('newFileFolderPath', originalNewFileFolderPath);
+          await getVaultConfigOverride()?.restore();
           await didSetToggle('Should split into folder', isOriginalShouldSplitIntoFolder);
           await didSetToggle('Should ask before splitting', isOriginalShouldAsk);
           await didSetToggle('Should split recursively into the default new note folder', isOriginalShouldSplitRecursivelyIntoDefaultNewNoteFolder);

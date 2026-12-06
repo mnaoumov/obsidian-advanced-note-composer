@@ -100,8 +100,7 @@ interface PublishedPluginApiRecordLike {
 describe('flatten folder menu when an attachment-location plugin parks a path in the setting (issue #213)', () => {
   it('keeps the folder-only flatten entries whatever the attachment-location plugin left in the setting', async () => {
     const result = await evalInObsidian({
-      async callback({ app, obsidianModule, pluginName }): Promise<MenuProbe> {
-        const originalAttachmentFolderPath = app.vault.getConfig('attachmentFolderPath');
+      async callback({ app, lib: { getVaultConfigOverride, useVaultConfig }, obsidianModule, pluginName }): Promise<MenuProbe> {
         const standInRecords: PublishedPluginApiRecordLike[] = [];
 
         try {
@@ -132,15 +131,15 @@ describe('flatten folder menu when an attachment-location plugin parks a path in
 
           // What CAL leaves behind once the just-created note is the active one: an absolute path INSIDE
           // the folder the command created.
-          app.vault.setConfig('attachmentFolderPath', 't423-parked/t423-created/@');
+          await useVaultConfig({ values: { attachmentFolderPath: 't423-parked/t423-created/@' } });
           const parkedAncestorTitles = collectFlattenTitles(getFolder('t423-parked'));
 
-          app.vault.setConfig('attachmentFolderPath', 't423-parked/t423-created/@');
+          await useVaultConfig({ values: { attachmentFolderPath: 't423-parked/t423-created/@' } });
           const parkedElsewhereTitles = collectFlattenTitles(getFolder('t423-parked-elsewhere'));
 
           return { parkedAncestorTitles, parkedElsewhereTitles };
         } finally {
-          app.vault.setConfig('attachmentFolderPath', originalAttachmentFolderPath);
+          await getVaultConfigOverride()?.restore();
           revokeAttachmentLocationPlugin();
         }
 

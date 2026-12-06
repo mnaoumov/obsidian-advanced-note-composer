@@ -697,12 +697,11 @@ describe('merge folder contents into a single file (issue #92)', () => {
 
   it('excludes an Excalidraw drawing, moves attachments over, and deletes the emptied folders (issues #160, #161)', async () => {
     const result = await evalInObsidian({
-      async callback({ app, lib: { waitUntil }, obsidianModule, pluginId }) {
+      async callback({ app, lib: { getVaultConfigOverride, useVaultConfig, waitUntil }, obsidianModule, pluginId }) {
         const RENDER_DELAY_IN_MILLISECONDS = 400;
 
         const settingsComponent = findSettingsComponent();
         const original = { ...settingsComponent.settings };
-        const originalAttachmentFolderPath = app.vault.getConfig('attachmentFolderPath');
         try {
           await settingsComponent.editAndSave((settings) => {
             settings.shouldAskBeforeMerging = false;
@@ -712,7 +711,7 @@ describe('merge folder contents into a single file (issue #92)', () => {
           });
           // Obsidian's own default: attachments live at the vault root, which is where the merged note's
           // attachments belong once it is created beside the folder.
-          app.vault.setConfig('attachmentFolderPath', '/');
+          await useVaultConfig({ values: { attachmentFolderPath: '/' } });
 
           await trashIfExists('attach-src');
           await trashIfExists('attach-src.md');
@@ -769,7 +768,7 @@ describe('merge folder contents into a single file (issue #92)', () => {
           await trashIfExists('sketch.excalidraw.md');
           await trashIfExists('attach-src.md');
           await trashIfExists('attach-src');
-          app.vault.setConfig('attachmentFolderPath', originalAttachmentFolderPath);
+          await getVaultConfigOverride()?.restore();
           await settingsComponent.editAndSave((settings) => {
             settings.shouldAskBeforeMerging = original.shouldAskBeforeMerging;
             settings.shouldMoveAttachmentsWhenMergingFolder = original.shouldMoveAttachmentsWhenMergingFolder;

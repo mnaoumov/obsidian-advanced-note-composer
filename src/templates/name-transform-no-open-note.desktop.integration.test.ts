@@ -95,7 +95,7 @@ interface SettingsCarrier {
 describe('name transform with no note open (issue #218)', () => {
   it('runs the templater transform against the note last opened instead of refusing the command', async () => {
     const result = await evalInObsidian({
-      async callback({ app, lib: { waitUntil }, nameTransformTemplate, pluginId }) {
+      async callback({ app, lib: { getVaultConfigOverride, useVaultConfig, waitUntil }, nameTransformTemplate, pluginId }) {
         const RENDER_DELAY_IN_MILLISECONDS = 400;
         const PARENT_PATH = 'name-transform-no-open-note-parent';
         const CONTEXT_PATH = 'name-transform-no-open-note-context.md';
@@ -108,8 +108,6 @@ describe('name transform with no note open (issue #218)', () => {
 
         const settingsComponent = findSettingsComponent();
         const originalSettings = { ...settingsComponent.settings };
-        const originalNewFileLocation = app.vault.getConfig('newFileLocation');
-        const originalNewFileFolderPath = app.vault.getConfig('newFileFolderPath');
         const originalGetRecentFiles = app.workspace.getRecentFiles;
         // The temporary vault has no `Templater`, so this is `undefined` — restoring it therefore restores the
         // "not installed" state, which is what the rest of the suite expects to find.
@@ -138,8 +136,7 @@ describe('name transform with no note open (issue #218)', () => {
           await trashIfExists(CONTEXT_PATH);
           await app.vault.createFolder(PARENT_PATH);
           await app.vault.create(CONTEXT_PATH, 'the note the run should report on');
-          app.vault.setConfig('newFileLocation', 'folder');
-          app.vault.setConfig('newFileFolderPath', PARENT_PATH);
+          await useVaultConfig({ values: { newFileFolderPath: PARENT_PATH, newFileLocation: 'folder' } });
 
           /*
            * Obsidian's own recent list is fed by whatever the rest of the aggregate happened to open, so it
@@ -226,9 +223,9 @@ describe('name transform with no note open (issue #218)', () => {
           await settingsComponent.editAndSave((settings) => {
             Object.assign(settings, originalSettings);
           });
-          app.vault.setConfig('newFileLocation', originalNewFileLocation);
-          app.vault.setConfig('newFileFolderPath', originalNewFileFolderPath);
-          app.workspace.getRecentFiles = originalGetRecentFiles;
+          await getVaultConfigOverride()?.restore();
+          const { workspace } = app;
+          workspace.getRecentFiles = originalGetRecentFiles;
           pluginsRecord['templater-obsidian'] = originalTemplaterPlugin;
           await trashIfExists(PARENT_PATH);
           await trashIfExists(CONTEXT_PATH);

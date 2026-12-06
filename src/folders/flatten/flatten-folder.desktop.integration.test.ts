@@ -259,7 +259,7 @@ describe('flatten folder (issue #105)', () => {
       async callback({
         app,
         commandId,
-        lib: { waitUntil },
+        lib: { getVaultConfigOverride, useVaultConfig, waitUntil },
         obsidianModule,
         pluginId
       }) {
@@ -267,13 +267,12 @@ describe('flatten folder (issue #105)', () => {
 
         const settingsComponent = findSettingsComponent();
         const isOriginalShouldAsk = settingsComponent.settings.shouldAskBeforeFlattening;
-        const originalAttachmentFolderPath = app.vault.getConfig('attachmentFolderPath');
         try {
           await settingsComponent.editAndSave((settings) => {
             settings.shouldAskBeforeFlattening = false;
           });
           // A per-folder attachment sub-folder is the configuration the issue is written against.
-          app.vault.setConfig('attachmentFolderPath', './att-assets');
+          await useVaultConfig({ values: { attachmentFolderPath: './att-assets' } });
 
           await trashIfExists('only-src');
           await trashIfExists('only-sub');
@@ -309,7 +308,7 @@ describe('flatten folder (issue #105)', () => {
             subFolderPromoted: app.vault.getAbstractFileByPath('only-sub/only-deep.md') !== null
           };
         } finally {
-          app.vault.setConfig('attachmentFolderPath', originalAttachmentFolderPath);
+          await getVaultConfigOverride()?.restore();
           await settingsComponent.editAndSave((settings) => {
             settings.shouldAskBeforeFlattening = isOriginalShouldAsk;
           });

@@ -41,7 +41,7 @@ interface SettingsCarrier {
 describe('change target from the create-folder confirmation dialog (issue #199)', () => {
   it('opens the parent picker and rebuilds the plan, numbering against the newly chosen parent', async () => {
     const result = await evalInObsidian({
-      async callback({ app, lib: { pressKey, waitUntil }, pluginId }) {
+      async callback({ app, lib: { getVaultConfigOverride, pressKey, useVaultConfig, waitUntil }, pluginId }) {
         /**
          * Sized so the SUM of every wait this closure declares stays under the transport's ~30 s per-closure
          * cap, not at it. Before this shared budget it declared 37 000 ms, so the eval could only ever die
@@ -57,8 +57,6 @@ describe('change target from the create-folder confirmation dialog (issue #199)'
 
         const settingsComponent = findSettingsComponent();
         const originalSettings = { ...settingsComponent.settings };
-        const originalNewFileLocation = app.vault.getConfig('newFileLocation');
-        const originalNewFileFolderPath = app.vault.getConfig('newFileFolderPath');
         try {
           await settingsComponent.editAndSave((settings) => {
             settings.newFolderNameTemplate = '{{index}}. {{safeFolderName}}';
@@ -83,8 +81,7 @@ describe('change target from the create-folder confirmation dialog (issue #199)'
           await app.vault.createFolder(`${PICKED_PARENT}/2. Two`);
           await app.vault.createFolder(`${PICKED_PARENT}/3. Three`);
 
-          app.vault.setConfig('newFileLocation', 'folder');
-          app.vault.setConfig('newFileFolderPath', ORIGINAL_PARENT);
+          await useVaultConfig({ values: { newFileFolderPath: ORIGINAL_PARENT, newFileLocation: 'folder' } });
 
           app.commands.executeCommandById(`${pluginId}:create-folder-with-notes`);
 
@@ -140,8 +137,7 @@ describe('change target from the create-folder confirmation dialog (issue #199)'
           await settingsComponent.editAndSave((settings) => {
             Object.assign(settings, originalSettings);
           });
-          app.vault.setConfig('newFileLocation', originalNewFileLocation);
-          app.vault.setConfig('newFileFolderPath', originalNewFileFolderPath);
+          await getVaultConfigOverride()?.restore();
         }
 
         function findButton(text: string): HTMLButtonElement | null {

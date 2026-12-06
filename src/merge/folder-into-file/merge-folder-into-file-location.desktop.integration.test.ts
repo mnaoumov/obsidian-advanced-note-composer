@@ -49,7 +49,7 @@ interface SettingsCarrier {
 describe('merged note location (issue #178)', () => {
   it('creates the merged note beside, inside, or in the default new-note folder', async () => {
     const result = await evalInObsidian({
-      async callback({ app, lib: { waitUntil }, obsidianModule, pluginId }): Promise<LocationProbe> {
+      async callback({ app, lib: { getVaultConfigOverride, useVaultConfig, waitUntil }, obsidianModule, pluginId }): Promise<LocationProbe> {
         /**
          * Sized so the SUM of every wait this closure declares stays under the transport's ~30 s per-closure
          * cap, not at it. Before this shared budget it declared 31 200 ms, so the eval could only ever die
@@ -64,8 +64,6 @@ describe('merged note location (issue #178)', () => {
         const settingsComponent = findSettingsComponent();
         const isOriginalShouldAsk = settingsComponent.settings.shouldAskBeforeMerging;
         const originalLocation = settingsComponent.settings.mergeFolderIntoFileLocation;
-        const originalNewFileLocation = app.vault.getConfig('newFileLocation');
-        const originalNewFileFolderPath = app.vault.getConfig('newFileFolderPath');
 
         try {
           await settingsComponent.editAndSave((settings) => {
@@ -81,8 +79,7 @@ describe('merged note location (issue #178)', () => {
           // Point Obsidian's own new-note setting at a specific folder, which is what this mode honours.
           await trashIfExists('loc-inbox');
           await app.vault.createFolder('loc-inbox');
-          app.vault.setConfig('newFileLocation', 'folder');
-          app.vault.setConfig('newFileFolderPath', 'loc-inbox');
+          await useVaultConfig({ values: { newFileFolderPath: 'loc-inbox', newFileLocation: 'folder' } });
 
           const defaultNewNoteLocationPath = await mergeWith('DefaultNewNoteLocation', 'loc-default', 'loc-inbox/loc-default.md');
 
@@ -93,8 +90,7 @@ describe('merged note location (issue #178)', () => {
             mergedFolderSurvivesInsideMode: isMergedFolderSurvivesInsideMode
           };
         } finally {
-          app.vault.setConfig('newFileLocation', originalNewFileLocation);
-          app.vault.setConfig('newFileFolderPath', originalNewFileFolderPath);
+          await getVaultConfigOverride()?.restore();
           await settingsComponent.editAndSave((settings) => {
             settings.mergeFolderIntoFileLocation = originalLocation;
             settings.shouldAskBeforeMerging = isOriginalShouldAsk;

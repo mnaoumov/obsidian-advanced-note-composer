@@ -156,7 +156,7 @@ describe('attachments in a merge (issue #161)', () => {
 
   it('moves the attachments a merged note owns into the destination note\'s attachment folder', async () => {
     const result = await evalInObsidian({
-      async callback({ app, lib: { pressKey, waitUntil }, obsidianModule, pluginId }) {
+      async callback({ app, lib: { getVaultConfigOverride, pressKey, useVaultConfig, waitUntil }, obsidianModule, pluginId }) {
         /*
          * Under the transport's ~30s per-closure cap, not at it.
          * Nothing in this closure declares a ceiling: every wait in it takes the harness's documented 5_000
@@ -171,14 +171,13 @@ describe('attachments in a merge (issue #161)', () => {
 
         const settingsComponent = findSettingsComponent();
         const original = { ...settingsComponent.settings };
-        const originalAttachmentFolderPath = app.vault.getConfig('attachmentFolderPath');
         try {
           await settingsComponent.editAndSave((settings) => {
             settings.shouldAskBeforeMerging = false;
             settings.shouldMoveAttachmentsWhenMergingFile = true;
           });
           // Attachments live beside their note, so a merge into a note in another folder has to move them.
-          app.vault.setConfig('attachmentFolderPath', './');
+          await useVaultConfig({ values: { attachmentFolderPath: './' } });
 
           await trashIfExists('file-attach-src');
           await trashIfExists('file-attach-dst');
@@ -225,7 +224,7 @@ describe('attachments in a merge (issue #161)', () => {
             sharedStayed: app.vault.getAbstractFileByPath('file-attach-src/shared.png') !== null
           };
         } finally {
-          app.vault.setConfig('attachmentFolderPath', originalAttachmentFolderPath);
+          await getVaultConfigOverride()?.restore();
           await settingsComponent.editAndSave((settings) => {
             settings.shouldAskBeforeMerging = original.shouldAskBeforeMerging;
             settings.shouldMoveAttachmentsWhenMergingFile = original.shouldMoveAttachmentsWhenMergingFile;

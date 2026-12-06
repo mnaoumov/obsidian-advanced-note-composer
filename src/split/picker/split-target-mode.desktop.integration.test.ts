@@ -136,7 +136,7 @@ describe('the split/extract picker\'s create/merge switch (issue #227)', () => {
 
   it('should spell-check the box only while it names a note, following Editor > Spellcheck (issue #268)', async () => {
     const result = await evalInObsidian({
-      async callback({ app, lib: { pressKey, waitUntil }, obsidianModule, pluginId }) {
+      async callback({ app, lib: { getVaultConfigOverride, pressKey, useVaultConfig, waitUntil }, obsidianModule, pluginId }) {
         /**
          * The picker box's `spellcheck` attribute, keyed by the mode the switch reported when it was read.
          */
@@ -155,7 +155,6 @@ describe('the split/extract picker\'s create/merge switch (issue #227)', () => {
         const SPELLCHECK_SOURCE_PATH = 'split-spellcheck-source.md';
         const SPELLCHECK_SOURCE_CONTENT = 'alpha bravo charlie\n';
 
-        const originalSpellcheck = app.vault.getConfig('spellcheck');
         try {
           /*
            * Both directions, because either one alone is ambiguous: a reading of `true` in `Create` could
@@ -166,7 +165,7 @@ describe('the split/extract picker\'s create/merge switch (issue #227)', () => {
           const whenDisabled = await readSpellcheckByMode(false);
           return { whenDisabled, whenEnabled };
         } finally {
-          app.vault.setConfig('spellcheck', originalSpellcheck);
+          await getVaultConfigOverride()?.restore();
         }
 
         /**
@@ -185,10 +184,12 @@ describe('the split/extract picker\'s create/merge switch (issue #227)', () => {
           const selectionStart = SPELLCHECK_SOURCE_CONTENT.indexOf('bravo');
           editor.setSelection(editor.offsetToPos(selectionStart), editor.offsetToPos(selectionStart + 'bravo'.length));
 
-          // Set AFTER the editor is open, not before: after the file's first case, opening the note put the
-          // setting back to its value on disk (measured: `false` read back right after `setConfig`, `true` once
-          // the editor was up), so the `false` pass read a box that was following `true`.
-          app.vault.setConfig('spellcheck', isSpellcheckEnabled);
+          // Through the harness override, never a bare `setConfig`: after the file's first case, a config
+          // reload let through while the note opened put the setting back to its value on disk (measured:
+          // `false` read back right after `setConfig`, `true` once the editor was up), so the `false` pass
+          // read a box that was following `true`. The override holds those reloads off and saves at once;
+          // a second override restores the first, so the `finally` puts back what the vault was found with.
+          await useVaultConfig({ values: { spellcheck: isSpellcheckEnabled } });
           if (app.vault.getConfig('spellcheck') !== isSpellcheckEnabled) {
             throw new Error(`Editor > Spellcheck did not take the value ${String(isSpellcheckEnabled)}.`);
           }
