@@ -1,6 +1,9 @@
 import type { FolderNoteConfig } from '@mnaoumov/obsidian-lib/folder-note';
 import type { MaybeReturn } from '@mnaoumov/typescript-lib/type';
-import type { BookmarkItem } from '@obsidian-typings/obsidian-public-latest';
+import type {
+  BookmarkItem,
+  FileSuggestModalSuggestion
+} from '@obsidian-typings/obsidian-public-latest';
 import type {
   App,
   SearchMatches,
@@ -39,15 +42,7 @@ import {
 } from '../folders/folder-note.ts';
 import { getRecentPaths } from '../recency/recent-suggestions.ts';
 
-export interface Item extends SearchResultContainer {
-  readonly alias?: string;
-  readonly bookmarkPath?: string;
-  readonly downranked?: boolean;
-  readonly file?: TFile;
-  readonly item?: BookmarkItem;
-  readonly linktext?: string;
-  readonly type: string;
-}
+export type Item = FileSuggestModalSuggestion & SearchResultContainer;
 
 export interface SuggestModalBaseConstructorParams {
   readonly app: App;
@@ -233,12 +228,12 @@ export abstract class SuggestModalBase extends SuggestModal<Item | null> {
       });
       return;
     }
-    if (item.downranked) {
+    if ('downranked' in item && item.downranked) {
       el.addClass('mod-downranked');
     }
     switch (item.type) {
       case 'alias': {
-        renderResults(suggestionContent.createDiv('suggestion-title'), item.alias ?? '', item.match);
+        renderResults(suggestionContent.createDiv('suggestion-title'), item.alias, item.match);
         suggestionContent.createDiv({ cls: 'suggestion-note', text: this.getFileSuggestionText(item.file) });
         suggestionAux.createSpan({ cls: 'suggestion-flair' }, (suggestionFlair) => {
           setIcon(suggestionFlair, 'lucide-forward');
@@ -250,9 +245,9 @@ export abstract class SuggestModalBase extends SuggestModal<Item | null> {
       case 'bookmark': {
         const suggestionTitle = suggestionContent.createDiv('suggestion-title');
         const suggestionNote = suggestionContent.createDiv('suggestion-note');
-        renderResults(suggestionTitle, this.getSuggestionText(item.bookmarkPath ?? ''), item.match);
+        renderResults(suggestionTitle, this.getSuggestionText(item.bookmarkPath), item.match);
         suggestionAux.createSpan({ cls: 'suggestion-flair' }, (suggestionFlair) => {
-          switch (item.item?.type) {
+          switch (item.item.type) {
             case 'file': {
               setIcon(suggestionFlair, 'lucide-bookmark');
               suggestionNote.setText(
@@ -283,7 +278,7 @@ export abstract class SuggestModalBase extends SuggestModal<Item | null> {
               const webViewerPlugin = this.app.internalPlugins.getEnabledPluginById('webviewer');
               if (webViewerPlugin) {
                 suggestionFlair.addClass('webviewer-favicon-container');
-                invokeAsyncSafely(() => webViewerPlugin.db.setIcon(suggestionFlair, item.item?.url ?? ''));
+                invokeAsyncSafely(() => webViewerPlugin.db.setIcon(suggestionFlair, item.item.url ?? ''));
               } else {
                 setIcon(suggestionFlair, 'globe-2');
               }
@@ -305,7 +300,7 @@ export abstract class SuggestModalBase extends SuggestModal<Item | null> {
       }
       case 'unresolved': {
         const suggestionTitle = suggestionContent.createDiv('suggestion-title suggestion-unresolved');
-        renderResults(suggestionTitle.createSpan(), item.linktext ?? '', item.match);
+        renderResults(suggestionTitle.createSpan(), item.linktext, item.match);
         suggestionTitle.createSpan({ cls: 'suggestion-unresolved-description', text: '(unresolved)' });
         suggestionAux.createSpan({ cls: 'suggestion-flair' }, (suggestionFlair) => {
           setIcon(suggestionFlair, 'lucide-file-plus');
@@ -403,13 +398,13 @@ export abstract class SuggestModalBase extends SuggestModal<Item | null> {
     switch (selectedItem.type) {
       case 'alias':
       case 'file': {
-        return trimMarkdownExtension(selectedItem.file?.path ?? '');
+        return trimMarkdownExtension(selectedItem.file.path);
       }
       case 'bookmark': {
-        return selectedItem.bookmarkPath ?? '';
+        return selectedItem.bookmarkPath;
       }
       case 'unresolved': {
-        return selectedItem.linktext ?? '';
+        return selectedItem.linktext;
       }
       default: {
         return '';

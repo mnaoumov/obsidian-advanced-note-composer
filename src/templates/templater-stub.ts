@@ -2,10 +2,14 @@ import type {
   TemplaterApi,
   TemplaterEditorHandler
 } from '@mnaoumov/obsidian-lib/templater';
-import type { App } from 'obsidian';
+import type {
+  App as AppOriginal,
+  Plugin as PluginOriginal
+} from 'obsidian';
 
 import { noopAsync } from '@mnaoumov/typescript-lib/function';
 import { castTo } from '@mnaoumov/typescript-lib/object-utils';
+import { App } from 'obsidian-test-mocks/obsidian';
 
 /**
  * Options for {@link createTemplaterPluginStub}.
@@ -28,10 +32,6 @@ export interface CreateTemplaterPluginStubOptions {
 export interface TemplaterPluginStub {
   readonly editor_handler: TemplaterEditorHandler;
   readonly templater: TemplaterApi;
-}
-
-interface PluginsRegistryTestable {
-  readonly registerPlugin__: (id: string, plugin: unknown) => void;
 }
 
 /**
@@ -90,6 +90,6 @@ export function createTemplaterPluginStub(options: CreateTemplaterPluginStubOpti
  * @param pluginId - The plugin id to register under.
  * @param plugin - The stand-in instance.
  */
-export function registerPluginStub(app: App, pluginId: string, plugin: unknown): void {
-  castTo<PluginsRegistryTestable>(app.plugins).registerPlugin__(pluginId, plugin);
+export function registerPluginStub(app: AppOriginal, pluginId: string, plugin: unknown): void {
+  App.fromOriginalType__(app).plugins.registerPlugin__(pluginId, castTo<PluginOriginal>(plugin));
 }

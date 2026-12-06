@@ -101,27 +101,6 @@ describe('MergeItemSelector', () => {
       expect(app.fileManager.createNewMarkdownFile).toHaveBeenCalled();
     });
 
-    it('should use empty string when unresolved item has no linktext', async () => {
-      const app = createMockApp();
-      const pluginSettingsComponent = createMockPluginSettingsComponent();
-      const sourceFile = createMockFile('source.md');
-      const item = mockItem({ type: 'unresolved' });
-
-      const selector = new MergeItemSelector({
-        app,
-        inputValue: 'ignored',
-        isModifier: false,
-        item,
-        pluginSettingsComponent,
-        sourceFile
-      });
-
-      const result = await selector.selectItem();
-
-      expect(result.isNewTargetFile).toBe(true);
-      expect(app.fileManager.getNewFileParent).toHaveBeenCalledWith('source.md', '');
-    });
-
     it('should return existing file when isModifier and path is ignored', async () => {
       const existingFile = createMockFile('folder/existing.md');
       const app = createMockApp();
@@ -223,7 +202,7 @@ describe('MergeItemSelector', () => {
       const app = createMockApp();
       const pluginSettingsComponent = createMockPluginSettingsComponent();
       const sourceFile = createMockFile('source.md');
-      const item = mockItem({ file: null, item: { type: 'folder' }, type: 'bookmark' });
+      const item = mockItem({ item: { type: 'folder' }, type: 'bookmark' });
 
       const selector = new MergeItemSelector({
         app,

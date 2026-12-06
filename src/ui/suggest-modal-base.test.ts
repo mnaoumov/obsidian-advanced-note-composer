@@ -201,6 +201,11 @@ function createTestSuggestModal(plugin: MockPlugin, sourceFile: TFile): TestSugg
   });
 }
 
+// Only the alias and file suggestions carry a `file`.
+function getItemFile(item: Item | null | undefined): null | TFile {
+  return item && 'file' in item ? item.file : null;
+}
+
 // Walks up to the prototype that defines `onOpen` (SuggestModalBase) and returns its super prototype
 // (the Obsidian SuggestModal), where `super.onOpen()` / `updateSuggestions()` can be stubbed.
 function getSuggestModalSuperPrototype(modal: object): SuggestModalSuper {
@@ -359,7 +364,7 @@ describe('SuggestModalBase', () => {
       const modal = createTestSuggestModal(plugin, sourceFile);
       const suggestions = modal.getSuggestions('');
       expect(suggestions).toHaveLength(2);
-      expect(suggestions[0]?.file).toBe(file1);
+      expect(getItemFile(suggestions[0])).toBe(file1);
     });
 
     it('should skip duplicate recent files', () => {
@@ -713,6 +718,7 @@ describe('SuggestModalBase', () => {
       const el = createDiv();
       const item: Item = {
         alias: 'My Alias',
+        downranked: false,
         file: createMockFile('folder/test.md'),
         match: { matches: [], score: 0 },
         type: 'alias'
@@ -1034,7 +1040,7 @@ describe('SuggestModalBase', () => {
       sourceFile = createMockFile('folder/source.md');
       plugin = createMockPlugin();
       const modal = createTestSuggestModal(plugin, sourceFile);
-      const result = modal['getDisplayText']({ bookmarkPath: 'My Bookmark', match: { matches: [], score: 0 }, type: 'bookmark' });
+      const result = modal['getDisplayText'](castTo<Item>({ bookmarkPath: 'My Bookmark', match: { matches: [], score: 0 }, type: 'bookmark' }));
       expect(result).toBe('My Bookmark');
     });
 
@@ -1050,7 +1056,7 @@ describe('SuggestModalBase', () => {
       sourceFile = createMockFile('folder/source.md');
       plugin = createMockPlugin();
       const modal = createTestSuggestModal(plugin, sourceFile);
-      const result = modal['getDisplayText']({ match: { matches: [], score: 0 }, type: 'unknown' });
+      const result = modal['getDisplayText'](castTo<Item>({ match: { matches: [], score: 0 }, type: 'unknown' }));
       expect(result).toBe('');
     });
   });
@@ -1219,7 +1225,7 @@ describe('SuggestModalBase', () => {
     it('should search a folder note by the text it is shown as, so the highlighted ranges line up', () => {
       const { folderNote, modal } = setUpFolderNote(true);
       const suggestions = modal.getSuggestions('Projects/Alpha');
-      const folderNoteItem = suggestions.find((item) => item.file === folderNote);
+      const folderNoteItem = suggestions.find((item) => getItemFile(item) === folderNote);
       // Every match range lies inside the SHOWN text; ranges against the full path could run past its end.
       const shownLength = 'Projects/Alpha'.length;
       expect(folderNoteItem?.match.matches.every(([, end]) => end <= shownLength)).toBe(true);
