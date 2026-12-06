@@ -101,7 +101,7 @@ interface SettingsCarrier {
 describe('merge folder into file with an attachment unit folder (issue #298)', () => {
   it('hides the entry inside a unit and moves a referenced unit whole', async () => {
     const result = await evalInObsidian({
-      async callback({ app, lib: { waitUntil }, obsidianModule, pluginId, pluginName }) {
+      async callback({ app, lib: { getVaultConfigOverride, useVaultConfig, waitUntil }, obsidianModule, pluginId, pluginName }) {
         // Four waits share the 30 s transport cap, so each is given a ceiling well under a quarter of it.
         const WAIT_TIMEOUT_IN_MILLISECONDS = 6000;
         const UNIT_FOLDER_PATH = 'unit298-src/unit298-page_files';
@@ -112,7 +112,6 @@ describe('merge folder into file with an attachment unit folder (issue #298)', (
           shouldAskBeforeMerging: settingsComponent.settings.shouldAskBeforeMerging,
           shouldMoveAttachmentsWhenMergingFolder: settingsComponent.settings.shouldMoveAttachmentsWhenMergingFolder
         };
-        const originalAttachmentFolderPath = app.vault.getConfig('attachmentFolderPath');
         const standInRecords: PublishedPluginApiRecordLike[] = [];
         try {
           await settingsComponent.editAndSave((settings) => {
@@ -120,7 +119,7 @@ describe('merge folder into file with an attachment unit folder (issue #298)', (
             settings.shouldAskBeforeMerging = false;
             settings.shouldMoveAttachmentsWhenMergingFolder = true;
           });
-          app.vault.setConfig('attachmentFolderPath', '/');
+          await useVaultConfig({ values: { attachmentFolderPath: '/' } });
           publishAttachmentLocationPlugin();
 
           await app.vault.createFolder('unit298-src');
@@ -169,7 +168,7 @@ describe('merge folder into file with an attachment unit folder (issue #298)', (
           };
         } finally {
           revokeAttachmentLocationPlugin();
-          app.vault.setConfig('attachmentFolderPath', originalAttachmentFolderPath);
+          await getVaultConfigOverride()?.restore();
           await settingsComponent.editAndSave((settings) => {
             settings.emptyFolderBehaviorAfterMergingFolder = originalSettings.emptyFolderBehaviorAfterMergingFolder;
             settings.shouldAskBeforeMerging = originalSettings.shouldAskBeforeMerging;

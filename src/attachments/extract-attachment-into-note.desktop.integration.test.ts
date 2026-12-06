@@ -37,7 +37,7 @@ const REFUSED_FOLDER = 'ExtractAttachRefused';
 
 async function runScenario(input: ExtractionScenarioInput): Promise<ExtractionScenarioResult> {
   return await evalInObsidian({
-    async callback({ app, lib: { waitUntil }, obsidianModule, scenario: { linkerContent, parentContent, pluginId, root, shouldExpectNote } }) {
+    async callback({ app, lib: { getVaultConfigOverride, useVaultConfig, waitUntil }, obsidianModule, scenario: { linkerContent, parentContent, pluginId, root, shouldExpectNote } }) {
       // Six waits share it, so their ceilings stay well inside the transport's 30 s cap.
       const WAIT_TIMEOUT_IN_MILLISECONDS = 3500;
       const SETTLE_DELAY_IN_MILLISECONDS = 1000;
@@ -47,11 +47,10 @@ async function runScenario(input: ExtractionScenarioInput): Promise<ExtractionSc
       const NOTE_PATH = `${ROOT}/March invoice.md`;
       const CURSOR_LINE = 2;
 
-      const originalAttachmentFolderPath = app.vault.getConfig('attachmentFolderPath');
       try {
         // Attachments beside their note: the new note sits in `ExtractAttach`, so the attachment's proper
         // path becomes `ExtractAttach/pic.png`, and the move out of `sub/` is observable.
-        app.vault.setConfig('attachmentFolderPath', './');
+        await useVaultConfig({ values: { attachmentFolderPath: './' } });
 
         await app.vault.createFolder(`${ROOT}/sub`);
         await app.vault.createBinary(OLD_ATTACHMENT_PATH, new ArrayBuffer(4));
@@ -95,7 +94,7 @@ async function runScenario(input: ExtractionScenarioInput): Promise<ExtractionSc
           parentContent: await app.vault.read(parentFile)
         };
       } finally {
-        app.vault.setConfig('attachmentFolderPath', originalAttachmentFolderPath);
+        await getVaultConfigOverride()?.restore();
       }
 
       async function openAndGetEditor(file: TFile): Promise<Editor> {

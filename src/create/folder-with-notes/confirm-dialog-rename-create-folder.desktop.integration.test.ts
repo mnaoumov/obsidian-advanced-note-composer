@@ -43,7 +43,7 @@ interface SettingsCarrier {
 describe('rename from the create-folder confirmation dialog (issue #200)', () => {
   it('renames the folder and a single note, keeping the note override across the rebuild', async () => {
     const result = await evalInObsidian({
-      async callback({ app, lib: { waitUntil }, pluginId }) {
+      async callback({ app, lib: { getVaultConfigOverride, useVaultConfig, waitUntil }, pluginId }) {
         /**
          * Sized so the SUM of every wait this closure declares stays under the transport's ~30 s per-closure
          * cap, not at it. Before this shared budget it declared 52 800 ms, so the eval could only ever die
@@ -59,8 +59,6 @@ describe('rename from the create-folder confirmation dialog (issue #200)', () =>
 
         const settingsComponent = findSettingsComponent();
         const originalSettings = { ...settingsComponent.settings };
-        const originalNewFileLocation = app.vault.getConfig('newFileLocation');
-        const originalNewFileFolderPath = app.vault.getConfig('newFileFolderPath');
         try {
           await settingsComponent.editAndSave((settings) => {
             settings.newFolderNameTemplate = '{{index}}. {{safeFolderName}}';
@@ -76,8 +74,7 @@ describe('rename from the create-folder confirmation dialog (issue #200)', () =>
           await trashIfExists(PARENT);
           await app.vault.createFolder(PARENT);
 
-          app.vault.setConfig('newFileLocation', 'folder');
-          app.vault.setConfig('newFileFolderPath', PARENT);
+          await useVaultConfig({ values: { newFileFolderPath: PARENT, newFileLocation: 'folder' } });
 
           app.commands.executeCommandById(`${pluginId}:create-folder-with-notes`);
 
@@ -143,8 +140,7 @@ describe('rename from the create-folder confirmation dialog (issue #200)', () =>
           await settingsComponent.editAndSave((settings) => {
             Object.assign(settings, originalSettings);
           });
-          app.vault.setConfig('newFileLocation', originalNewFileLocation);
-          app.vault.setConfig('newFileFolderPath', originalNewFileFolderPath);
+          await getVaultConfigOverride()?.restore();
         }
 
         function clickRenameButton(index: number): void {

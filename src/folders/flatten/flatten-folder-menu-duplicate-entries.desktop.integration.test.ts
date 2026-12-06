@@ -102,12 +102,11 @@ interface PublishedPluginApiRecordLike {
 describe('flatten folder menu duplicate entries (issue #210)', () => {
   it('offers a flatten variant only where it moves something a simpler variant would not', async () => {
     const result = await evalInObsidian({
-      async callback({ app, obsidianModule, pluginName }): Promise<MenuProbe> {
-        const originalAttachmentFolderPath = app.vault.getConfig('attachmentFolderPath');
+      async callback({ app, lib: { getVaultConfigOverride, useVaultConfig }, obsidianModule, pluginName }): Promise<MenuProbe> {
         try {
           // Attachments beside their note: no folder here is an attachment folder, so the entries are
           // decided by the duplicate rule alone.
-          app.vault.setConfig('attachmentFolderPath', './');
+          await useVaultConfig({ values: { attachmentFolderPath: './' } });
 
           await trashIfExists('t417-flat-with-file');
           await trashIfExists('t417-nested-with-file');
@@ -149,7 +148,7 @@ describe('flatten folder menu duplicate entries (issue #210)', () => {
             nestedWithFileTitles: collectFlattenTitles(getFolder('t417-nested-with-file'))
           };
         } finally {
-          app.vault.setConfig('attachmentFolderPath', originalAttachmentFolderPath);
+          await getVaultConfigOverride()?.restore();
         }
 
         /**
@@ -224,12 +223,11 @@ describe('flatten folder menu duplicate entries (issue #210)', () => {
    */
   it('keeps judging the nesting rule while an attachment-location plugin owns the resolution (issue #230)', async () => {
     const result = await evalInObsidian({
-      async callback({ app, obsidianModule, pluginName }): Promise<PluginOwnedMenuProbe> {
-        const originalAttachmentFolderPath = app.vault.getConfig('attachmentFolderPath');
+      async callback({ app, lib: { getVaultConfigOverride, useVaultConfig }, obsidianModule, pluginName }): Promise<PluginOwnedMenuProbe> {
         const standInRecords: PublishedPluginApiRecordLike[] = [];
 
         try {
-          app.vault.setConfig('attachmentFolderPath', './');
+          await useVaultConfig({ values: { attachmentFolderPath: './' } });
           stubAttachmentLocationPlugin();
 
           await trashIfExists('t444-flat');
@@ -255,7 +253,7 @@ describe('flatten folder menu duplicate entries (issue #210)', () => {
             nestedTitles: collectFlattenTitles(getFolder('t444-nested'))
           };
         } finally {
-          app.vault.setConfig('attachmentFolderPath', originalAttachmentFolderPath);
+          await getVaultConfigOverride()?.restore();
           revokeAttachmentLocationPlugin();
         }
 

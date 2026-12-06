@@ -39,7 +39,7 @@ interface SplitAttachmentSettings {
 describe('attachments in a split (issue #239)', () => {
   it('carries a heading\'s own attachment into the note it creates, leaving a shared one behind', async () => {
     const result = await evalInObsidian({
-      async callback({ app, lib: { waitUntil }, obsidianModule, pluginId }) {
+      async callback({ app, lib: { getVaultConfigOverride, useVaultConfig, waitUntil }, obsidianModule, pluginId }) {
         const RENDER_DELAY_IN_MILLISECONDS = 400;
         const SOURCE_PATH = 'split-attach-source.md';
         const ROOT_FOLDER = 'SplitAttachA';
@@ -68,7 +68,6 @@ describe('attachments in a split (issue #239)', () => {
 
         const settingsComponent = findSettingsComponent();
         const original = { ...settingsComponent.settings };
-        const originalAttachmentFolderPath = app.vault.getConfig('attachmentFolderPath');
         try {
           await settingsComponent.editAndSave((settings) => {
             settings.shouldAskBeforeSplitting = false;
@@ -76,7 +75,7 @@ describe('attachments in a split (issue #239)', () => {
           });
           // Attachments live beside their note, so a heading extracted into a folder of its own has an
           // attachment folder of its own — without this the destination resolves to where they already are.
-          app.vault.setConfig('attachmentFolderPath', './');
+          await useVaultConfig({ values: { attachmentFolderPath: './' } });
 
           // Clean up any leftover from a previous run, so no folder or file name is de-duplicated.
           await removeIfExists(ROOT_FOLDER);
@@ -126,7 +125,7 @@ describe('attachments in a split (issue #239)', () => {
             sourceContent: await app.vault.read(sourceFile)
           };
         } finally {
-          app.vault.setConfig('attachmentFolderPath', originalAttachmentFolderPath);
+          await getVaultConfigOverride()?.restore();
           await settingsComponent.editAndSave((settings) => {
             settings.shouldAskBeforeSplitting = original.shouldAskBeforeSplitting;
             settings.shouldMoveAttachmentsWhenSplitting = original.shouldMoveAttachmentsWhenSplitting;

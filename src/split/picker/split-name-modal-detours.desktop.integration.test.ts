@@ -56,7 +56,7 @@ interface SettingsCarrier {
 describe('the name box\'s detours (issue #280)', () => {
   it('carries a minimize button and both detours, and Change target folder keeps the typed name', async () => {
     const result = await evalInObsidian({
-      async callback({ app, lib: { pressKey, waitUntil }, obsidianModule, pluginId }) {
+      async callback({ app, lib: { getVaultConfigOverride, pressKey, useVaultConfig, waitUntil }, obsidianModule, pluginId }) {
         /**
          * Sized so the SUM of every wait this closure declares stays under the transport's ~30 s per-closure
          * cap, not at it: nine ceilings at 2250 ms is 20.3 s, leaving room for the three render delays below.
@@ -76,7 +76,6 @@ describe('the name box\'s detours (issue #280)', () => {
 
         const settingsComponent = findSettingsComponent();
         const original = { ...settingsComponent.settings };
-        const originalSpellcheck = app.vault.getConfig('spellcheck');
         try {
           await settingsComponent.editAndSave((settings) => {
             settings.shouldChooseFolderBeforeNameWhenSplitting = true;
@@ -90,7 +89,7 @@ describe('the name box\'s detours (issue #280)', () => {
           // obsidian-lib `prompt()` it replaces did (issue #233). Turned ON here because Obsidian's own
           // `AbstractTextComponent` hardcodes `spellcheck="false"`: with the setting off, a box that had
           // lost the fix would be indistinguishable from one that still has it.
-          app.vault.setConfig('spellcheck', true);
+          await useVaultConfig({ values: { spellcheck: true } });
 
           await ensureFolder(FIRST_FOLDER_PATH);
           await ensureFolder(SECOND_FOLDER_PATH);
@@ -157,7 +156,7 @@ describe('the name box\'s detours (issue #280)', () => {
             reopenedName
           };
         } finally {
-          app.vault.setConfig('spellcheck', originalSpellcheck);
+          await getVaultConfigOverride()?.restore();
           await settingsComponent.editAndSave((settings) => {
             settings.defaultSplitTargetMode = original.defaultSplitTargetMode;
             settings.shouldAskBeforeSplitting = original.shouldAskBeforeSplitting;
