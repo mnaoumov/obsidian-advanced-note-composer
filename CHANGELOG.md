@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## 6.8.1
+
+This release has 3 fixes and 1 documentation change. 6 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### Fixed
+
+- **split:** trim typed note names and keep them when switching to merge (#320)
+- **footnotes:** rename footnote ids only where Obsidian parses a footnote
+- **settings:** carry an imported submenu switch into the command switches
+
+### Documentation
+
+- **demo-vault:** drop the no-wikilinks directive the fixed fence scan no longer needs
+
 ## 6.8.0
 
 This release has 1 new feature and 3 documentation changes. 3 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
