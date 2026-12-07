@@ -367,6 +367,16 @@ describe('the name box\'s detours (issue #280)', () => {
           });
           await sleep(RENDER_DELAY_IN_MILLISECONDS);
 
+          // Discussion #320: the user types the name of the note to merge into BEFORE switching, and expects
+          // to find it in `Merge` rather than to type it twice.
+          const nameInput = document.querySelector('.advanced-note-composer-split-note-name-modal input[type="text"]');
+          if (!(nameInput instanceof HTMLInputElement)) {
+            throw new TypeError('No name box input.');
+          }
+          nameInput.value = TARGET_NAME;
+          nameInput.dispatchEvent(new Event('input', { bubbles: true }));
+          await sleep(RENDER_DELAY_IN_MILLISECONDS);
+
           const switchButton = [...document.querySelectorAll('.advanced-note-composer-split-note-name-modal .modal-command')]
             .find((el) => el.firstElementChild?.textContent === 'Switch to merge');
           if (!(switchButton instanceof HTMLElement)) {
@@ -384,8 +394,8 @@ describe('the name box\'s detours (issue #280)', () => {
           const switchRowName = document.querySelector('.advanced-note-composer-split-target-mode .setting-item-name')?.textContent ?? '';
           const switchToggle = document.querySelector('.advanced-note-composer-split-target-mode .checkbox-container');
           const isToggleOn = switchToggle?.classList.contains('is-enabled') ?? false;
-          // `Merge` opens EMPTY rather than holding the name that was being invented: that name is for a
-          // note which does not exist, and `Merge` searches notes that do (issue #237).
+          // `Merge` opens searching for what was TYPED (discussion #320). Only an untouched seed is kept out
+          // of it (issue #237), which `split-picker-mode-seed` pins on the picker side.
           const pickerInitialValue = getPromptInput()?.value ?? '<no picker input>';
 
           const pickerInput = getPromptInput();
@@ -520,7 +530,7 @@ describe('the name box\'s detours (issue #280)', () => {
     expect(result.switchRowName).toBe('Merge into an existing note');
     expect(result.isToggleOn).toBe(true);
 
-    expect(result.pickerInitialValue).toBe('');
+    expect(result.pickerInitialValue).toBe('name-detours-merge-target');
 
     expect(result.wasTargetMergedInto).toBe(true);
     expect(result.wasNoteCreated).toBe(false);

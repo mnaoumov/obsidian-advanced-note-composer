@@ -32,9 +32,9 @@ export interface FixFileNameParams {
 const UNTITLED = 'Untitled';
 
 /**
- * Sanitizes a user-supplied note name so it can be used as a file name: invalid characters and trailing
- * dots/spaces are replaced, and a leading dot or space is replaced too (Obsidian treats a dot-leading
- * name as hidden). Empty segments are dropped, and an empty name becomes `Untitled`.
+ * Sanitizes a user-supplied note name so it can be used as a file name: whitespace around each segment is
+ * trimmed, invalid characters and trailing dots are replaced, and a leading dot is replaced too (Obsidian
+ * treats a dot-leading name as hidden). Empty segments are dropped, and an empty name becomes `Untitled`.
  *
  * Shared by every flow that turns typed text into a file name — the split/extract target
  * (`SplitItemSelector`) and the folder-merge target name — so they all agree on what a valid name is.
@@ -62,7 +62,9 @@ export function fixFileName(params: FixFileNameParams): string {
     return fileName;
   }
 
-  const parts = fileName.split('/');
+  // Whitespace around a name or a path segment is trimmed, not replaced (discussion #320): a space typed or
+  // pasted at the end of a name is never meant to become `Name_`.
+  const parts = fileName.split('/').map((part) => part.trim());
   const fixedParts = parts.filter((part) => !!part).map((part) => {
     let fixedPart = part;
     fixedPart = fixedPart.replaceAll(INVALID_CHARACTERS_REG_EXP, (substring) => replacement.repeat(substring.length));

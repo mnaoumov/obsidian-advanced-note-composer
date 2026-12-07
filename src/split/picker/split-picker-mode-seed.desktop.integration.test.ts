@@ -68,6 +68,9 @@ describe('the split/extract picker\'s box is remembered per mode (issue #237)', 
         // Whatever the user types while merging is a search for an existing note, not a name - so it must
         // survive a round trip through `Create` just as the heading survives one through `Merge`.
         const MERGE_SEARCH = 'split-picker-mode-seed-merge-search';
+        // Discussion #320: a name the user TYPED into `Create` (not the untouched heading seed) is what they
+        // want to find once they flip to `Merge`, so it goes along.
+        const CREATE_TYPED = 'split-picker-mode-seed-typed-name';
 
         const settingsComponent = findSettingsComponent();
         const original = { ...settingsComponent.settings };
@@ -120,6 +123,12 @@ describe('the split/extract picker\'s box is remembered per mode (issue #237)', 
           await flipSwitch();
           const valueAfterSwitchingToMergeAgain = readPickerValue();
 
+          await flipSwitch();
+          typeIntoPicker(CREATE_TYPED);
+          await sleep(RENDER_DELAY_IN_MILLISECONDS);
+          await flipSwitch();
+          const valueAfterTypingInCreateAndSwitchingToMerge = readPickerValue();
+
           await pressKey({ key: 'Escape' });
           await waitUntil({
             message: 'the split picker did not close',
@@ -133,6 +142,7 @@ describe('the split/extract picker\'s box is remembered per mode (issue #237)', 
             valueAfterSwitchingBackToCreate,
             valueAfterSwitchingToMerge,
             valueAfterSwitchingToMergeAgain,
+            valueAfterTypingInCreateAndSwitchingToMerge,
             // Cancelling must leave the vault alone - a note named after the heading would mean the picker
             // chose something on the way out.
             wasHeadingNoteCreated: app.vault.getAbstractFileByPath(`${HEADING}.md`) !== null
@@ -237,6 +247,9 @@ describe('the split/extract picker\'s box is remembered per mode (issue #237)', 
 
     // ...and the memory runs both ways, so the merge search the user typed is not lost either.
     expect(result.valueAfterSwitchingToMergeAgain).toBe('split-picker-mode-seed-merge-search');
+
+    // Discussion #320: a name typed into `Create` goes along to `Merge`, where the seed did not.
+    expect(result.valueAfterTypingInCreateAndSwitchingToMerge).toBe('split-picker-mode-seed-typed-name');
 
     // Cancelling created nothing.
     expect(result.wasHeadingNoteCreated).toBe(false);

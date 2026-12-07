@@ -133,9 +133,9 @@ interface FolderThenNameSwitchedToMerge {
   readonly kind: FolderThenNameKind.SwitchedToMerge;
 
   /**
-   * What the name box held when the user switched. It seeds the picker, which — per issue #237 — treats
-   * it as a name to CREATE and therefore opens `Merge` empty rather than searching for a note named after
-   * something the user was inventing.
+   * What the name box held when the user switched. It seeds the picker: the untouched seed opens `Merge`
+   * empty (issue #237), while a name the user typed or pasted opens `Merge` searching for it (discussion
+   * #320).
    */
   readonly name: string;
 }
@@ -511,6 +511,14 @@ class SplitFileModal extends SuggestModalBase {
    * text is text the user has to erase before they can get on with it.
    */
   private readonly inputValueBySplitTargetMode: Record<SplitTargetMode, string>;
+
+  /**
+   * What the box held when `Create` was last put on screen: the heading seed on open, or what `Create`
+   * remembered when the user came back to it. Leaving `Create` with anything else in the box means the user
+   * typed or pasted it, and that text goes along to `Merge` (discussion #320). Only the untouched seed is
+   * the noise issue #237 keeps out of the search.
+   */
+  private inputValueOnCreateEntry: string;
   private isSelected = false;
   private nameRequiredHintEl?: HTMLElement;
   private readonly promiseResolve: PromiseResolve<null | SplitFileModalPickerResult>;
@@ -555,6 +563,7 @@ class SplitFileModal extends SuggestModalBase {
       [SplitTargetMode.Create]: initialInputValue,
       [SplitTargetMode.Merge]: params.isInitialInputValueNewNoteName ? '' : initialInputValue
     };
+    this.inputValueOnCreateEntry = initialInputValue;
 
     this.shouldShowNonImageAttachments = false;
     this.shouldShowImages = false;
@@ -1097,12 +1106,20 @@ class SplitFileModal extends SuggestModalBase {
       return;
     }
 
-    this.inputValueBySplitTargetMode[this.splitTargetMode] = this.inputEl.value;
+    const typedValue = this.inputEl.value;
+    // Text the user typed or pasted into `Create` is what they want to find in `Merge` too (discussion
+    // #320). Only the untouched seed stays behind, because it names a note to create (issue #237).
+    const isTypedCreateName = this.splitTargetMode === SplitTargetMode.Create
+      && typedValue.trim() !== ''
+      && typedValue !== this.inputValueOnCreateEntry;
+    this.inputValueBySplitTargetMode[this.splitTargetMode] = typedValue;
     this.splitTargetMode = splitTargetMode;
-    if (shouldCarryOverInputValue) {
-      this.inputValueBySplitTargetMode[splitTargetMode] = this.inputEl.value;
-    } else {
-      this.inputEl.value = this.inputValueBySplitTargetMode[splitTargetMode];
+    if (shouldCarryOverInputValue || isTypedCreateName) {
+      this.inputValueBySplitTargetMode[splitTargetMode] = typedValue;
+    }
+    this.inputEl.value = this.inputValueBySplitTargetMode[splitTargetMode];
+    if (splitTargetMode === SplitTargetMode.Create) {
+      this.inputValueOnCreateEntry = this.inputEl.value;
     }
     this.applySplitTargetMode();
     this.refreshNameRequiredHint();
@@ -1612,16 +1629,20 @@ async function resolveSplitPass(params: ResolveSplitPassParams): Promise<Resolve
       };
     }
 
-    // The pair handed the pass to the picker in `Merge` (issues #280, #297), seeded with the name that was
-    // typed — which the picker then keeps out of the `Merge` box, since it names a note to CREATE (#237).
+    // The pair handed the pass to the picker in `Merge` (issues #280, #297), seeded with the name box's
+    // text. The untouched seed stays out of the `Merge` box, since it names a note to CREATE (#237). A name
+    // the user typed or pasted is what they want to search for, so it goes along (discussion #320).
     const hasSwitchedToMerge = folderThenName.kind === FolderThenNameKind.SwitchedToMerge;
+    const isMergeSeedNewNoteName = hasSwitchedToMerge
+      ? isSeedNewNoteName && folderThenName.name === seed
+      : isSeedNewNoteName;
 
     const pickerResult = await openSplitPicker({
       abortController: params.abortController,
       canSwitchToSmartCut: params.canSwitchToSmartCut,
       initialInputValue: hasSwitchedToMerge ? folderThenName.name : seed,
       initialSplitTargetMode: hasSwitchedToMerge ? SplitTargetMode.Merge : null,
-      isInitialInputValueNewNoteName: hasSwitchedToMerge || isSeedNewNoteName,
+      isInitialInputValueNewNoteName: isMergeSeedNewNoteName,
       params: prepareParams
     });
 

@@ -102,12 +102,20 @@ describe('fixFileName', () => {
     expect(fix('name..')).toBe('name__');
   });
 
-  it('should replace trailing spaces', () => {
-    expect(fix('name  ')).toBe('name__');
+  it('should trim trailing spaces', () => {
+    expect(fix('name  ')).toBe('name');
   });
 
-  it('should replace a trailing mix of dots and spaces', () => {
-    expect(fix('name. ')).toBe('name__');
+  it('should trim the spaces after a trailing dot and replace the dot', () => {
+    expect(fix('name. ')).toBe('name_');
+  });
+
+  it('should trim the spaces around each path segment', () => {
+    expect(fix(' folder / name ')).toBe('folder/name');
+  });
+
+  it('should reduce a name of only spaces to nothing, as a name of only removed characters is', () => {
+    expect(fix(' '.repeat(3))).toBe('');
   });
 
   it('should keep dots in the middle of a name', () => {
@@ -118,8 +126,8 @@ describe('fixFileName', () => {
     expect(fix('.hidden')).toBe('_hidden');
   });
 
-  it('should replace a leading space', () => {
-    expect(fix(' name')).toBe('_name');
+  it('should trim a leading space', () => {
+    expect(fix(' name')).toBe('name');
   });
 
   it('should keep path separators when the name is treated as a path', () => {
