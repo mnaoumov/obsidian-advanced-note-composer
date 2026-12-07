@@ -104,7 +104,7 @@ describe('settings page navigation', () => {
         await openPage('Title', 'Name transform template');
         const titleRows = currentPageRowNames();
         await closePage();
-        await openPage('Frontmatter properties', 'Frontmatter merge strategy');
+        await openPage('Frontmatter properties', 'Properties merge strategy');
         const frontmatterPropertiesRows = currentPageRowNames();
         await closePage();
         await closePage();
@@ -256,7 +256,7 @@ describe('settings page navigation', () => {
       'Should add invalid title to note aliases'
     ]);
     expect(result.frontmatterPropertiesRows).toEqual([
-      'Frontmatter merge strategy',
+      'Properties merge strategy',
       'Should include frontmatter when splitting',
       'Should convert block metadata to properties by default',
       'Should extract a properties selection as properties'

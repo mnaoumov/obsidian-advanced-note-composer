@@ -168,7 +168,7 @@ One page, two sections: `Title` covers the name you type and everything that pre
 ### Frontmatter properties
 
 - `defaultFrontmatterMergeStrategy`
-  - how two notes' properties are reconciled — see [30 Frontmatter merge strategy](<../09 Titles, links and frontmatter/30 Frontmatter merge strategy.md>).
+  - how two notes' properties are reconciled — see [30 Properties merge strategy](<../09 Titles, links and frontmatter/30 Properties merge strategy.md>).
 
 ## Include and exclude
 

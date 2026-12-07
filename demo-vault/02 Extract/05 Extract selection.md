@@ -21,7 +21,7 @@ Select me and extract me into a brand-new note. Because **Text after extraction*
 - Place the cursor anywhere and run `Extract before cursor...` to move everything above the cursor into another note.
 - Or run `Extract after cursor...` to move everything below it.
 
-A selection made inside a note's **properties** is a special case: it is merged into the destination's own properties rather than pasted into its body — see [30 Frontmatter merge strategy](<../09 Titles, links and frontmatter/30 Frontmatter merge strategy.md>).
+A selection made inside a note's **properties** is a special case: it is merged into the destination's own properties rather than pasted into its body — see [30 Properties merge strategy](<../09 Titles, links and frontmatter/30 Properties merge strategy.md>).
 
 ## Same-note extraction
 

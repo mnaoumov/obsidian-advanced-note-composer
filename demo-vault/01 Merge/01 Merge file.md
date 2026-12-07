@@ -18,7 +18,7 @@ caption: Merge this note into another one
 await require('/demoSetup.ts').runCommand(app, { commandId: 'merge-file', notePath: '01 Merge/01 Merge file.md' });
 ```
 
-The body of this note is appended to **Merge target**, and the two notes' frontmatter is combined using your **Frontmatter merge strategy** (see [30 Frontmatter merge strategy](<../09 Titles, links and frontmatter/30 Frontmatter merge strategy.md>)).
+The body of this note is appended to **Merge target**, and the two notes' frontmatter is combined using your **Properties merge strategy** (see [30 Properties merge strategy](<../09 Titles, links and frontmatter/30 Properties merge strategy.md>)).
 
 The merge deletes this note — its body, buttons included, now sits at the bottom of **Merge target**. Click the button below there (or **Reset the whole demo vault** in [00 Start](<../00 Start.md>)) to bring this note back and put **Merge target** as it was.
 

@@ -1,13 +1,13 @@
-# Frontmatter merge strategy
+# Properties merge strategy
 
-When two notes are merged, their frontmatter has to be reconciled. `Advanced Note Composer` offers five strategies.
+When two notes are merged, their properties (the YAML frontmatter at the top of the note) have to be reconciled. `Advanced Note Composer` offers five strategies.
 
 ## Try it
 
-1. Pick a strategy with one of the buttons below (or set **Frontmatter merge strategy** in **Settings → `Advanced Note Composer`** manually).
-2. Open [Incoming](<../Materials/30 Frontmatter merge strategy/Frontmatter examples/Incoming.md>) in the `Frontmatter examples` folder.
-3. Run `Merge current file with another file...` and pick [Original](<../Materials/30 Frontmatter merge strategy/Frontmatter examples/Original.md>).
-4. Inspect the resulting frontmatter - `title`, `status`, and `tags` resolve differently per strategy.
+1. Pick a strategy with one of the buttons below (or set **Properties merge strategy** in **Settings → `Advanced Note Composer`** manually).
+2. Open [Incoming](<../Materials/30 Properties merge strategy/Frontmatter examples/Incoming.md>) in the `Frontmatter examples` folder.
+3. Run `Merge current file with another file...` and pick [Original](<../Materials/30 Properties merge strategy/Frontmatter examples/Original.md>).
+4. Inspect the resulting properties - `title`, `status`, and `tags` resolve differently per strategy.
 
 The two notes conflict on `title` and `status`, share the `tags` key with different values, and each has a unique key (`author` vs `year`), so every strategy produces a visibly different result.
 

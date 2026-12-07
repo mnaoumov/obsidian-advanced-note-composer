@@ -261,7 +261,7 @@ class MergeFileModal extends SuggestModalBase {
         });
         dropdownComponent.setValue(this.frontmatterMergeStrategy);
       },
-      purpose: 'Frontmatter merge strategy'
+      purpose: 'Properties merge strategy'
     });
 
     builder.addCheckbox({
