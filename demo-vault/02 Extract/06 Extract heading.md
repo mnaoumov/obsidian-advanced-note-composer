@@ -62,7 +62,6 @@ Two related rules are unchanged: `Split note by headings - H<n>` (and its `conte
 
 With [Advanced Metadata Cache](https://github.com/mnaoumov/obsidian-advanced-metadata-cache) installed and its `Block metadata` module on, a heading can carry its own properties in a [block metadata](https://mnaoumov.dev/obsidian-advanced-metadata-cache/guides/block-metadata/) code block right under it. Once that heading becomes a note of its own, the note is what the block described, so the picker's `Convert block metadata to properties` checkbox (`Alt+8`) makes the block the new note's properties instead of keeping it under the heading:
 
-<!-- obsidian-dev-toolkit-disable demo-vault-validation/no-wikilinks -- the link sits in a code sample, but the fence scan reads the nested fence as the end of the outer one -->
 ````markdown
 ## Example
 ```advanced-metadata-cache
@@ -72,7 +71,6 @@ related: "[[Other note]]"
 
 Text...
 ````
-<!-- obsidian-dev-toolkit-enable demo-vault-validation/no-wikilinks -->
 
 becomes a note whose properties are `status: done` and a `related` link to `Other note`, with the heading and its text below them. Only the block right under the extracted heading moves (with only blank lines between). A block under a sub-heading, or after a paragraph, still describes something that stays a block of the new note, so it stays. `Extract this heading's content...` converts the block its content starts with, since that content is what the heading described.
 
