@@ -438,7 +438,7 @@ describe('PluginSettingsTab', () => {
       'Should add invalid title to note aliases'
     ]);
     expect(containers.get('Frontmatter properties')).toEqual([
-      'Frontmatter merge strategy',
+      'Properties merge strategy',
       'Should include frontmatter when splitting',
       'Should convert block metadata to properties by default',
       'Should extract a properties selection as properties'
@@ -547,14 +547,14 @@ describe('PluginSettingsTab', () => {
 
   it('should render the expected named settings', async () => {
     const tab = await createSettingsTab();
-    renderRows(tab, ['Should allow only current folder', 'Should show console debug messages', 'Should replace invalid characters', 'Replacement string', 'Frontmatter merge strategy', 'Should use source title when destination has none', 'Merge folder into file location', 'Should ask for the target folder when splitting']);
+    renderRows(tab, ['Should allow only current folder', 'Should show console debug messages', 'Should replace invalid characters', 'Replacement string', 'Properties merge strategy', 'Should use source title when destination has none', 'Merge folder into file location', 'Should ask for the target folder when splitting']);
 
     const allNames = [...toggles, ...texts, ...dropdowns].map((entry) => entry.name);
     expect(allNames).toContain('Should allow only current folder');
     expect(allNames).toContain('Should show console debug messages');
     expect(allNames).toContain('Should replace invalid characters');
     expect(allNames).toContain('Replacement string');
-    expect(allNames).toContain('Frontmatter merge strategy');
+    expect(allNames).toContain('Properties merge strategy');
     expect(allNames).toContain('Should use source title when destination has none');
     expect(allNames).toContain('Merge folder into file location');
     // Issue #238: the opt-in that turns "name it, then it lands somewhere" into "name it, then say where".

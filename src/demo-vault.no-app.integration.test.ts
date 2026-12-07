@@ -61,7 +61,7 @@ registerDemoVaultCoverageSuite({
   configInterfaces: [{ interfaceName: 'PluginSettings', sourcePath: 'src/settings/plugin-settings.ts' }],
   interfaces: [],
   nonTrivialGuard: {
-    expectDemoNote: '09 Titles, links and frontmatter/30 Frontmatter merge strategy.md',
+    expectDemoNote: '09 Titles, links and frontmatter/30 Properties merge strategy.md',
     expectMember: 'defaultFrontmatterMergeStrategy',
     interfaceName: 'PluginSettings',
     sourcePath: 'src/settings/plugin-settings.ts'

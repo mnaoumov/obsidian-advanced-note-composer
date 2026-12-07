@@ -8,7 +8,7 @@ Obsidian's core `Note composer` moves text between notes, but it moves it bluntl
 
 1. Open [01 Merge file](<./01 Merge/01 Merge file.md>).
 2. Follow its four steps: run `Merge current file with another file...`, pick `Merge target`, confirm. The note's body — footnote and all — lands in the target, renumbered so it does not collide.
-3. Now open [30 Frontmatter merge strategy](<./09 Titles, links and frontmatter/30 Frontmatter merge strategy.md>) and look at the first captioned rectangle. **That is a button: click it** and it runs the code it contains, here setting a merge strategy for you. The result appears below it, and the `</>` toggle beside it reveals the source.
+3. Now open [30 Properties merge strategy](<./09 Titles, links and frontmatter/30 Properties merge strategy.md>) and look at the first captioned rectangle. **That is a button: click it** and it runs the code it contains, here setting a merge strategy for you. The result appears below it, and the `</>` toggle beside it reveals the source.
 4. Merge the two example notes again and watch the frontmatter resolve differently.
 
 That is the whole model: read what a feature does, click a button to put the plugin into the state that shows it off, then run the command yourself. Every note also spells out the manual equivalent, so you never strictly need the buttons. They are powered by [`CodeScript Toolkit`](https://github.com/mnaoumov/obsidian-codescript-toolkit/), which this vault installs for you automatically on first open.

@@ -88,7 +88,7 @@ class PasteOptionsModal extends Modal {
       });
 
     new Setting(this.contentEl)
-      .setName('Frontmatter merge strategy')
+      .setName('Properties merge strategy')
       .addDropdown((dropdown) => {
         dropdown.addOptions({
           /* eslint-disable perfectionist/sort-objects -- Need to keep order. */

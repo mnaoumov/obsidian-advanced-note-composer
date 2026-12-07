@@ -878,7 +878,7 @@ class SplitFileModal extends SuggestModalBase {
         });
         dropdownComponent.setValue(this.frontmatterMergeStrategy);
       },
-      purpose: 'Frontmatter merge strategy'
+      purpose: 'Properties merge strategy'
     });
 
     // Offered only while `Advanced Metadata Cache` reads block metadata (discussion #319): without it the code

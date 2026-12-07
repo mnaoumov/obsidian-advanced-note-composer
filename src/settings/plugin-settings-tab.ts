@@ -1787,9 +1787,9 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
             items: [
               this.settingEx({
                 desc: createFragment((f) => {
-                  f.appendText('Default frontmatter merge strategy to use when merging notes. Can be changed in the merge/split modal dialog.');
+                  f.appendText('Default strategy for combining the properties (frontmatter) of the merged notes. Can be changed in the merge/split modal dialog.');
                   f.createEl('br');
-                  f.appendText('When merging frontmatter values from note A to note B:');
+                  f.appendText('When merging property values from note A to note B:');
                   f.createEl('br');
                   appendCodeBlock(f, 'Merge and prefer new values');
                   f.appendText(' - copy values from A to B that were not in B yet, and overwrite existing values in B with values from A.');
@@ -1804,9 +1804,9 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
                   f.appendText(' - remove existing values in B, and copy values from A to B.');
                   f.createEl('br');
                   appendCodeBlock(f, 'Preserve both original and new frontmatter');
-                  f.appendText(' - copies new frontmatter from A into a separate frontmatter key in B.');
+                  f.appendText(' - copy the properties from A into a separate property in B.');
                 }),
-                name: 'Frontmatter merge strategy',
+                name: 'Properties merge strategy',
                 render: (setting) => {
                   setting.addDropdown((dropdown) => {
                     dropdown.addOptions({
@@ -1859,7 +1859,7 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
                 desc: createFragment((f) => {
                   f.appendText('When the extracted selection lies entirely inside the note\'s properties, extract it as ');
                   f.appendText('properties: they are merged into the destination note\'s own properties through the ');
-                  appendCodeBlock(f, 'Frontmatter merge strategy');
+                  appendCodeBlock(f, 'Properties merge strategy');
                   f.appendText(', instead of being pasted into its body as raw text.');
                   f.createEl('br');
                   f.appendText('Every property line the selection touches is taken in full, together with the property it belongs to, ');
