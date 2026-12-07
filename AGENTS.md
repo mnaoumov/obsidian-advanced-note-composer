@@ -8,6 +8,12 @@ Open issues through the [issue forms](https://github.com/mnaoumov/obsidian-advan
 
 Filing from the CLI or the API (`gh issue create --body`, or an AI agent filing for you) skips the form, and `gh issue create --template` cannot load an issue form. In that case, open the matching form in [`.github/ISSUE_TEMPLATE/`](https://github.com/mnaoumov/obsidian-advanced-note-composer/tree/HEAD/.github/ISSUE_TEMPLATE), copy every field as a `### <label>` heading in the form's order, and fill in each one. Always state the plugin version, the Obsidian version and your operating system.
 
+## The documentation site is the demo vault
+
+`https://mnaoumov.dev/obsidian-advanced-note-composer/` is built from `demo-vault/` by `npm run docs:build` (`buildPluginDocsSite` from `@mnaoumov/obsidian-dev-toolkit/docs-site/plugin-docs-site`, configured in `scripts/docs-site-config.ts`), and deployed by `.github/workflows/build-pages.yml` on each release or a dispatch on `main`. `00 Start.md` is the home page, and every note in a numbered section folder is a page under `vault/`, with the folder's and the note's numbers dropped (`01 Merge/01 Merge file.md` is `vault/merge/merge-file/`). Renaming a note or a section folder therefore moves its URL, which the README links to. The generated pages under `docs/src/content/docs/` are gitignored.
+
+Three demo-vault choices exist for the site. The attachment folder is `attachments/`, not `_assets/attachments/`, because the generator publishes nothing under `_assets`. The bulk-rename fixture lists its notes in `Contents.md`, because a note named `Index.md` becomes its folder's index page and its relative links then break. That fixture's `Draft - Archive/!.md` folder note sets `obsidian-dev-toolkit: docs-site: publish: false`, because a note named `!` slugs to an empty page name and a link to it fails the site's link check.
+
 ## Overview
 
 `Advanced Note Composer` is an Obsidian plugin that enhances the built-in Note Composer core plugin, adding richer merge, split, extract, and swap operations for notes (with frontmatter merge strategies, footnote/backlink fixing, heading-aware merging, and templating). It is built on `@mnaoumov/obsidian-lib`, with tooling from `@mnaoumov/obsidian-dev-toolkit` and `@mnaoumov/typescript-dev-toolkit`.
