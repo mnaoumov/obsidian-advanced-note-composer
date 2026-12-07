@@ -1285,8 +1285,8 @@ describe('SplitItemSelector', () => {
       );
     });
 
-    it('should fix leading spaces', async () => {
-      const fixedFile = createMockFile('_spaced', 'folder/_spaced.md');
+    it('should trim leading spaces', async () => {
+      const fixedFile = createMockFile('spaced', 'folder/spaced.md');
       const app = createMockApp();
       const pluginSettingsComponent = createMockPluginSettingsComponent({
         replacement: '_',
@@ -1310,7 +1310,7 @@ describe('SplitItemSelector', () => {
       await selector.selectItem();
 
       expect(app.fileManager.createNewMarkdownFileFromLinktext).toHaveBeenCalledWith(
-        '_spaced.md',
+        'spaced.md',
         'source.md'
       );
     });
