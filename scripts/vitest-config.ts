@@ -13,8 +13,18 @@ import { defineObsidianPluginVitestConfig } from '@mnaoumov/obsidian-dev-toolkit
  * run does. Folding them into the standard projects would rewrite five PNGs on
  * every run and dirty the tree mid-release.
  */
-const DESKTOP_CAPTURE_TEST_FILES = 'src/**/*.desktop-capture.integration.test.ts';
+const DESKTOP_CAPTURE_TEST_FILES = 'src/screenshots.desktop-capture.integration.test.ts';
 const ANDROID_CAPTURE_TEST_FILES = 'src/**/*.android-capture.integration.test.ts';
+
+/**
+ * The README demo films, recorded as PNG frames into `demo-films/` and encoded into `images/films/`
+ * (`npm run capture:films`).
+ *
+ * They share the `*.desktop-capture.` suffix with the desktop store shots, so each of the two desktop
+ * capture projects names its files: refreshing the screenshots must not re-record the film, and the other
+ * way round.
+ */
+const FILMS_CAPTURE_DESKTOP_TEST_FILES = 'src/captures/*.desktop-capture.integration.test.ts';
 
 /**
  * The AVD the mobile shots are taken on: 900x1600 at density 320, which is
@@ -119,6 +129,13 @@ export const config = defineObsidianPluginVitestConfig({
           // Capturing is what these suites are FOR: emptying the vault under them would change the PNGs
           // they write into `images/`, which is a committed artifact and no part of this reset's subject.
           setupFiles: withoutVaultReset(context.desktop.setupFiles)
+        }
+      },
+      {
+        test: {
+          ...context.desktop,
+          include: [FILMS_CAPTURE_DESKTOP_TEST_FILES],
+          name: 'capture-films:desktop'
         }
       },
       {
