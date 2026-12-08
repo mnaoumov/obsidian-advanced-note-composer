@@ -29,7 +29,7 @@ await require('/demoSetup.ts').runCommand(app, { commandId: 'inline-attachment-n
 ---
 caption: Put the attachment note back
 ---
-await require('/demoSetup.ts').resetDemo(app, ['Materials/45 Inline attachment', '_assets/attachments/taxi-receipt-scan.png'], ['Materials/45 Inline attachment']);
+await require('/demoSetup.ts').resetDemo(app, ['Materials/45 Inline attachment', 'attachments/taxi-receipt-scan.png'], ['Materials/45 Inline attachment']);
 ```
 
 ## Good to know

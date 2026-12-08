@@ -29,7 +29,7 @@ await require('/demoSetup.ts').runCommand(app, { commandId: 'extract-attachment-
 ---
 caption: Put the attachment back
 ---
-await require('/demoSetup.ts').resetDemo(app, ['Materials/44 Extract attachment', '_assets/attachments/march-invoice-scan.png'], ['Materials/44 Extract attachment']);
+await require('/demoSetup.ts').resetDemo(app, ['Materials/44 Extract attachment', 'attachments/march-invoice-scan.png'], ['Materials/44 Extract attachment']);
 ```
 
 ## Good to know
