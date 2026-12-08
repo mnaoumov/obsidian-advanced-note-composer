@@ -2,64 +2,90 @@
 
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mnaoumov) [![GitHub release](https://img.shields.io/github/v/release/mnaoumov/obsidian-advanced-note-composer)](https://github.com/mnaoumov/obsidian-advanced-note-composer/releases) [![Obsidian downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fobsidianmd%2Fobsidian-releases%2Fmaster%2Fcommunity-plugin-stats.json&query=%24%5B%27advanced-note-composer%27%5D.downloads&label=Obsidian%20downloads)](https://community.obsidian.md/plugins/advanced-note-composer) [![Minimum Obsidian version](https://img.shields.io/github/manifest-json/minAppVersion/mnaoumov/obsidian-advanced-note-composer?label=Obsidian)](https://github.com/mnaoumov/obsidian-advanced-note-composer/blob/main/manifest.json) [![Coverage: 100%](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/mnaoumov/obsidian-advanced-note-composer)
 
-Obsidian's core [`Note composer`](https://help.obsidian.md/plugins/note-composer) moves text between notes, but it moves it bluntly: relative links come out pointing at nothing, a heading whose title contains a character a file name cannot hold is refused outright, and extracted text is always appended to the target — you never get to say where it lands. This [Obsidian](https://obsidian.md/) plugin fixes those, and then goes considerably further: whole folders can be merged, split, flattened, reordered and renamed; a selection of notes and folders can be bulk renamed with find and replace, case changes and numbering; a note's heading hierarchy can become a folder tree; and a selection can be marked in one note and dropped at an exact cursor position in another.
+Merges, splits and extracts notes, folders and selections without breaking a single link, as the core `Note composer` does not.
 
 <!-- markdownlint-disable MD033 -->
 
-<a href="https://github.com/mnaoumov/obsidian-advanced-note-composer/blob/HEAD/images/screenshots/screenshot-desktop-1.png"><img src="images/screenshots/screenshot-desktop-1.png" alt="Split a note into one file per heading, nested" width="600"></a>
-
-<details>
-<summary>More screenshots</summary>
-
-<div>
-<a href="https://github.com/mnaoumov/obsidian-advanced-note-composer/blob/HEAD/images/screenshots/screenshot-desktop-2.png"><img src="images/screenshots/screenshot-desktop-2.png" alt="Extract a heading into its own note, linked in place" width="600"></a>
-<a href="https://github.com/mnaoumov/obsidian-advanced-note-composer/blob/HEAD/images/screenshots/screenshot-desktop-3.png"><img src="images/screenshots/screenshot-desktop-3.png" alt="Reorder a note by moving whole sections" width="600"></a>
-<a href="https://github.com/mnaoumov/obsidian-advanced-note-composer/blob/HEAD/images/screenshots/screenshot-desktop-4.png"><img src="images/screenshots/screenshot-desktop-4.png" alt="Rename a heading and every link to it" width="600"></a>
-<a href="https://github.com/mnaoumov/obsidian-advanced-note-composer/blob/HEAD/images/screenshots/screenshot-desktop-5.png"><img src="images/screenshots/screenshot-desktop-5.png" alt="Merge this note into another" width="600"></a>
-<a href="https://github.com/mnaoumov/obsidian-advanced-note-composer/blob/HEAD/images/screenshots/screenshot-mobile-1.png"><img src="images/screenshots/screenshot-mobile-1.png" alt="Split a note into one file per heading, nested" width="270"></a>
-<a href="https://github.com/mnaoumov/obsidian-advanced-note-composer/blob/HEAD/images/screenshots/screenshot-mobile-2.png"><img src="images/screenshots/screenshot-mobile-2.png" alt="Extract a heading into its own note, linked in place" width="270"></a>
-<a href="https://github.com/mnaoumov/obsidian-advanced-note-composer/blob/HEAD/images/screenshots/screenshot-mobile-3.png"><img src="images/screenshots/screenshot-mobile-3.png" alt="Reorder a note by moving whole sections" width="270"></a>
-<a href="https://github.com/mnaoumov/obsidian-advanced-note-composer/blob/HEAD/images/screenshots/screenshot-mobile-4.png"><img src="images/screenshots/screenshot-mobile-4.png" alt="Rename a heading and every link to it" width="270"></a>
-<a href="https://github.com/mnaoumov/obsidian-advanced-note-composer/blob/HEAD/images/screenshots/screenshot-mobile-5.png"><img src="images/screenshots/screenshot-mobile-5.png" alt="Merge this note into another" width="270"></a>
-</div>
-
-</details>
+<a href="https://github.com/mnaoumov/obsidian-advanced-note-composer/blob/HEAD/images/films/split-recursively.mp4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/mnaoumov/obsidian-advanced-note-composer/HEAD/images/films/split-recursively.png"><img src="images/films/split-recursively.gif" alt="One command turns a note's heading hierarchy into a tree of folders and notes" width="600"></picture></a>
 
 <!-- markdownlint-enable MD033 -->
 
-## Demo vault
+- Merge a note, several notes or a whole folder tree into one, with properties reconciled and attachments carried along.
+- Extract a selection, a heading or a range into its own note, or split a note by headings into a nested folder tree.
+- Mark text in one note and paste it at an exact spot in another, with links, footnotes and block references kept working.
+- Flatten, move, reorder, renumber and bulk rename folders and notes, each operation undone whole if it fails.
 
-**The documentation is an interactive demo vault.** Every feature has a note that explains what it does and why you would want it, and walks you through it step by step — most of them with a button that sets the relevant setting for you so you can try it immediately.
+## Quick start
 
-**[Start reading here](<./demo-vault/00 Start.md>)** — it is plain markdown, so it works on `GitHub` with nothing installed.
+1. Install the plugin from [the official Community Plugins repository](https://community.obsidian.md/plugins/advanced-note-composer) and enable it.
+2. Put the cursor in a heading's section and run `Extract this heading...`: the section becomes its own note, with a link left in its place.
 
-A copy of the vault ships with every release. You can access it via any of the following:
+The documentation is an interactive demo vault, with buttons that set each setting and run each command for you. You can open it by:
 
-1. Running the `Advanced Note Composer: Open demo vault` command, on desktop. The command is not available on mobile, so use the next option there.
-2. Downloading `advanced-note-composer-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-advanced-note-composer/releases). It unzips into a single `advanced-note-composer-demo-vault-<version>` folder.
-3. Browsing its source in [`demo-vault/`](./demo-vault/README.md) in this repository.
+1. [Browsing it online](https://mnaoumov.dev/obsidian-advanced-note-composer/), with nothing installed.
+2. Running the `Advanced Note Composer: Open demo vault` command, on desktop.
+3. Downloading `advanced-note-composer-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-advanced-note-composer/releases).
 
-## What it does
+## Feature tour
 
-Each row is one family of commands; its link opens the demo-vault section that walks through every one of them.
+### Merge
 
-| Capability | In one line |
-| --- | --- |
-| [Merge](<./demo-vault/01 Merge/README.md>) | A note into another, a folder into a folder, several notes at once, or a folder tree into one file, with frontmatter reconciled and attachments carried along; every linked part back into its note at once; an attachment note back into its parent |
-| [Extract](<./demo-vault/02 Extract/README.md>) | A selection, a heading, the block between horizontal rules, or everything before or after the cursor into its own note, leaving a link, an embed or nothing; an embedded attachment into a note of its own; a selection under a heading picked in any note |
-| [Split](<./demo-vault/03 Split/README.md>) | A note by heading level or at its horizontal rules, or its whole heading hierarchy into a folder tree, optionally auto-numbered |
-| [Headings](<./demo-vault/04 Headings/README.md>) | Reorder, re-nest and number a note's sections, or rename a heading and have its links follow |
-| [Swap](<./demo-vault/05 Swap/README.md>) | Two files, two folders or two selections trade places in one reversible operation |
-| [Folder operations](<./demo-vault/06 Folder operations/README.md>) | Flatten, move, create from a template, reorder and renumber, or rename a folder with its folder note; bulk rename a selection of notes and folders |
-| [Smart cut & paste](<./demo-vault/07 Smart cut and paste/README.md>) | Mark a selection or a heading, then drop it at an exact cursor position in any note, or under a picked heading |
-| [Include / exclude paths](<./demo-vault/08 Include and exclude/README.md>) | Per command category, what the plugin may touch and where its commands are offered |
-| [Titles, links and frontmatter](<./demo-vault/09 Titles, links and frontmatter/README.md>) | Links keep resolving, invalid title characters are cleaned up, and content can be wrapped in a template |
-| [UI](<./demo-vault/10 UI/README.md>) | Minimizable dialogs, a changeable target, operation notices, and command menu placement |
-| [Select](<./demo-vault/11 Selection/README.md>) | Commands that only set the selection, for the phone, where selecting by hand fails |
+Merge a note into another, a folder into a folder, several notes at once, or a folder tree into one file with its sub-folders turned into headings. Properties are merged by the strategy you choose, attachments move with their notes, and every link to the merged note is pointed at the result.
 
-On desktop, for a vault kept in a `git` repository, the opt-in `Should commit bulk operations` setting records each folder-wide command and each recursive split as its own `git` commit, so `git revert` undoes it, and the `Undo a bulk operation...` command does that for you. See [Settings](<./demo-vault/10 UI/36 Settings.md>).
+<!-- markdownlint-disable MD033 -->
 
-Merges also preserve keys from `Permanent Links` when it is enabled: see [Merge file](<./demo-vault/01 Merge/01 Merge file.md>).
+<a href="https://github.com/mnaoumov/obsidian-advanced-note-composer/blob/HEAD/images/screenshots/screenshot-desktop-5.png"><img src="images/screenshots/screenshot-desktop-5.png" alt="Merge this note into another" width="600"></a>
+
+<!-- markdownlint-enable MD033 -->
+
+More: [Merge file](https://mnaoumov.dev/obsidian-advanced-note-composer/vault/merge/merge-file/), [Merge folder into single file](https://mnaoumov.dev/obsidian-advanced-note-composer/vault/merge/merge-folder-into-single-file/)
+
+### Extract and split
+
+Extract a selection, a heading, the text between horizontal rules, or everything before or after the cursor, and leave a link, an embed or nothing behind. Split a note by a heading level, or its whole heading hierarchy into a folder tree, as the film above shows. Heading and block links follow the text they point at.
+
+<!-- markdownlint-disable MD033 -->
+
+<a href="https://github.com/mnaoumov/obsidian-advanced-note-composer/blob/HEAD/images/screenshots/screenshot-desktop-2.png"><img src="images/screenshots/screenshot-desktop-2.png" alt="Extract a heading into its own note, linked in place" width="600"></a>
+
+<!-- markdownlint-enable MD033 -->
+
+More: [Extract heading](https://mnaoumov.dev/obsidian-advanced-note-composer/vault/extract/extract-heading/), [Split headings recursively](https://mnaoumov.dev/obsidian-advanced-note-composer/vault/split/split-headings-recursively/)
+
+### Headings
+
+Reorder a note's sections by dragging whole subtrees, re-nest them, sort them by name or time, and number them. Rename a heading and every link to it follows.
+
+<!-- markdownlint-disable MD033 -->
+
+<a href="https://github.com/mnaoumov/obsidian-advanced-note-composer/blob/HEAD/images/screenshots/screenshot-desktop-3.png"><img src="images/screenshots/screenshot-desktop-3.png" alt="Reorder a note by moving whole sections" width="600"></a>
+
+<!-- markdownlint-enable MD033 -->
+
+More: [Reorder headings](https://mnaoumov.dev/obsidian-advanced-note-composer/vault/headings/reorder-headings/), [Rename heading](https://mnaoumov.dev/obsidian-advanced-note-composer/vault/headings/rename-heading/)
+
+### Smart cut and paste
+
+Mark a selection or a heading in one note, then move it to the top, the bottom, the cursor or under a picked heading of any note. The source note stays locked until the move is done or cancelled, so the marked text cannot change under it.
+
+More: [Smart cut and paste](https://mnaoumov.dev/obsidian-advanced-note-composer/vault/smart-cut-and-paste/smart-cut-and-paste/)
+
+### Folders, swaps and bulk renames
+
+Flatten, move, reorder and renumber folders, rename a folder with its folder note, swap two files, folders or selections, and bulk rename a selection with find and replace, case changes and numbering. On desktop, each folder-wide operation can be recorded as its own `git` commit, so it can be reverted.
+
+More: [Flatten folder](https://mnaoumov.dev/obsidian-advanced-note-composer/vault/folder-operations/flatten-folder/), [Bulk rename](https://mnaoumov.dev/obsidian-advanced-note-composer/vault/folder-operations/bulk-rename/), [Swap file](https://mnaoumov.dev/obsidian-advanced-note-composer/vault/swap/swap-file/)
+
+## Documentation
+
+- [Documentation](https://mnaoumov.dev/obsidian-advanced-note-composer/): the demo vault as a website, one guide per command.
+- [Settings](https://mnaoumov.dev/obsidian-advanced-note-composer/vault/ui/settings/): every setting, and where to find it.
+- [Include and exclude paths](https://mnaoumov.dev/obsidian-advanced-note-composer/vault/include-and-exclude/block-commands-on-excluded-paths/): what each command category may touch, and where its commands are offered.
+- [Titles, links and properties](https://mnaoumov.dev/obsidian-advanced-note-composer/vault/titles-links-and-frontmatter/relative-links/): how links, invalid titles, templates and properties are handled.
+- [Debugging](https://mnaoumov.dev/obsidian-lib/guides/debugging/): debug messages for this plugin (id: `advanced-note-composer`) are hidden by default.
+- [Changelog](https://github.com/mnaoumov/obsidian-advanced-note-composer/blob/HEAD/CHANGELOG.md)
+- [Contributing](https://github.com/mnaoumov/obsidian-advanced-note-composer/blob/HEAD/CONTRIBUTING.md)
+- [Beta versions](https://github.com/mnaoumov/obsidian-advanced-note-composer/releases): install the latest beta with [BRAT](https://community.obsidian.md/plugins/obsidian42-brat), by clicking [Install via BRAT](https://intradeus.github.io/http-protocol-redirector?r=obsidian://brat?plugin=https://github.com/mnaoumov/obsidian-advanced-note-composer).
 
 ## See also
 
@@ -87,32 +113,6 @@ Merges also preserve keys from `Permanent Links` when it is enabled: see [Merge 
 | [`Text Transporter`](https://community.obsidian.md/plugins/obsidian42-text-transporter) | Copies, moves and links text, lines and blocks | Overlaps on text moves; also handles whole notes, headings and folders |
 
 Last searched for similar plugins on 2026-11-21.
-
-## Installation
-
-The plugin is available in [the official Community Plugins repository](https://community.obsidian.md/plugins/advanced-note-composer).
-
-### Beta versions
-
-To install the latest beta release of this plugin (regardless if it is available in [the official Community Plugins repository](https://community.obsidian.md) or not), follow these steps:
-
-1. Ensure you have the [BRAT plugin](https://community.obsidian.md/plugins/obsidian42-brat) installed and enabled.
-2. Click [Install via BRAT](https://intradeus.github.io/http-protocol-redirector?r=obsidian://brat?plugin=https://github.com/mnaoumov/obsidian-advanced-note-composer).
-3. An Obsidian pop-up window should appear. In the window, click the `Add plugin` button once and wait a few seconds for the plugin to install.
-
-## Debugging
-
-By default, debug messages for this plugin (id: `advanced-note-composer`) are hidden.
-
-If you need to enable them, refer to the [documentation](https://mnaoumov.dev/obsidian-lib/guides/debugging/).
-
-## Changelog
-
-All notable changes to this project will be documented in the [CHANGELOG](./CHANGELOG.md).
-
-## Contributing
-
-Contributions are welcome — see [CONTRIBUTING](./CONTRIBUTING.md) to get set up.
 
 ## Support
 
