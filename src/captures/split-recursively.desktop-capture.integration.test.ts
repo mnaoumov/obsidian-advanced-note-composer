@@ -222,7 +222,7 @@ async function openNote(): Promise<void> {
     poll({ app }): string {
       return app.workspace.getActiveFile()?.path ?? '';
     },
-    async start({ app, notePath }): Promise<void> {
+    async start({ app, lib: { useVaultConfig }, notePath }): Promise<void> {
       for (const noticeEl of document.querySelectorAll('.notice')) {
         noticeEl.detach();
       }
@@ -230,7 +230,8 @@ async function openNote(): Promise<void> {
       app.workspace.rightSplit.collapse();
       app.workspace.leftSplit.expand();
       // The inline title would repeat the top heading of every note the split creates.
-      app.vault.setConfig('showInlineTitle', false);
+      // Not restored: the capture vault is thrown away, and the setting has to hold for every frame.
+      await useVaultConfig({ values: { showInlineTitle: false } });
       app.updateInlineTitleDisplay();
       const explorerLeaf = app.workspace.getLeavesOfType('file-explorer')[0];
       if (explorerLeaf) {
