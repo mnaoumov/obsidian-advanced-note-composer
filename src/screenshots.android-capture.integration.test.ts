@@ -191,7 +191,7 @@ beforeAll(async () => {
   await vault.syncToDevice();
 
   setupDiagnostics = await evalInObsidian({
-    async callback({ app, fontSizeInPixels, lib: { waitUntil }, subjectNotePath }) {
+    async callback({ app, fontSizeInPixels, lib: { useVaultConfig, waitUntil }, subjectNotePath }) {
       // A closure runs inside ONE Appium `execute/sync` call, which WebDriver
       // caps around 30s. A longer wait in here dies as an opaque `script
       // timeout` rather than a readable failure, so keep every wait under it.
@@ -216,12 +216,11 @@ beforeAll(async () => {
       // Smaller type, so the taller dialogs fit the frame — see
       // `MOBILE_FONT_SIZE_IN_PIXELS`. Setting the config alone changes nothing
       // on screen; the applier is what re-renders.
-      app.vault.setConfig('baseFontSize', fontSizeInPixels);
-      app.updateFontSize();
-
       // The note's own `# Project plan` heading already titles it, so Obsidian's
       // inline title renders the name twice.
-      app.vault.setConfig('showInlineTitle', false);
+      // Not restored: the capture vault is thrown away, and both settings have to hold for every frame.
+      await useVaultConfig({ values: { baseFontSize: fontSizeInPixels, showInlineTitle: false } });
+      app.updateFontSize();
       app.updateInlineTitleDisplay();
 
       await sleep(SETTLE_DELAY_IN_MILLISECONDS);
