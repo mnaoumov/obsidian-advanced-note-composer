@@ -41,7 +41,7 @@ By default the note is named after its folder. **Split into folder note name** (
 2. Extract another selection into a new note, e.g. `My second extract`.
 3. It now lands at `My second extract/Overview.md` — the folder still carries the name you typed, the note inside it is always `Overview`.
 
-The name you typed is not lost: it is added as an alias and a frontmatter `title`, so `[[My second extract]]` still resolves.
+The name you typed is not lost: it is added as an alias and a `title` property, so `[[My second extract]]` still resolves.
 
 The field takes the same `{{...}}` tokens as the templates (except `{{content}}`, which is meaningless in a file name), resolved against the new note before it moves — so `{{newTitle}}` is the folder name and `{{newTitle}} index` yields `My second extract/My second extract index.md`. Leave the field empty to go back to naming the note after its folder.
 

@@ -46,13 +46,13 @@ Each appears as `Smart cut & paste: ...` in the command palette.
 - `Move marked selection here`
   - moves the mark to the cursor, using your default settings. With text selected in the target, the moved text **replaces that selection**, like pasting over one.
 - `Move marked selection here (advanced)...`
-  - the same, but first prompts for the frontmatter merge strategy, whether to fix footnotes and include frontmatter, and the text to leave behind (see [07 Text after extraction](<../02 Extract/07 Text after extraction.md>)).
+  - the same, but first prompts for the properties merge strategy, whether to fix footnotes and include properties, and the text to leave behind (see [07 Text after extraction](<../02 Extract/07 Text after extraction.md>)).
 - `Move marked selection to top of file` / `... to bottom of file`
-  - move the mark to just after any frontmatter, or to the end, regardless of the cursor.
+  - move the mark to just after any properties, or to the end, regardless of the cursor.
 - `Cancel move`
   - discards the mark and unlocks the note(s). The built-in `Unlock active note` command, and right-clicking a note's lock indicator, cancel the pending move the same way.
 
-The move only removes the text from the source note when you run the paste, so footnotes, links and frontmatter are still resolved from the intact source.
+The move only removes the text from the source note when you run the paste, so footnotes, links and properties are still resolved from the intact source.
 
 ## Mark a whole heading
 
@@ -139,7 +139,7 @@ await require('/demoSetup.ts').changeSettings(app, { smartCutAndPasteCompletionF
 
 ## A different template per direction
 
-**Smart cut & paste template** is the template for a move *at the cursor*, and the default for the top/bottom moves. Each edge move can override it, so "always leave a blank line after the frontmatter" can apply to the top move alone. The block below sets a distinct template for each of the three directions. Manual equivalent: paste the templates into **Smart cut & paste template**, **Smart cut & paste template (to top of file)** and **... (to bottom of file)** in **Settings → `Advanced Note Composer`**.
+**Smart cut & paste template** is the template for a move *at the cursor*, and the default for the top/bottom moves. Each edge move can override it, so "always leave a blank line after the properties" can apply to the top move alone. The block below sets a distinct template for each of the three directions. Manual equivalent: paste the templates into **Smart cut & paste template**, **Smart cut & paste template (to top of file)** and **... (to bottom of file)** in **Settings → `Advanced Note Composer`**.
 
 Mark a paragraph and run all three moves in turn: each one arrives with its own marker line.
 
@@ -212,6 +212,6 @@ Splitting and smart cut share the same setup, so you can change your mind in eit
 The captured selection is **persistently highlighted in the source note**, so you always see exactly what will move — both while a mark is held and while an `Extract ...` picker is open. The highlight clears when the operation completes or is cancelled.
 
 - `Move marked selection here` is unavailable while the cursor is inside the marked selection
-  - and the top/bottom commands are unavailable when the top would land inside a selection that spans the note's frontmatter.
+  - and the top/bottom commands are unavailable when the top would land inside a selection that spans the note's properties.
 - **Text after extraction** is skipped for a same-note move
   - a link or embed pointing at the note itself is meaningless, so the moved text is simply removed. Enable **Apply text after extraction to the same file** to apply the setting anyway, or override it per move in the advanced command.

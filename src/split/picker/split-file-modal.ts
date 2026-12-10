@@ -786,7 +786,7 @@ class SplitFileModal extends SuggestModalBase {
       onInit: (checkboxEl) => {
         checkboxEl.checked = canIncludeFrontmatter && this.shouldIncludeFrontmatter;
       },
-      purpose: 'Include frontmatter'
+      purpose: 'Include properties'
     });
 
     builder.addCheckbox({
@@ -871,9 +871,9 @@ class SplitFileModal extends SuggestModalBase {
           /* eslint-disable perfectionist/sort-objects -- Need to keep order. */
           [FrontmatterMergeStrategy.MergeAndPreferNewValues]: 'Merge and prefer new values',
           [FrontmatterMergeStrategy.MergeAndPreferOriginalValues]: 'Merge and prefer original values',
-          [FrontmatterMergeStrategy.KeepOriginalFrontmatter]: 'Keep original frontmatter',
-          [FrontmatterMergeStrategy.ReplaceWithNewFrontmatter]: 'Replace with new frontmatter',
-          [FrontmatterMergeStrategy.PreserveBothOriginalAndNewFrontmatter]: 'Preserve both original and new frontmatter'
+          [FrontmatterMergeStrategy.KeepOriginalFrontmatter]: 'Keep original properties',
+          [FrontmatterMergeStrategy.ReplaceWithNewFrontmatter]: 'Replace with new properties',
+          [FrontmatterMergeStrategy.PreserveBothOriginalAndNewFrontmatter]: 'Preserve both original and new properties'
           /* eslint-enable perfectionist/sort-objects -- Need to keep order. */
         });
         dropdownComponent.setValue(this.frontmatterMergeStrategy);

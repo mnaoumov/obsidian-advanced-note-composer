@@ -18,7 +18,7 @@ caption: Open the menu for Note A and Note B
 require('/demoSetup.ts').showFileMenu(app, ['Materials/04 Merge multiple files/Merge multiple files/Note A.md', 'Materials/04 Merge multiple files/Merge multiple files/Note B.md'], codeButtonContext.buttonEl);
 ```
 
-[Note A](<../Materials/04 Merge multiple files/Merge multiple files/Note A.md>) and [Note B](<../Materials/04 Merge multiple files/Merge multiple files/Note B.md>) are merged, in order, into [Combined](<../Materials/04 Merge multiple files/Merge multiple files/Combined.md>) and then deleted. Each note runs through the same merge pipeline as a single-file merge, so your **Merge template**, **frontmatter merge strategy**, footnote fixing, and link/backlink updates all apply, and the whole batch runs in one reversible transaction.
+[Note A](<../Materials/04 Merge multiple files/Merge multiple files/Note A.md>) and [Note B](<../Materials/04 Merge multiple files/Merge multiple files/Note B.md>) are merged, in order, into [Combined](<../Materials/04 Merge multiple files/Merge multiple files/Combined.md>) and then deleted. Each note runs through the same merge pipeline as a single-file merge, so your **Merge template**, **Properties merge strategy**, footnote fixing, and link/backlink updates all apply, and the whole batch runs in one reversible transaction.
 
 ```code-button
 ---

@@ -214,7 +214,7 @@ describe('PluginSettingsTab', () => {
       // Its own page rather than rows scattered across three others (issue #223). Issue #272 folded the
       // `Title` page into it — two adjacent entries the reporter read as one section — so there is one
       // entry here where there were two.
-      'page:Frontmatter',
+      'page:Properties',
       // Issue #225 folded two top-level headers into one `Include/exclude` page; issue #271 retired that
       // page in turn, moving each category's path rows onto the page of the commands they govern.
       'page:Move/flatten folders',
@@ -249,11 +249,6 @@ describe('PluginSettingsTab', () => {
       // either reaches an editor menu.
       'Create': ['Create command menus', 'Create include/exclude paths'],
       'Folder note': [],
-      // Issue #272 merged the `Title` page in, and the merged page groups by TOPIC rather than by which
-      // page a row came from: `Title` leads, because the rows that shape a file name are what the frontmatter
-      // `title` rows exist to preserve. The inner one is `Frontmatter properties` since issue #282: an entry
-      // named `Frontmatter` on the `Frontmatter` page would open a page of the same name as the one it is on.
-      'Frontmatter': ['Title', 'Frontmatter properties'],
       // Issue #224, resplit by issue #240: one `Merge folder` header sat over two different commands, so
       // six of its ten rows silently meant only the one their descriptions named. Issue #271 added the
       // path section at the end.
@@ -265,6 +260,11 @@ describe('PluginSettingsTab', () => {
         'Merge include/exclude paths'
       ],
       'Move/flatten folders': ['Move/flatten include/exclude paths'],
+      // Issue #272 merged the `Title` page in, and the merged page groups by TOPIC rather than by which
+      // page a row came from: `Title` leads, because the rows that shape a file name are what the frontmatter
+      // `title` rows exist to preserve. The inner one is `Property block` (`Frontmatter properties`
+      // from issue #282 until the page became `Properties`), so the page holds no entry named after itself.
+      'Properties': ['Title', 'Property block'],
       // `Rename` and `Select` held nothing but their path rows, flat on the page, until issue #278 gave
       // each a second section.
       'Rename': ['Rename command menus', 'Rename include/exclude paths'],
@@ -433,13 +433,13 @@ describe('PluginSettingsTab', () => {
       'Should replace invalid characters',
       'Replacement string',
       'Should treat title as path',
-      'Frontmatter title mode',
+      'Title property mode',
       'Should use source title when destination has none',
       'Should add invalid title to note aliases'
     ]);
-    expect(containers.get('Frontmatter properties')).toEqual([
+    expect(containers.get('Property block')).toEqual([
       'Properties merge strategy',
-      'Should include frontmatter when splitting',
+      'Should include properties when splitting',
       'Should convert block metadata to properties by default',
       'Should extract a properties selection as properties'
     ]);

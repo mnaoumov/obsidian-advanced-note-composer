@@ -30,7 +30,7 @@ await require('/demoSetup.ts').resetDemo(app, ['Materials/46 Split by horizontal
 
 - The rules stay where they were
   - only the blocks between them move.
-- The frontmatter is never part of a block
+- The properties are never part of a block
   - it stays with the note being split.
 - A block holding only blank lines is skipped.
 - In a note with no horizontal rule

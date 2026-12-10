@@ -74,7 +74,7 @@ Text...
 
 becomes a note whose properties are `status: done` and a `related` link to `Other note`, with the heading and its text below them. Only the block right under the extracted heading moves (with only blank lines between). A block under a sub-heading, or after a paragraph, still describes something that stays a block of the new note, so it stays. `Extract this heading's content...` converts the block its content starts with, since that content is what the heading described.
 
-The block moves only when the split creates its note. A split into an existing note keeps it, because the heading stays a heading there. A block whose YAML does not hold a list of properties is kept as it is, and a notice says so. The properties go through the same frontmatter merge as anything else the split brings, so a quoted link stays a link.
+The block moves only when the split creates its note. A split into an existing note keeps it, because the heading stays a heading there. A block whose YAML does not hold a list of properties is kept as it is, and a notice says so. The properties go through the same properties merge as anything else the split brings, so a quoted link stays a link.
 
 **Should convert block metadata to properties by default** (under `Frontmatter`, `Frontmatter properties`, off by default) sets the checkbox, and is what the splits that skip the picker use: `Should split headings automatically`, `Split note by headings - H<n>` and the recursive splits, where each note created takes its own heading's block. Without `Advanced Metadata Cache`, or with its module off, both are disabled. This is the reverse of the merge picker's `Convert source properties to block metadata` (see [01 Merge file](<../01 Merge/01 Merge file.md>)).
 

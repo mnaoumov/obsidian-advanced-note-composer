@@ -88,7 +88,7 @@ const FORCED_PATH = `${FORCED_BASENAME}.md`;
 // to make it, `Merge` offers nothing at all.
 const UNKNOWN_NAME = 'split-mode-nothing-matches-this';
 const SOURCE_CONTENT = 'alpha bravo charlie\n';
-// The option checkboxes the instruction bar renders, in order: `Include frontmatter`, `Treat title
+// The option checkboxes the instruction bar renders, in order: `Include properties`, `Treat title
 // as path`, `Fix footnotes`, `Allow only current folder`, `Merge headings`, `Allow split into
 // unresolved path`.
 const TREAT_TITLE_AS_PATH_CHECKBOX_INDEX = 1;

@@ -1649,7 +1649,7 @@ describe('splitFile same-note extract', () => {
 
     await composer.splitFile();
 
-    expect(pluginNoticeComponent.showNotice).toHaveBeenCalledWith(expect.stringContaining('frontmatter'));
+    expect(pluginNoticeComponent.showNotice).toHaveBeenCalledWith(expect.stringContaining('spans the note\'s properties'));
     const content = await app.vault.adapter.read('source.md');
     expect(content).toBe('source body');
     expect(castTo<AbortableComposer>(composer).abortController.signal.aborted).toBe(true);

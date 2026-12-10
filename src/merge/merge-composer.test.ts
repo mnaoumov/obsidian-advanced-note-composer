@@ -261,7 +261,7 @@ describe('MergeComposer', () => {
     }
 
     function isFallbackNoticeShown(): boolean {
-      return showNotice.mock.calls.some(([message]) => typeof message === 'string' && message.startsWith('Merged the properties of source as frontmatter'));
+      return showNotice.mock.calls.some(([message]) => typeof message === 'string' && message.startsWith('Merged the properties of source into the destination\'s properties'));
     }
 
     async function readTargetBody(): Promise<string> {
@@ -283,7 +283,7 @@ describe('MergeComposer', () => {
       await app.vault.modify(getSourceFile(), `${SOURCE_PROPERTIES}## Example\n\nsource body`);
       await app.vault.modify(getTargetFile(), '---\nkept: 1\n---\nbefore\n[[source]]\nafter');
 
-      // `Replace with new frontmatter` would empty the target's properties if the strategy ran on the source's.
+      // `Replace with new properties` would empty the target's properties if the strategy ran on the source's.
       await createConvertingComposer({ defaultFrontmatterMergeStrategy: FrontmatterMergeStrategy.ReplaceWithNewFrontmatter }).mergeFile();
 
       const target = await readTarget();
@@ -383,7 +383,7 @@ describe('MergeComposer', () => {
   });
 
   describe('merged note name as alias', () => {
-    // `Keep original frontmatter` leaves the target's properties untouched, so the alias step is the only writer of
+    // `Keep original properties` leaves the target's properties untouched, so the alias step is the only writer of
     // `aliases` here.
     const KEEP = FrontmatterMergeStrategy.KeepOriginalFrontmatter;
 

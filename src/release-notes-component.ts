@@ -65,12 +65,12 @@ function buildReleaseNotes(): ReleaseNotes {
       f.appendText('The ');
       appendCodeBlock(f, 'Title');
       f.appendText(' settings page has been merged into ');
-      appendCodeBlock(f, 'Frontmatter');
+      appendCodeBlock(f, 'Properties');
       f.appendText(', where its rows now sit under a ');
       appendCodeBlock(f, 'Title');
-      f.appendText(' heading together with the three that write the frontmatter ');
+      f.appendText(' heading together with the three that write the ');
       appendCodeBlock(f, 'title');
-      f.appendText('. Every setting keeps its value.');
+      f.appendText(' property. Every setting keeps its value.');
     }),
     // Issue #288 changes what a setting the user already configured DOES, which is exactly what goes
     // unnoticed until a command that used to refuse quietly runs.

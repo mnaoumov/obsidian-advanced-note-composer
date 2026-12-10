@@ -2,7 +2,7 @@
 
 Extract the block of content **between the horizontal rules closest to the cursor** into its own note - no manual selection needed, which is especially handy on mobile. The bounding rules stay put.
 
-The rules can be written as `---`, `***`, `___`, or their spaced/longer variants (`- - -`). Obsidian's own parser is used to find them, so `---` inside a code block and the frontmatter delimiters are never mistaken for a rule.
+The rules can be written as `---`, `***`, `___`, or their spaced/longer variants (`- - -`). Obsidian's own parser is used to find them, so `---` inside a code block and the `---` lines around the properties are never mistaken for a rule.
 
 ## Try it
 
@@ -47,4 +47,4 @@ Closing paragraph below the last rule. With the cursor here, everything from the
 - In a note with no horizontal rules
   - the command is not offered at all.
 
-It runs the same extraction workflow as every other `Extract ...` command — the target picker, relative-link fixing, footnotes, frontmatter, templating, and the residual left behind by [07 Text after extraction](<../02 Extract/07 Text after extraction.md>).
+It runs the same extraction workflow as every other `Extract ...` command — the target picker, relative-link fixing, footnotes, properties, templating, and the residual left behind by [07 Text after extraction](<../02 Extract/07 Text after extraction.md>).
