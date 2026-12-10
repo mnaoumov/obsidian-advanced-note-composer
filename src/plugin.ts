@@ -108,6 +108,7 @@ export class Plugin extends PluginBase {
         // Gives the tab obsidian-lib's `Commands and menus` section (issue #317): the submenu switch, `Hide all` /
         // `Reset`, and one show/hide row per context-menu command, stored in `data.json` → `__obsidianLib`.
         commandHandlerComponent: this.commandHandlerComponent,
+        gitHubRepo: 'mnaoumov/obsidian-advanced-note-composer',
         plugin: this,
         pluginSettingsTab: new PluginSettingsTab({
           plugin: this,
