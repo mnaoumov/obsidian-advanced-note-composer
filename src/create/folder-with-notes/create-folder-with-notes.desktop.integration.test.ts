@@ -242,6 +242,7 @@ describe('create folder with notes... (issues #191, #194, #195, #219, #233)', ()
           requirePromptElement('.ok-button').click();
           await sleep(RENDER_DELAY_IN_MILLISECONDS);
           const callCountAfterEmptySubmit = reportValidityCallCount;
+          const messageAfterEmptySubmit = readValidationMessage();
           const isStillOpenAfterEmptySubmit = document.querySelector('.prompt-modal .text-box') !== null;
 
           const nameInput = requirePromptInput();
@@ -253,18 +254,19 @@ describe('create folder with notes... (issues #191, #194, #195, #219, #233)', ()
             message: 'the typed folder name never became valid',
             predicate: () => nameInput.checkValidity()
           });
-          const callCountAfterTyping = reportValidityCallCount;
+          const messageAfterTyping = readValidationMessage();
 
           requirePromptElement('.cancel-button').click();
           await sleep(RENDER_DELAY_IN_MILLISECONDS);
 
           return {
             callCountAfterEmptySubmit,
-            callCountAfterTyping,
             callCountOnOpen,
             isPromptClosedAfterCancel: document.querySelector('.prompt-modal .text-box') === null,
             isStillOpenAfterEmptySubmit,
-            matchingFolderPaths: app.vault.getAllFolders().filter((folder) => folder.name === TYPED_NAME).map((folder) => folder.path)
+            matchingFolderPaths: app.vault.getAllFolders().filter((folder) => folder.name === TYPED_NAME).map((folder) => folder.path),
+            messageAfterEmptySubmit,
+            messageAfterTyping
           };
         } finally {
           restoreReportValidity();
@@ -273,6 +275,10 @@ describe('create folder with notes... (issues #191, #194, #195, #219, #233)', ()
         function checkValidityAndCountReport(this: HTMLInputElement): boolean {
           reportValidityCallCount++;
           return checkAndReportValidityNatively.call(this);
+        }
+
+        function readValidationMessage(): string {
+          return requirePromptElement('[class*="prompt-validation-message"]').textContent;
         }
 
         function requirePromptElement(selector: string): HTMLElement {
@@ -303,8 +309,10 @@ describe('create folder with notes... (issues #191, #194, #195, #219, #233)', ()
     // ...but the rule itself is unchanged, so submitting empty still refuses AND still says why.
     expect(result.callCountAfterEmptySubmit).toBeGreaterThan(0);
     expect(result.isStillOpenAfterEmptySubmit).toBe(true);
-    // Typing reports too — the message must follow the input, not wait for another submit.
-    expect(result.callCountAfterTyping).toBeGreaterThan(result.callCountAfterEmptySubmit);
+    expect(result.messageAfterEmptySubmit).not.toBe('');
+    // The message follows the input rather than waiting for another submit. `@mnaoumov/obsidian-lib` shows it inline
+    // under the box while typing, not as the native bubble, so it is read from there.
+    expect(result.messageAfterTyping).toBe('');
     expect(result.isPromptClosedAfterCancel).toBe(true);
     // Cancel after a VALID name: the prompt is the only thing this test is allowed to have touched.
     expect(result.matchingFolderPaths).toEqual([]);

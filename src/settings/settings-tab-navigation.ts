@@ -109,14 +109,12 @@ export async function findSettingItemInObsidian(params: FindSettingItemInObsidia
     await sleep(RENDER_DELAY_IN_MILLISECONDS);
   }
 
-  const directMatch = findRow(name);
-  if (directMatch) {
-    return directMatch;
-  }
-
+  // The declared page wins over a row of the same name on the top level: `@mnaoumov/obsidian-lib`'s
+  // `Commands and menus` section puts a show/hide row named after each context-menu command on the top
+  // level, and a command's placement row on its own page carries that very name.
   const pagePath = findPagePath(settingTab.getSettingDefinitions());
-  if (pagePath === null) {
-    return null;
+  if (pagePath === null || pagePath.length === 0) {
+    return findRow(name);
   }
 
   for (const pageName of pagePath) {
