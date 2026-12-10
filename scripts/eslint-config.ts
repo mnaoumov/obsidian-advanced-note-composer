@@ -14,7 +14,14 @@ export const configs: Linter.Config[] = defineEslintConfigs({
       globalIgnores([
         'src/integrations/advanced-metadata-cache-api/api.d.ts',
         'src/integrations/custom-attachment-location-api/api.d.ts'
-      ])
+      ]),
+      {
+        // Off until this repo's user-facing text is swept from "frontmatter" to "properties": the rule arrived with
+        // `@mnaoumov/obsidian-dev-toolkit` 15.2.0, ahead of that sweep. Turn it back on with the sweep.
+        rules: {
+          'obsidian-dev-toolkit/no-user-facing-frontmatter': 'off'
+        }
+      }
     );
   }
 });
