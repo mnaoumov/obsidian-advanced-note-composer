@@ -1,5 +1,23 @@
 # CHANGELOG
 
+## 6.9.0
+
+This release has 2 new features, 1 fix and 2 documentation changes. 10 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### New
+
+- **settings:** link the update notice straight to the repository changelog
+- **settings:** rename Frontmatter merge strategy to Properties merge strategy
+
+### Fixed
+
+- **docs-site:** build the documentation site on Linux again
+
+### Documentation
+
+- rewrite the README around a quick start, a feature tour and the documentation site
+- build the documentation site and record the README demo film
+
 ## 6.8.1
 
 This release has 3 fixes and 1 documentation change. 6 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
