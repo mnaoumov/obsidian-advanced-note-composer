@@ -13,6 +13,12 @@ import {
 
 import { findSettingItemInObsidian } from '../settings/settings-tab-navigation.ts';
 
+interface ComponentTreeNode {
+  readonly _children?: ComponentTreeNode[];
+  readonly editAndSave?: unknown;
+  readonly settings?: Partial<SplitTargetModeSettings>;
+}
+
 interface InstructionCounts {
   readonly checkboxCount: number;
   readonly instructionCount: number;
@@ -23,11 +29,21 @@ interface ReorderDialogReading {
   readonly rowLabels: (string | undefined)[];
 }
 
+interface SettingsCarrier {
+  readonly editAndSave: (editor: (settings: SplitTargetModeSettings) => void) => Promise<void>;
+  readonly settings: SplitTargetModeSettings;
+}
+
 interface SplitSwitchReading {
   readonly hasSwitchAfter: boolean;
   readonly hasSwitchBefore: boolean;
   readonly isCreateModeAfter: boolean;
   readonly isCreateModeBefore: boolean;
+}
+
+interface SplitTargetModeSettings {
+  // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- The test pins and restores this shared setting.
+  defaultSplitTargetMode: string;
 }
 
 const OVERRIDES_SETTING_NAME = 'Should show per-operation option overrides';
@@ -281,13 +297,43 @@ describe('shouldShowModalInstructions', () => {
 
         const source = await resetFile('anc-overrides-split.md', 'AAA BBB CCC');
 
-        await setOverridesToggle(false);
-        const withoutOverrides = await openPickerAndPressAltM();
+        // The picker opens in `defaultSplitTargetMode`, which lives in the `data.json` every suite of the
+        // aggregate run shares, and a suite that leaves it on `Merge` would fail this one. So it is pinned to
+        // `Create` here and put back afterwards.
+        const settingsComponent = findSettingsComponent();
+        const originalDefaultSplitTargetMode = settingsComponent.settings.defaultSplitTargetMode;
+        await settingsComponent.editAndSave((settings) => {
+          settings.defaultSplitTargetMode = 'Create';
+        });
+        try {
+          await setOverridesToggle(false);
+          const withoutOverrides = await openPickerAndPressAltM();
 
-        await setOverridesToggle(true);
-        const withOverrides = await openPickerAndPressAltM();
+          await setOverridesToggle(true);
+          const withOverrides = await openPickerAndPressAltM();
 
-        return { withoutOverrides, withOverrides };
+          return { withoutOverrides, withOverrides };
+        } finally {
+          await settingsComponent.editAndSave((settings) => {
+            settings.defaultSplitTargetMode = originalDefaultSplitTargetMode;
+          });
+        }
+
+        function findSettingsComponent(): SettingsCarrier {
+          const plugin = app.plugins.getPlugin(pluginId) as ComponentTreeNode | null;
+          const queue: ComponentTreeNode[] = plugin ? [plugin] : [];
+          while (queue.length > 0) {
+            const node = queue.shift();
+            if (!node) {
+              continue;
+            }
+            if (typeof node.editAndSave === 'function' && typeof node.settings?.defaultSplitTargetMode === 'string') {
+              return node as SettingsCarrier;
+            }
+            queue.push(...(node._children ?? []));
+          }
+          throw new Error('The plugin settings component was not found.');
+        }
 
         // `Enter to create` is rendered only while the picker will CREATE, i.e. only in `Create` mode
         // (`allowCreateNewFile`), so the row IS the mode read off the DOM. The name-required hint is not
