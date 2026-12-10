@@ -6,7 +6,7 @@ Headings can contain characters that are illegal in file names. The core plugin 
 
 1. Put the cursor in the `## Title with invalid characters` section below.
 2. Run `Extract this heading...`.
-3. The invalid characters are replaced (or removed), and - depending on your settings - the original title is preserved as a note **alias** or a frontmatter **title**.
+3. The invalid characters are replaced (or removed), and - depending on your settings - the original title is preserved as a note **alias** or a **title** property.
 
 The first button below does steps 1 and 2, putting the cursor in the section's body, so the picker is waiting with the cleaned-up name. The second puts the section back here; the note you created keeps its copy.
 
@@ -72,14 +72,14 @@ await require('/demoSetup.ts').changeSettings(app, { nameTransformTemplate: '' }
 
 ## Settings
 
-- **Frontmatter title mode**
+- **Title property mode**
   - `None`, `UseAlways`, or `UseForInvalidTitleOnly`.
 - **Should add invalid title to note aliases**
   - keep the original title reachable from the Quick switcher.
 - **Name transform template**
   - your own replacements, applied before anything else.
 
-The first block below switches to always writing a frontmatter `title`, and the second goes back to writing one only for an invalid title, the default. Manual equivalent: set **Frontmatter title mode** to `UseAlways` (or back to `UseForInvalidTitleOnly`) in **Settings → `Advanced Note Composer`**.
+The first block below switches to always writing a `title` property, and the second goes back to writing one only for an invalid title, the default. Manual equivalent: set **Title property mode** to `UseAlways` (or back to `UseForInvalidTitleOnly`) in **Settings → `Advanced Note Composer`**.
 
 ```code-button
 ---

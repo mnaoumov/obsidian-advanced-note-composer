@@ -45,7 +45,7 @@ caption: Put Flat source back
 await require('/demoSetup.ts').resetDemo(app, ['Materials/40 Auto-number splits/Note example']);
 ```
 
-The name you typed is not lost. `D` differs from `5. D`, so it is recorded exactly as any other changed title is — as an alias and/or a `title` property, per **Should add invalid title to note alias** and **Frontmatter title mode** — which is what keeps `[[D]]` resolving. See [28 Invalid titles](<../09 Titles, links and frontmatter/28 Invalid titles.md>).
+The name you typed is not lost. `D` differs from `5. D`, so it is recorded exactly as any other changed title is — as an alias and/or a `title` property, per **Should add invalid title to note alias** and **Title property mode** — which is what keeps `[[D]]` resolving. See [28 Invalid titles](<../09 Titles, links and frontmatter/28 Invalid titles.md>).
 
 ## Numbering the folder instead
 

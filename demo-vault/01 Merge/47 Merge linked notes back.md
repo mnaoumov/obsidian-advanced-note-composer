@@ -3,7 +3,7 @@
 The batch form of merging a note back at its link (see [01 Merge file](<./01 Merge file.md>)). A note split into parts with `Extract …` or `Split note by headings` keeps a link to each part on a line of its own. `Merge linked notes back into this note...` puts all of those parts back in one step:
 
 1. Every note the current note links or embeds on a line of its own goes in place of that link.
-2. Its frontmatter is merged into the current note's, as in any merge.
+2. Its properties are merged into the current note's, as in any merge.
 3. The merged note is deleted, and links to it from other notes now point to the current note.
 
 ## Try it

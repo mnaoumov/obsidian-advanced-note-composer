@@ -17,7 +17,7 @@ const PLUGIN_ID = 'advanced-note-composer';
 
 /**
  * Issue #276: a `title` written by `Split template` survives into the note the split creates, even though
- * `Frontmatter title mode` has already given that note a title of its own.
+ * `Title property mode` has already given that note a title of its own.
  *
  * The reporter read it as `{{index}}` not resolving in properties; the token did resolve, but the whole
  * `title` key the template wrote was thrown away in favor of the typed name. Driven against real Obsidian
@@ -69,7 +69,7 @@ describe('split template title (issue #276)', () => {
           inputEl.focus();
           await pressKey({ key: 'Enter', modifiers: ['Mod'] });
 
-          // The note is created, titled by `Frontmatter title mode`, and only then templated, so the thing to
+          // The note is created, titled by `Title property mode`, and only then templated, so the thing to
           // wait for is the template's own property landing in it.
           await waitUntil({
             message: `split template was not applied to ${NOTE_PATH}`,
@@ -138,7 +138,7 @@ describe('split template title (issue #276)', () => {
         }
 
         async function setTitleModeDropdown(value: string): Promise<string> {
-          const name = 'Frontmatter title mode';
+          const name = 'Title property mode';
           const item = await openSettingItem(name);
           const selectEl = item?.querySelector('select');
           if (!(selectEl instanceof HTMLSelectElement)) {
@@ -193,7 +193,7 @@ describe('split template title (issue #276)', () => {
 
     // `{{index}}` resolves in a property, as it always did.
     expect(result).toContain('index: "1"');
-    // The template's title, not the typed name `Frontmatter title mode` wrote first.
+    // The template's title, not the typed name `Title property mode` wrote first.
     expect(result).toContain('title: N1 Gamma 276');
     expect(result).not.toContain('title: 1. Gamma 276');
     expect(result).toContain('fragment');

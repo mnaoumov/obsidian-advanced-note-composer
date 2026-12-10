@@ -275,7 +275,7 @@ export class MergeComposer extends ComposerBase {
       });
     if (convertedContent === null) {
       this.pluginNoticeComponent.showNotice(
-        `Merged the properties of ${this.sourceFile.basename} as frontmatter: the merged content neither opens with a heading nor lands right under one, so no heading could own a block metadata code block.`
+        `Merged the properties of ${this.sourceFile.basename} into the destination's properties: the merged content neither opens with a heading nor lands right under one, so no heading could own a block metadata code block.`
       );
     }
     return convertedContent;

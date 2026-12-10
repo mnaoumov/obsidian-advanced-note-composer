@@ -98,13 +98,13 @@ describe('settings page navigation', () => {
         // Issue #272: the page that ABSORBED another one. A row is not in the DOM until its page is opened,
         // so the waits below are themselves the proof that `Name transform template` left the retired
         // `Title` page and is reached through the `Title` section instead.
-        await openPage('Frontmatter', 'Title');
+        await openPage('Properties', 'Title');
         const frontmatterSubheadings = collectSubheadings();
         const frontmatterRows = currentPageRowNames();
         await openPage('Title', 'Name transform template');
         const titleRows = currentPageRowNames();
         await closePage();
-        await openPage('Frontmatter properties', 'Properties merge strategy');
+        await openPage('Property block', 'Properties merge strategy');
         const frontmatterPropertiesRows = currentPageRowNames();
         await closePage();
         await closePage();
@@ -193,13 +193,13 @@ describe('settings page navigation', () => {
 
     // Issue #221: the tab opens showing the entries, not eighty rows.
     expect(result.onOpen).toContain('Merge');
-    expect(result.onOpen).toContain('Frontmatter');
+    expect(result.onOpen).toContain('Properties');
     // Issue #271 retired the `Include/exclude` page and gave the two categories that had no page of their
     // own one each; every other category's path rows moved onto the page of its commands.
     expect(result.onOpen).not.toContain('Include/exclude');
     expect(result.onOpen).toContain('Select');
     expect(result.onOpen).toContain('Rename');
-    // Issue #272: `Title` is no longer an entry of the top level — it lives INSIDE `Frontmatter`, and is not
+    // Issue #272: `Title` is no longer an entry of the top level — it lives INSIDE `Properties`, and is not
     // in the DOM until that page is opened, which is what makes this assertion meaningful rather than vacuous.
     expect(result.onOpen).not.toContain('Title');
     expect(result.onOpen).not.toContain('Merge folders');
@@ -243,7 +243,7 @@ describe('settings page navigation', () => {
 
     // Issue #272: the merged page, `Title` first; the rows of the retired `Title` page really are under it.
     expect(result.frontmatterSubheadings).toEqual([]);
-    expect(result.frontmatterRows).toEqual(['Title', 'Frontmatter properties']);
+    expect(result.frontmatterRows).toEqual(['Title', 'Property block']);
     expect(result.titleRows).toEqual([
       'Name transform template',
       'Should replace invalid characters',
@@ -251,13 +251,13 @@ describe('settings page navigation', () => {
       'Should treat title as path',
       // The three that moved off the old frontmatter set: they write or read the frontmatter `title`, which
       // is what the rows above exist to preserve when a name cannot become a file name.
-      'Frontmatter title mode',
+      'Title property mode',
       'Should use source title when destination has none',
       'Should add invalid title to note aliases'
     ]);
     expect(result.frontmatterPropertiesRows).toEqual([
       'Properties merge strategy',
-      'Should include frontmatter when splitting',
+      'Should include properties when splitting',
       'Should convert block metadata to properties by default',
       'Should extract a properties selection as properties'
     ]);

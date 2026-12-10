@@ -146,9 +146,9 @@ The `Merge` page groups its settings by **which command reads them**, and so doe
 - `shouldShowSplitHeadingRecursivelyButton` / `shouldShowReorderHeadingsButton`
   - show the two extra buttons a *heading* mark adds.
 
-## Frontmatter
+## Properties
 
-One page, two sections: `Title` covers the name you type and everything that preserves it when a file name cannot hold it, `Frontmatter properties` what happens to the property block itself.
+One page, two sections: `Title` covers the name you type and everything that preserves it when a file name cannot hold it, `Property block` what happens to the property block itself.
 
 ### Title
 
@@ -161,11 +161,11 @@ One page, two sections: `Title` covers the name you type and everything that pre
 - `shouldTreatTitleAsPathByDefault`
   - turn a title containing `/` into a real folder path.
 - `frontmatterTitleMode`
-  - when to write the original title into a frontmatter `title` property.
+  - when to write the original title into a `title` property.
 - `shouldAddInvalidTitleToNoteAlias`
   - keep the original title reachable as an alias.
 
-### Frontmatter properties
+### Property block
 
 - `defaultFrontmatterMergeStrategy`
   - how two notes' properties are reconciled — see [30 Properties merge strategy](<../09 Titles, links and frontmatter/30 Properties merge strategy.md>).

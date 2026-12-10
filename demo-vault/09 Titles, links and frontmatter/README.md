@@ -1,4 +1,4 @@
-# Titles, links and frontmatter
+# Titles, links and properties
 
 The parts every merge, split and extract have in common. A note that moves takes its links, its title and its properties with it, and each of those needs a decision: rewrite the link, clean up the title, reconcile the properties, wrap the result in a template. These six notes cover those decisions once, for all the commands.
 

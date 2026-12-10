@@ -335,9 +335,9 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
                   appendCodeBlock(f, 'Merge current file with another file...');
                   f.appendText(' merges a note, whether its properties are written into the destination as a ');
                   f.createEl('a', { href: BLOCK_METADATA_DOCS_URL, text: 'block metadata' });
-                  f.appendText(' code block under the heading the merged content belongs to, instead of being merged into the destination\'s frontmatter.');
+                  f.appendText(' code block under the heading the merged content belongs to, instead of being merged into the destination\'s properties.');
                   f.createEl('br');
-                  f.appendText('The block goes under the heading the merged note opens with, or else under the destination heading the note lands right under. With neither, the properties are merged as frontmatter and a notice says so.');
+                  f.appendText('The block goes under the heading the merged note opens with, or else under the destination heading the note lands right under. With neither, the properties are merged into the destination\'s properties and a notice says so.');
                   f.createEl('br');
                   f.appendText('Needs ');
                   appendCodeBlock(f.createEl('a', { href: 'https://github.com/mnaoumov/obsidian-advanced-metadata-cache' }), 'Advanced Metadata Cache');
@@ -743,10 +743,10 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
               appendCodeBlock(f, '<folder>/<note>/Overview.md');
               f.appendText(' for every split instead.');
               f.createEl('br');
-              f.appendText('The name the note would have had is kept as an alias and/or a frontmatter title, as configured by ');
+              f.appendText('The name the note would have had is kept as an alias and/or a title property, as configured by ');
               appendCodeBlock(f, 'Should add invalid title to note alias');
               f.appendText(' and ');
-              appendCodeBlock(f, 'Frontmatter title mode');
+              appendCodeBlock(f, 'Title property mode');
               f.appendText(', so links to it keep resolving.');
               f.createEl('br');
               f.appendText('Tokens are resolved against the new note before it is moved, so ');
@@ -812,10 +812,10 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
               f.createEl('br');
               f.appendText('Same rule: one more than the highest number already in use in the destination folder, counting only NOTES. Numbered folders beside them are a separate sequence, and so is an attachment. Leave the field EMPTY (the default) to switch numbering off.');
               f.createEl('br');
-              f.appendText('The number makes the note\'s name differ from the one you typed, so the typed name is kept as an alias and/or a frontmatter title, exactly as ');
+              f.appendText('The number makes the note\'s name differ from the one you typed, so the typed name is kept as an alias and/or a title property, exactly as ');
               appendCodeBlock(f, 'Should add invalid title to note alias');
               f.appendText(' and ');
-              appendCodeBlock(f, 'Frontmatter title mode');
+              appendCodeBlock(f, 'Title property mode');
               f.appendText(' are configured — which is what keeps a link to the name you typed resolving.');
               f.createEl('br');
               addNumberedSplitNoteTokens(f);
@@ -1596,16 +1596,17 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
       // Issue #223 gave the frontmatter rows a page of their own and issue #272 merged the `Title` page
       // into it: the two entries sat next to each other and read as one section. The rows are regrouped by
       // TOPIC rather than by the page they came from, so the three that write or read the frontmatter
-      // `title` (`Frontmatter title mode`, `Should use source title when destination has none`, `Should add
+      // `title` (`Title property mode`, `Should use source title when destination has none`, `Should add
       // invalid title to note aliases`) moved under `Title` with the rows that shape the file name, leaving
-      // `Frontmatter` the three that concern the property block itself. Regrouping by origin would have kept
+      // the page the three that concern the property block itself. Regrouping by origin would have kept
       // the very split the reporter objected to, one level down. Issue #282 made both groups nested pages,
-      // and the inner one is `Frontmatter properties` so the page does not hold an entry named after itself.
+      // and the inner one is `Property block` so the page does not hold an entry named after itself. The
+      // page was `Frontmatter` until it was renamed, with its rows, to say properties as Obsidian does.
       this.settingPage({
         desc: 'How a name you type becomes the file name of the note it creates, and how properties are carried across when notes are merged, split, or extracted.',
         items: [
           this.settingPage({
-            desc: 'How a typed name becomes a file name, and what the frontmatter title says about it.',
+            desc: 'How a typed name becomes a file name, and what the title property says about it.',
             items: [
               this.settingEx({
                 desc: createFragment((f) => {
@@ -1726,18 +1727,19 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
               }),
               this.settingEx({
                 desc: createFragment((f) => {
-                  f.appendText('How to handle the title property in the frontmatter.');
+                  // eslint-disable-next-line obsidian-dev-toolkit/no-user-facing-frontmatter -- A settings description says frontmatter once beside properties, for search; the rule does not read a description fragment yet.
+                  f.appendText('How to handle the title property (frontmatter).');
                   f.createEl('br');
                   appendCodeBlock(f, 'None');
-                  f.appendText(' - do not add the title property to the frontmatter.');
+                  f.appendText(' - do not add the title property.');
                   f.createEl('br');
                   appendCodeBlock(f, 'Use for invalid title only');
-                  f.appendText(' - add the title property to the frontmatter only if the title is cannot be used as a filename.');
+                  f.appendText(' - add the title property only if the title cannot be used as a file name.');
                   f.createEl('br');
                   appendCodeBlock(f, 'Use always');
-                  f.appendText(' - add the title property to the frontmatter always.');
+                  f.appendText(' - always add the title property.');
                 }),
-                name: 'Frontmatter title mode',
+                name: 'Title property mode',
                 render: (setting) => {
                   setting.addDropdown((dropdown) => {
                     dropdown.addOptions({
@@ -1787,6 +1789,7 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
             items: [
               this.settingEx({
                 desc: createFragment((f) => {
+                  // eslint-disable-next-line obsidian-dev-toolkit/no-user-facing-frontmatter -- A settings description says frontmatter once beside properties, for search; the rule does not read a description fragment yet.
                   f.appendText('Default strategy for combining the properties (frontmatter) of the merged notes. Can be changed in the merge/split modal dialog.');
                   f.createEl('br');
                   f.appendText('When merging property values from note A to note B:');
@@ -1797,13 +1800,13 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
                   appendCodeBlock(f, 'Merge and prefer original values');
                   f.appendText(' - copy values from A to B that were not in B yet, and keep existing values in B.');
                   f.createEl('br');
-                  appendCodeBlock(f, 'Keep original frontmatter');
+                  appendCodeBlock(f, 'Keep original properties');
                   f.appendText(' - keep existing values in B, and ignore values from A.');
                   f.createEl('br');
-                  appendCodeBlock(f, 'Replace with new frontmatter');
+                  appendCodeBlock(f, 'Replace with new properties');
                   f.appendText(' - remove existing values in B, and copy values from A to B.');
                   f.createEl('br');
-                  appendCodeBlock(f, 'Preserve both original and new frontmatter');
+                  appendCodeBlock(f, 'Preserve both original and new properties');
                   f.appendText(' - copy the properties from A into a separate property in B.');
                 }),
                 name: 'Properties merge strategy',
@@ -1813,9 +1816,9 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
                       /* eslint-disable perfectionist/sort-objects -- Need to keep order. */
                       [FrontmatterMergeStrategy.MergeAndPreferNewValues]: 'Merge and prefer new values',
                       [FrontmatterMergeStrategy.MergeAndPreferOriginalValues]: 'Merge and prefer original values',
-                      [FrontmatterMergeStrategy.KeepOriginalFrontmatter]: 'Keep original frontmatter',
-                      [FrontmatterMergeStrategy.ReplaceWithNewFrontmatter]: 'Replace with new frontmatter',
-                      [FrontmatterMergeStrategy.PreserveBothOriginalAndNewFrontmatter]: 'Preserve both original and new frontmatter'
+                      [FrontmatterMergeStrategy.KeepOriginalFrontmatter]: 'Keep original properties',
+                      [FrontmatterMergeStrategy.ReplaceWithNewFrontmatter]: 'Replace with new properties',
+                      [FrontmatterMergeStrategy.PreserveBothOriginalAndNewFrontmatter]: 'Preserve both original and new properties'
                       /* eslint-enable perfectionist/sort-objects -- Need to keep order. */
                     });
                     this.bind({ propertyName: 'defaultFrontmatterMergeStrategy', valueComponent: dropdown });
@@ -1823,8 +1826,8 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
                 }
               }),
               this.settingEx({
-                desc: 'Default setting for whether to include frontmatter when splitting. Can be changed in the split modal dialog.',
-                name: 'Should include frontmatter when splitting',
+                desc: 'Default setting for whether to include properties (frontmatter) when splitting. Can be changed in the split modal dialog.',
+                name: 'Should include properties when splitting',
                 render: (setting) => {
                   setting.addToggle((toggle) => {
                     this.bind({ propertyName: 'shouldIncludeFrontmatterWhenSplittingByDefault', valueComponent: toggle });
@@ -1879,10 +1882,10 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
                 }
               })
             ],
-            name: 'Frontmatter properties'
+            name: 'Property block'
           })
         ],
-        name: 'Frontmatter'
+        name: 'Properties'
       }),
       this.settingPage({
         desc: 'Moving a folder into another one, flattening a folder into its parent, and numbering what either one relocates.',
@@ -2460,7 +2463,7 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
               f.appendText('Report progress in a dialog that blocks the vault instead of in a notice.');
               f.createEl('br');
               f.appendText(
-                'The operations rewrite links, names, folder paths and frontmatter across many notes. A notice says so while leaving Obsidian clickable, so a second operation can be started on top of a half-applied first one.'
+                'The operations rewrite links, names, folder paths and properties across many notes. A notice says so while leaving Obsidian clickable, so a second operation can be started on top of a half-applied first one.'
               );
               f.createEl('br');
               f.appendText(

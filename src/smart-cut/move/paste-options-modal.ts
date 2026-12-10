@@ -72,7 +72,7 @@ class PasteOptionsModal extends Modal {
     this.setTitle('Move marked selection here');
 
     new Setting(this.contentEl)
-      .setName('Include frontmatter')
+      .setName('Include properties')
       .addToggle((toggle) => {
         toggle.setValue(this.options.shouldIncludeFrontmatter).onChange((value) => {
           this.options = { ...this.options, shouldIncludeFrontmatter: value };
@@ -94,9 +94,9 @@ class PasteOptionsModal extends Modal {
           /* eslint-disable perfectionist/sort-objects -- Need to keep order. */
           [FrontmatterMergeStrategy.MergeAndPreferNewValues]: 'Merge and prefer new values',
           [FrontmatterMergeStrategy.MergeAndPreferOriginalValues]: 'Merge and prefer original values',
-          [FrontmatterMergeStrategy.KeepOriginalFrontmatter]: 'Keep original frontmatter',
-          [FrontmatterMergeStrategy.ReplaceWithNewFrontmatter]: 'Replace with new frontmatter',
-          [FrontmatterMergeStrategy.PreserveBothOriginalAndNewFrontmatter]: 'Preserve both original and new frontmatter'
+          [FrontmatterMergeStrategy.KeepOriginalFrontmatter]: 'Keep original properties',
+          [FrontmatterMergeStrategy.ReplaceWithNewFrontmatter]: 'Replace with new properties',
+          [FrontmatterMergeStrategy.PreserveBothOriginalAndNewFrontmatter]: 'Preserve both original and new properties'
           /* eslint-enable perfectionist/sort-objects -- Need to keep order. */
         });
         dropdown.setValue(this.options.frontmatterMergeStrategy).onChange((value) => {

@@ -17,7 +17,7 @@ caption: Merge the chapters' folder into another folder
 await require('/demoSetup.ts').runCommand(app, { commandId: 'merge-folder', notePath: 'Materials/02 Merge folder/Merge folder/Chapter 1.md' });
 ```
 
-The chapters - [Chapter 1](<../Materials/02 Merge folder/Merge folder/Chapter 1.md>), [Chapter 2](<../Materials/02 Merge folder/Merge folder/Chapter 2.md>), and [Chapter 3](<../Materials/02 Merge folder/Merge folder/Chapter 3.md>) - are combined into [Book](<../Materials/02 Merge folder/Merge folder/Book.md>). Watch the `chapter` tags collapse according to your frontmatter merge strategy, and the footnote in Chapter 3 stay intact.
+The chapters - [Chapter 1](<../Materials/02 Merge folder/Merge folder/Chapter 1.md>), [Chapter 2](<../Materials/02 Merge folder/Merge folder/Chapter 2.md>), and [Chapter 3](<../Materials/02 Merge folder/Merge folder/Chapter 3.md>) - are combined into [Book](<../Materials/02 Merge folder/Merge folder/Book.md>). Watch the `chapter` tags collapse according to your properties merge strategy, and the footnote in Chapter 3 stay intact.
 
 The button below brings the `Merge folder` folder back the way it shipped. What the merge wrote into the folder you picked stays there.
 

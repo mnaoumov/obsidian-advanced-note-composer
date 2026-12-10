@@ -1,6 +1,6 @@
 # Merge file
 
-Merge the **whole current note** into another note. `Advanced Note Composer` fixes relative links, renumbers footnotes, and merges frontmatter along the way.
+Merge the **whole current note** into another note. `Advanced Note Composer` fixes relative links, renumbers footnotes, and merges properties (the YAML frontmatter at the top of the note) along the way.
 
 ## Try it
 
@@ -18,7 +18,7 @@ caption: Merge this note into another one
 await require('/demoSetup.ts').runCommand(app, { commandId: 'merge-file', notePath: '01 Merge/01 Merge file.md' });
 ```
 
-The body of this note is appended to **Merge target**, and the two notes' frontmatter is combined using your **Properties merge strategy** (see [30 Properties merge strategy](<../09 Titles, links and frontmatter/30 Properties merge strategy.md>)).
+The body of this note is appended to **Merge target**, and the two notes' properties are combined using your **Properties merge strategy** (see [30 Properties merge strategy](<../09 Titles, links and frontmatter/30 Properties merge strategy.md>)).
 
 The merge deletes this note — its body, buttons included, now sits at the bottom of **Merge target**. Click the button below there (or **Reset the whole demo vault** in [00 Start](<../00 Start.md>)) to bring this note back and put **Merge target** as it was.
 
@@ -51,9 +51,9 @@ priority: high
 Merged text...
 ````
 
-The block goes right under the heading the merged note starts with, or, when the note starts with text, right under the destination heading it lands below (the merge-at-the-link case above). With neither, nothing could own the block, so the properties are merged as frontmatter as usual and a notice says so. The destination's own properties are left exactly as they were. A quoted `[[link]]` in a value stays a link, because `Advanced Metadata Cache` reads links in these blocks.
+The block goes right under the heading the merged note starts with, or, when the note starts with text, right under the destination heading it lands below (the merge-at-the-link case above). With neither, nothing could own the block, so the properties are merged into the destination's properties as usual and a notice says so. The destination's own properties are left exactly as they were. A quoted `[[link]]` in a value stays a link, because `Advanced Metadata Cache` reads links in these blocks.
 
-**Should convert source properties to block metadata by default** (under `Merge`, `Merge file`, off by default) sets the checkbox for every merge. Without `Advanced Metadata Cache`, or with its module off, both are disabled. The folder merges and `Merge linked notes back into this note...` always merge properties as frontmatter.
+**Should convert source properties to block metadata by default** (under `Merge`, `Merge file`, off by default) sets the checkbox for every merge. Without `Advanced Metadata Cache`, or with its module off, both are disabled. The folder merges and `Merge linked notes back into this note...` always merge properties into the destination's properties.
 
 ## Keep the old name as an alias
 
@@ -67,7 +67,7 @@ An attachment moves when the merged note references it and **no other note does*
 
 ## Content to merge
 
-When `Permanent Links` is enabled with API 1.1.0 or newer, merging transfers the source note's keys and aliases to the destination before deleting the source. The destination keeps its primary key, even with **Replace with new frontmatter**. A failed transfer stops the merge and keeps the source note. This applies to every merge that combines notes, including folder merges.
+When `Permanent Links` is enabled with API 1.1.0 or newer, merging transfers the source note's keys and aliases to the destination before deleting the source. The destination keeps its primary key, even with **Replace with new properties**. A failed transfer stops the merge and keeps the source note. This applies to every merge that combines notes, including folder merges.
 
 This paragraph, and the footnote below[^demo], travel into the target note when you merge.
 

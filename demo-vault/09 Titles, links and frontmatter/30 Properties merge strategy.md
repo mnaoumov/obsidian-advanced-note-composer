@@ -5,8 +5,8 @@ When two notes are merged, their properties (the YAML frontmatter at the top of 
 ## Try it
 
 1. Pick a strategy with one of the buttons below (or set **Properties merge strategy** in **Settings → `Advanced Note Composer`** manually).
-2. Open [Incoming](<../Materials/30 Properties merge strategy/Frontmatter examples/Incoming.md>) in the `Frontmatter examples` folder.
-3. Run `Merge current file with another file...` and pick [Original](<../Materials/30 Properties merge strategy/Frontmatter examples/Original.md>).
+2. Open [Incoming](<../Materials/30 Properties merge strategy/Property examples/Incoming.md>) in the `Property examples` folder.
+3. Run `Merge current file with another file...` and pick [Original](<../Materials/30 Properties merge strategy/Property examples/Original.md>).
 4. Inspect the resulting properties - `title`, `status`, and `tags` resolve differently per strategy.
 
 The two notes conflict on `title` and `status`, share the `tags` key with different values, and each has a unique key (`author` vs `year`), so every strategy produces a visibly different result.
@@ -27,14 +27,14 @@ await require('/demoSetup.ts').changeSettings(app, { defaultFrontmatterMergeStra
 
 ```code-button
 ---
-caption: Keep original frontmatter
+caption: Keep original properties
 ---
 await require('/demoSetup.ts').changeSettings(app, { defaultFrontmatterMergeStrategy: 'KeepOriginalFrontmatter' });
 ```
 
 ```code-button
 ---
-caption: Replace with new frontmatter
+caption: Replace with new properties
 ---
 await require('/demoSetup.ts').changeSettings(app, { defaultFrontmatterMergeStrategy: 'ReplaceWithNewFrontmatter' });
 ```

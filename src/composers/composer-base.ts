@@ -559,7 +559,7 @@ export abstract class ComposerBase {
     if (this.frontmatterMergeStrategy !== FrontmatterMergeStrategy.KeepOriginalFrontmatter) {
       const originalTitle = originalFrontmatter.title;
       // Converted source properties went into the body, so the strategy has nothing of the source's to merge, and
-      // must not run on an empty set either: `Replace with new frontmatter` would empty the target's.
+      // must not run on an empty set either: `Replace with new properties` would empty the target's.
       let mergedFrontmatter = isSourceFrontmatterConverted
         ? { ...originalFrontmatter }
         : this.mergeFrontmatter({ newFrontmatter, originalFrontmatter });

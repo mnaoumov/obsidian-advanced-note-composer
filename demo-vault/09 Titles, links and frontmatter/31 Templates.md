@@ -38,7 +38,7 @@ There are three base template settings: **Merge template**, **Split template**, 
 
 A template may start with its own properties block. Those properties are merged into the destination note, with the tokens filled in, so `index: {{index}}` or `aliases: [{{safeFolderName}}]` work like any other token.
 
-A `title` written there wins on a note the operation **creates**. It replaces the title **Frontmatter title mode** gave the note, and any `title` carried over from the source. A note that already existed keeps its own `title`, so a merge template cannot rename every note you merge into.
+A `title` written there wins on a note the operation **creates**. It replaces the title **Title property mode** gave the note, and any `title` carried over from the source. A note that already existed keeps its own `title`, so a merge template cannot rename every note you merge into.
 
 ### `{{content}}` in a note created from nothing
 

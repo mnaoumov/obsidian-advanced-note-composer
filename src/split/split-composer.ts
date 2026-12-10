@@ -313,7 +313,7 @@ export class SplitComposer extends ComposerBase {
               // The insert point falls inside the text being moved (a same-note move of a selection that
               // spans the frontmatter boundary, sent to the top). The token would be removed with the
               // source, losing the content — so abort with a notice instead of corrupting the note.
-              this.pluginNoticeComponent.showNotice('Cannot move a selection to the top of a note when the selection spans the note\'s frontmatter.');
+              this.pluginNoticeComponent.showNotice('Cannot move a selection to the top of a note when the selection spans the note\'s properties.');
               this.abortController.abort();
               return;
             }
