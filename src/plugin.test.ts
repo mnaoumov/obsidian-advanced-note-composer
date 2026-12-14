@@ -293,7 +293,7 @@ describe('Plugin', () => {
     settings.shouldCommitBulkOperations = false;
     expect(commitParams?.isEnabled()).toBe(false);
 
-    const EXPECTED_ADD_CHILD_CALLS = 8;
+    const EXPECTED_ADD_CHILD_CALLS = 9;
     expect(addChildSpy).toHaveBeenCalledTimes(EXPECTED_ADD_CHILD_CALLS);
   });
 

@@ -15,6 +15,7 @@ import { getDebugController } from '@mnaoumov/typescript-lib/debug';
 import { EMPTY } from '@mnaoumov/typescript-lib/string';
 import { ensureNonNullable } from '@mnaoumov/typescript-lib/type-guards';
 
+import type { NoteComposerReplacementComponent } from '../core-replacement/note-composer-replacement-component.ts';
 import type { MenuPlaceableCommand } from './command-visibility/menu-placeable-commands.ts';
 import type { PluginSettings } from './plugin-settings.ts';
 
@@ -91,7 +92,13 @@ const COMMAND_CATEGORY_COMMANDS_DESCRIPTIONS: ReadonlyMap<CommandCategory, strin
  */
 const SINGLE_LINE_RESULT_RULE = 'The result must be a single line.';
 
+/**
+ * What the settings tab reads off the `Note composer` replacement: the shared name and description of its setting.
+ */
+type NoteComposerReplacementSettingTextProvider = Pick<NoteComposerReplacementComponent, 'getSettingDescription' | 'getSettingName'>;
+
 interface PluginSettingsTabConstructorParams extends PluginSettingsTabBaseConstructorParams<PluginSettings> {
+  readonly noteComposerReplacementComponent: NoteComposerReplacementSettingTextProvider;
   readonly pluginId: string;
 }
 
@@ -114,10 +121,12 @@ interface PluginSettingsTabSettingPageParams {
 }
 
 export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
+  private readonly noteComposerReplacementComponent: NoteComposerReplacementSettingTextProvider;
   private readonly pluginId: string;
 
   public constructor(params: PluginSettingsTabConstructorParams) {
     super(params);
+    this.noteComposerReplacementComponent = params.noteComposerReplacementComponent;
     this.pluginId = params.pluginId;
   }
 
@@ -2550,6 +2559,16 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
             render: (setting) => {
               setting.addToggle((toggle) => {
                 this.bind({ propertyName: 'shouldHideFolderNoteNameInPickers', valueComponent: toggle });
+              });
+            }
+          }),
+          this.settingEx({
+            desc: this.noteComposerReplacementComponent.getSettingDescription(),
+            name: this.noteComposerReplacementComponent.getSettingName(),
+            render: (setting) => {
+              setting.addToggle((toggle) => {
+                // The replacement re-reads the setting on every save, so the toggle needs no `onChanged`.
+                this.bind({ propertyName: 'shouldReplaceNoteComposer', valueComponent: toggle });
               });
             }
           }),

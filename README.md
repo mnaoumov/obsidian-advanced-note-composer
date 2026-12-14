@@ -80,6 +80,7 @@ More: [Flatten folder](https://mnaoumov.dev/obsidian-advanced-note-composer/vaul
 
 - [Documentation](https://mnaoumov.dev/obsidian-advanced-note-composer/): the demo vault as a website, one guide per command.
 - [Settings](https://mnaoumov.dev/obsidian-advanced-note-composer/vault/ui/settings/): every setting, and where to find it.
+- [Replace the built-in Note composer](https://mnaoumov.dev/obsidian-advanced-note-composer/vault/ui/settings/): an opt-in setting on the `UI` page that makes the core `Note composer` commands, their hotkeys and their menu items hand over to this plugin.
 - [Include and exclude paths](https://mnaoumov.dev/obsidian-advanced-note-composer/vault/include-and-exclude/block-commands-on-excluded-paths/): what each command category may touch, and where its commands are offered.
 - [Titles, links and properties](https://mnaoumov.dev/obsidian-advanced-note-composer/vault/titles-links-and-frontmatter/relative-links/): how links, invalid titles, templates and properties are handled.
 - [Debugging](https://mnaoumov.dev/obsidian-lib/guides/debugging/): debug messages for this plugin (id: `advanced-note-composer`) are hidden by default.
