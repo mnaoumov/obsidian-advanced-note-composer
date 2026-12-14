@@ -281,6 +281,8 @@ Obsidian has two context menus over an open note, and they never both answer one
   - which recency a picker offers first when you have typed nothing: your recent activity — the destinations of completed operations and the notes you have opened, whichever happened last — or the folder you are currently in.
 - `shouldHideFolderNoteNameInPickers`
   - show a folder note in the note pickers by its folder's path — `Projects/Alpha` rather than `Projects/Alpha/Alpha` — and search it by that path too. Which note is a folder note is the `Folder note` settings' answer, so a folder note kept beside its folder shows as it always did: its path already is the folder's.
+- `shouldReplaceNoteComposer`
+  - hand the core `Note composer` commands to this plugin: their hotkeys open this plugin's merge and extract commands, the command palette leaves the core duplicates out, and the core plugin's menu items are hidden. Off by default — see [48 Replace the built-in Note composer](<./48 Replace the built-in Note composer.md>).
 
 Whether the commands are grouped under one submenu entry, and which of them the context menus offer at all, is the `Commands and menus` section at the end of the settings tab. It is the plugin's shared library's, stored under `__obsidianLib` in `data.json` rather than as a key of this plugin, and [38 Command menu placement](<./38 Command menu placement.md>) explains it.
 

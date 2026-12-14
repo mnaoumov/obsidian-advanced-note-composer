@@ -155,6 +155,13 @@ async function createSettingsTab(pluginSettingsComponent?: PluginSettingsCompone
   const app = castTo<AppStatics>(App).createConfigured__();
   const plugin = strictProxy<Plugin>({ app });
   return new PluginSettingsTab({
+    noteComposerReplacementComponent: {
+      getSettingDescription: (): DocumentFragment =>
+        createFragment((f) => {
+          f.appendText(NOTE_COMPOSER_REPLACEMENT_DESC);
+        }),
+      getSettingName: (): string => NOTE_COMPOSER_REPLACEMENT_NAME
+    },
     plugin,
     pluginId: PLUGIN_ID,
     pluginSettingsComponent: settingsComponent
@@ -178,6 +185,9 @@ function findDesc(name: string): string {
 
   return entry.text;
 }
+
+const NOTE_COMPOSER_REPLACEMENT_NAME = 'Replace the built-in Note composer';
+const NOTE_COMPOSER_REPLACEMENT_DESC = 'Note composer: Merge current file with another file...';
 
 function findToggle(name: string): ToggleComponent {
   const entry = toggles.find((toggle) => toggle.name === name);
@@ -389,6 +399,21 @@ describe('PluginSettingsTab', () => {
       'Should run templater on destination file'
     ]);
     expect(containers.get('UI')?.at(-1)).toBe('Should show console debug messages');
+  });
+
+  it('should name the Note composer replacement row with the replacement component text and bind it to the setting', async () => {
+    const pluginSettingsComponent = await createSettingsComponent();
+    const tab = await createSettingsTab(pluginSettingsComponent);
+
+    expect(collectContainers(tab).get('UI')).toContain(NOTE_COMPOSER_REPLACEMENT_NAME);
+    renderRows(tab, [NOTE_COMPOSER_REPLACEMENT_NAME]);
+    expect(findDesc(NOTE_COMPOSER_REPLACEMENT_NAME)).toBe(NOTE_COMPOSER_REPLACEMENT_DESC);
+    expect(findToggle(NOTE_COMPOSER_REPLACEMENT_NAME).getValue()).toBe(false);
+
+    findToggle(NOTE_COMPOSER_REPLACEMENT_NAME).setValue(true);
+    await vi.waitFor(() => {
+      expect(pluginSettingsComponent.settings.shouldReplaceNoteComposer).toBe(true);
+    });
   });
 
   // Issue #220: every header that has a template leads with it, so the templates stop reading as though

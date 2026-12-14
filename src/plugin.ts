@@ -16,6 +16,7 @@ import { InlineAttachmentNoteCommandHandler } from './attachments/inline-attachm
 import { BulkRenameCommandHandler } from './bulk-rename/bulk-rename-command-handler.ts';
 import { selectBulkRenameRequest } from './bulk-rename/bulk-rename-modal.ts';
 import { InsertMode } from './composers/insert-mode.ts';
+import { NoteComposerReplacementComponent } from './core-replacement/note-composer-replacement-component.ts';
 import { CreateEmptyNoteAtCursorEditorCommandHandler } from './create/create-empty-note-at-cursor-editor-command-handler.ts';
 import { CreateEmptyNoteInFolderCommandHandler } from './create/create-empty-note-in-folder-command-handler.ts';
 import { CreateFolderWithNotesCommandHandler } from './create/folder-with-notes/create-folder-with-notes-command-handler.ts';
@@ -103,6 +104,16 @@ export class Plugin extends PluginBase {
     );
     this.pluginSettingsComponent = pluginSettingsComponent;
 
+    const noteComposerReplacementComponent = this.addChild(
+      new NoteComposerReplacementComponent({
+        app: this.app,
+        pluginId: this.manifest.id,
+        pluginName: this.manifest.name,
+        pluginNoticeComponent: this.pluginNoticeComponent,
+        pluginSettingsComponent
+      })
+    );
+
     this.addChild(
       new PluginSettingsTabComponent({
         // Gives the tab obsidian-lib's `Commands and menus` section (issue #317): the submenu switch, `Hide all` /
@@ -111,6 +122,7 @@ export class Plugin extends PluginBase {
         gitHubRepo: 'mnaoumov/obsidian-advanced-note-composer',
         plugin: this,
         pluginSettingsTab: new PluginSettingsTab({
+          noteComposerReplacementComponent,
           plugin: this,
           pluginId: this.manifest.id,
           pluginSettingsComponent

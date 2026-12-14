@@ -1014,6 +1014,12 @@ export class PluginSettings {
    * cares about, this toggle already says what to do with the rest.
    */
   public shouldReplaceInvalidTitleCharacters = true;
+  /**
+   * Whether this plugin's merge and extract commands take over the built-in `Note composer` commands: the hotkeys on
+   * them, the command palette and the core plugin's menu items. Off by default, because turning it on moves the user's
+   * hotkeys; `NoteComposerReplacementComponent` offers it once instead.
+   */
+  public shouldReplaceNoteComposer = false;
   public shouldRunTemplaterOnDestinationFile = false;
   /**
    * Whether the modals offer the controls that override a setting for a single operation (issue #242).
