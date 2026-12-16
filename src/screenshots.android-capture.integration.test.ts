@@ -27,8 +27,8 @@
  * capture carries it, and its clock and battery change between runs, so the
  * frame would never reproduce. The harness's `paintOutStatusBar` fills the band
  * with the background under it, after checking the band holds nothing of the
- * app. The blinking caret, which is the other nondeterminism, is simply not
- * drawn.
+ * app. The blinking caret, which is the other nondeterminism, is not drawn:
+ * `captureDeviceScreenshot` hides it for the capture.
  *
  * There is no mobile equivalent of the desktop viewport override, so the capture
  * is always the device's own framebuffer. The fix is to make the DEVICE the
@@ -295,28 +295,6 @@ async function checkIsSoftKeyboardShown(): Promise<boolean> {
 }
 
 /**
- * Stops the text caret in the open picker from being drawn.
- *
- * The caret BLINKS, so two captures of the same state disagree on a 2px column
- * whenever they land in opposite halves of the blink. The keyboard standing open
- * is what shows the field has focus, and it is in frame.
- */
-async function hideCaret(): Promise<void> {
-  await evalInObsidian({
-    callback({ inputSelector }): void {
-      const input = document.querySelector(inputSelector);
-      if (!(input instanceof HTMLInputElement)) {
-        throw new TypeError('The picker has no input.');
-      }
-
-      input.setCssStyles({ caretColor: 'transparent' });
-    },
-    input: { inputSelector: PROMPT_INPUT_SELECTOR },
-    vaultPath: vaultPath()
-  });
-}
-
-/**
  * Puts the soft keyboard down if one is up.
  *
  * Needed on both sides of a keyboard frame. Before it, because
@@ -535,7 +513,6 @@ async function shoot(index: number, caption: string): Promise<void> {
  */
 async function shootWithSoftKeyboard(index: number, caption: string): Promise<void> {
   await lowerSoftKeyboard();
-  await hideCaret();
 
   // The harness empties the field for the touch and writes the `Extract`
   // picker's seeded name back afterwards, because a touch that lands inside TEXT
