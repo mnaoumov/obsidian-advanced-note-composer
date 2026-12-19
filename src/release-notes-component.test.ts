@@ -240,7 +240,7 @@ describe('createReleaseNotesComponent', () => {
       expect(mockAlert).toHaveBeenCalledTimes(1);
     });
 
-    it('should not show or persist release notes when the core note-composer plugin is disabled', async () => {
+    it('should show and persist every later release note but not the 3.0.0 one when the core note-composer plugin is disabled', async () => {
       const { app, triggerLayoutReady } = createMockApp(false);
       const { editAndSave, pluginSettingsComponent, settings } = createMockPluginSettingsComponent([]);
       const component = createReleaseNotesComponent({
@@ -252,9 +252,34 @@ describe('createReleaseNotesComponent', () => {
       component.load();
       await triggerLayoutReadyAndWait(triggerLayoutReady);
 
-      expect(editAndSave).not.toHaveBeenCalled();
-      expect(settings.releaseNotesShown).not.toContain('3.0.0');
-      expect(mockAlert).not.toHaveBeenCalled();
+      expect(editAndSave).toHaveBeenCalledTimes(1);
+      expect(settings.releaseNotesShown).toEqual(['5.11.0', '5.12.0', '5.20.0', '6.3.0']);
+      expect(mockAppendCodeBlock).not.toHaveBeenCalledWith(expect.anything(), 'Note composer');
+      expect(mockAlert).toHaveBeenCalledTimes(1);
+      const message = mockAlert.mock.lastCall?.[0].message;
+      expect(Array.from(castTo<DocumentFragment>(message).querySelectorAll('h3'), (heading) => heading.textContent)).toEqual([
+        '5.11.0',
+        '5.12.0',
+        '5.20.0',
+        '6.3.0'
+      ]);
+    });
+
+    it('should show the 3.0.0 release note once the core note-composer plugin is enabled later', async () => {
+      const { app, triggerLayoutReady } = createMockApp(true);
+      const { pluginSettingsComponent, settings } = createMockPluginSettingsComponent(['5.11.0', '5.12.0', '5.20.0', '6.3.0']);
+      const component = createReleaseNotesComponent({
+        app,
+        pluginName: PLUGIN_NAME,
+        pluginSettingsComponent
+      });
+
+      component.load();
+      await triggerLayoutReadyAndWait(triggerLayoutReady);
+
+      expect(settings.releaseNotesShown).toEqual(['5.11.0', '5.12.0', '5.20.0', '6.3.0', '3.0.0']);
+      const message = mockAlert.mock.lastCall?.[0].message;
+      expect(Array.from(castTo<DocumentFragment>(message).querySelectorAll('h3'), (heading) => heading.textContent)).toEqual(['3.0.0']);
     });
   });
 });
