@@ -14,7 +14,7 @@ interface CreateReleaseNotesComponentParams {
 
 // The popup itself is `@mnaoumov/obsidian-lib`'s `ReleaseNotesComponent`: it names the plugin in its title (issue #286),
 // waits for `data.json` to be read before deciding what was already shown (issue #293), and shows the notes in
-// version order. What stays here is this plugin's storage, its core-plugin gate, and the notes themselves.
+// version order. What stays here is this plugin's storage and the notes themselves.
 export function createReleaseNotesComponent(params: CreateReleaseNotesComponentParams): ReleaseNotesComponent {
   const { app, pluginName, pluginSettingsComponent } = params;
 
@@ -23,25 +23,29 @@ export function createReleaseNotesComponent(params: CreateReleaseNotesComponentP
     getShownReleaseNoteVersions: (): readonly string[] => pluginSettingsComponent.settings.releaseNotesShown,
     pluginName,
     pluginSettingsComponent,
-    releaseNotesProvider: buildReleaseNotes,
+    releaseNotesProvider: (): ReleaseNotes => buildReleaseNotes(!!app.internalPlugins.getEnabledPluginById('note-composer')),
     setShownReleaseNoteVersions: async (versions): Promise<void> => {
       await pluginSettingsComponent.editAndSave((settings) => {
         settings.releaseNotesShown = [...versions];
       });
-    },
-    // Only show the release notes when the enhanced built-in `Note composer` core plugin is enabled (issue #95).
-    // When it is disabled, nothing is shown and no version is persisted.
-    // This makes the notes appear the first time the user later enables the core plugin.
-    shouldShowReleaseNotes: (): boolean => !!app.internalPlugins.getEnabledPluginById('note-composer')
+    }
   });
 }
 
-function buildReleaseNotes(): ReleaseNotes {
+// Every note is shown whether or not the core `Note composer` plugin is enabled. The whole popup used to be gated on
+// it (issue #95), so a user who followed the 3.0.0 advice, or the `Disable the built-in Note composer` button of the
+// core-replacement offer, never saw a later note again, including the ones announcing moved settings. Only the 3.0.0
+// note stays gated: it advises switching the core plugin off, which is moot while it is off. Left out of the map, it
+// is not recorded as shown either, so it appears once the user enables the core plugin. #95 itself was a splash shown
+// on every start, which the library prevents by saving `releaseNotesShown` before the popup opens.
+function buildReleaseNotes(isNoteComposerEnabled: boolean): ReleaseNotes {
   return {
-    '3.0.0': createFragment((f) => {
-      f.appendText('The plugin no longer requires ');
-      appendCodeBlock(f, 'Note composer');
-      f.appendText(' core plugin. You can safely switch it off to avoid duplicated functionality.');
+    ...(isNoteComposerEnabled && {
+      '3.0.0': createFragment((f) => {
+        f.appendText('The plugin no longer requires ');
+        appendCodeBlock(f, 'Note composer');
+        f.appendText(' core plugin. You can safely switch it off to avoid duplicated functionality.');
+      })
     }),
     // Issue #271 moved settings a user may have configured, so it is announced rather than left to be
     // discovered as "my exclusions disappeared" — the entries did move, but not to a page of that name.
