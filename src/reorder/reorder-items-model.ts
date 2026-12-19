@@ -188,7 +188,7 @@ function toRows(entries: readonly ReorderEntry[], groupKey: string): ReorderModa
     depth: 0,
     groupKey,
     id: entry.id,
-    indexLabel: (position + 1).toString(),
+    indexLabel: String(position + 1),
     label: entry.baseName
   }));
 }

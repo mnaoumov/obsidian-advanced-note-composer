@@ -34,7 +34,7 @@ const FILE = strictProxy<TFile>({ path: 'test/note.md' });
 
 const HEADING_INFO: HeadingInfo = {
   end: { ch: 12, line: 9 },
-  heading: '[Section] one',
+  heading: '[[Section]] one',
   start: { ch: 0, line: 3 }
 };
 
@@ -110,7 +110,7 @@ describe('CopyLinkToThisHeadingEditorCommandHandler', () => {
 
     await handler.executeEditor(editor, createContext());
 
-    // The subpath is the heading as a link writes it (the brackets dropped), and the source path is the note
+    // The subpath is the heading as a link writes it (the wikilink brackets dropped), and the source path is the note
     // itself, so the link takes the same-note form.
     expect(generateMarkdownLink).toHaveBeenCalledWith(FILE, 'test/note.md', '#Section one');
     expect(writeText).toHaveBeenCalledWith('[[#Section one]]');

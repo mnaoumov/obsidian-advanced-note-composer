@@ -130,7 +130,7 @@ describe('picker recency order (issue #248)', () => {
         const originalOrder = settingsComponent.settings.pickerRecencyOrder;
         const wasAskingBeforeMovingFolder = settingsComponent.settings.shouldAskBeforeMovingFolder;
 
-        const stamp = `${Date.now().toString()}-${Math.floor(performance.now()).toString()}`;
+        const stamp = `${String(Date.now())}-${String(Math.floor(performance.now()))}`;
         const movedName = `pro-moved-${stamp}`;
         const targetName = `pro-target-${stamp}`;
         const activeName = `pro-active-${stamp}`;

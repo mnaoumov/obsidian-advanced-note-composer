@@ -232,7 +232,7 @@ export abstract class ReorderItemsCommandHandlerBase extends FolderCommandHandle
         pluginSettingsComponent: this.pluginSettingsComponent,
         preposition: 'in',
         shouldLinkSource: false,
-        sourcePathOrAbstractFile: `${renamedItems.length.toString()} item(s)`,
+        sourcePathOrAbstractFile: `${String(renamedItems.length)} item(s)`,
         targetPathOrAbstractFile: parentFolder,
         verb: 'Reordered'
       }),

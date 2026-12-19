@@ -177,8 +177,8 @@ function createConfirmResult(isConfirmed: boolean, shouldAskAgain = true): Confi
   };
 }
 
-function createHandler(overrides?: CreateHandlerOverrides): HandlerContext {
-  const { flattenMode = FlattenMode.AllChildren, ...settingsOverrides } = overrides ?? {};
+function createHandler(overrides: CreateHandlerOverrides = {}): HandlerContext {
+  const { flattenMode = FlattenMode.AllChildren, ...settingsOverrides } = overrides;
   const editAndSave = vi.fn().mockResolvedValue(undefined);
   const showNotice = vi.fn().mockReturnValue({ hide: vi.fn() });
   bulkOperationRunnerStub = createBulkOperationRunnerStub();

@@ -168,7 +168,7 @@ export class BulkRenameCommandHandler extends AbstractFileCommandHandler {
         app: this.app,
         pluginSettingsComponent: this.pluginSettingsComponent,
         shouldLinkSource: false,
-        sourcePathOrAbstractFile: `${plan.changedCount.toString()} item(s)`,
+        sourcePathOrAbstractFile: `${String(plan.changedCount)} item(s)`,
         verb: 'Renamed'
       }),
       pluginNoticeComponent: this.pluginNoticeComponent,
@@ -259,7 +259,7 @@ export class BulkRenameCommandHandler extends AbstractFileCommandHandler {
           isLoading: true,
           pluginSettingsComponent: this.pluginSettingsComponent,
           shouldLinkSource: false,
-          sourcePathOrAbstractFile: `${plan.changedCount.toString()} item(s)`,
+          sourcePathOrAbstractFile: `${String(plan.changedCount)} item(s)`,
           verb: 'Renaming'
         }),
       pluginNoticeComponent: this.pluginNoticeComponent,
@@ -299,7 +299,7 @@ export class BulkRenameCommandHandler extends AbstractFileCommandHandler {
             operationName: 'Bulk rename',
             resourceLockComponent: this.resourceLockComponent
           }),
-        summary: `Bulk rename ${plan.changedCount.toString()} item(s)`
+        summary: `Bulk rename ${String(plan.changedCount)} item(s)`
       });
     } catch (error) {
       if (abortController.signal.aborted) {

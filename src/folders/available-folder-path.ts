@@ -30,7 +30,7 @@ export function getAvailableFolderPath(app: App, desiredPath: string): string {
 
   let index = 1;
   for (;;) {
-    const candidatePath = `${desiredPath} ${index.toString()}`;
+    const candidatePath = `${desiredPath} ${String(index)}`;
     if (!app.vault.getAbstractFileByPath(candidatePath)) {
       return candidatePath;
     }

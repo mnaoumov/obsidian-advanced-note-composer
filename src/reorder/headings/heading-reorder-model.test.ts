@@ -77,7 +77,7 @@ function parseHeadings(content: string): HeadingCache[] {
 }
 
 function rows(model: HeadingReorderModel): string[] {
-  return model.buildRows().map((row) => `${row.depth.toString()}:${row.label}`);
+  return model.buildRows().map((row) => `${String(row.depth)}:${row.label}`);
 }
 
 function write(split: SplitReorderableSectionsResult): string {

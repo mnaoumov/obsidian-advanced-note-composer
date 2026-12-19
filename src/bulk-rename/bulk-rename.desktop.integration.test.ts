@@ -65,7 +65,7 @@ interface PhoneLayoutMeasurement {
 
 async function runBulkRename(files: Readonly<Record<string, string>>, input: BulkRenameProbeArguments): Promise<BulkRenameProbeResult> {
   return await evalInObsidian({
-    async callback({ app, expectedPath, fields, files: fixtureFiles, flags, lib: { clickElement, waitUntil }, obsidianModule, paths, pluginId, scenario, shouldConfirm, shouldUsePhoneLayout }): Promise<BulkRenameProbeResult> {
+    async callback({ app, expectedPath, fields, files: fixtureFiles, flags = [], lib: { clickElement, waitUntil }, obsidianModule, paths, pluginId, scenario, shouldConfirm, shouldUsePhoneLayout }): Promise<BulkRenameProbeResult> {
       // Four waits share the transport's ~30 s per-closure cap.
       const WAIT_TIMEOUT_IN_MILLISECONDS = 6000;
 
@@ -126,7 +126,7 @@ async function runBulkRename(files: Readonly<Record<string, string>>, input: Bul
           fieldInput.dispatchEvent(new Event('input', { bubbles: true }));
         }
 
-        for (const flag of flags ?? []) {
+        for (const flag of flags) {
           const checkbox = document.querySelector(`.advanced-note-composer-bulk-rename-modal input[data-bulk-rename-flag="${CSS.escape(flag)}"]`);
           if (!(checkbox instanceof HTMLInputElement)) {
             throw new TypeError(`No ${flag} checkbox.`);
@@ -253,7 +253,7 @@ describe('Bulk rename... on the explorer multi-item menu', () => {
     const files: Record<string, string> = {};
     const paths: string[] = [];
     for (let index = 1; index <= 8; index++) {
-      const path = `bulk/phone/note ${index.toString()}.md`;
+      const path = `bulk/phone/note ${String(index)}.md`;
       files[path] = 'note';
       paths.push(path);
     }

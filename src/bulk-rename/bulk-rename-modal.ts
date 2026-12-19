@@ -64,7 +64,7 @@ class BulkRenameModal extends Modal {
   public override onOpen(): void {
     super.onOpen();
     this.modalEl.addClass('advanced-note-composer-bulk-rename-modal');
-    this.setTitle(`Bulk rename ${this.plan.entries.length.toString()} items`);
+    this.setTitle(`Bulk rename ${String(this.plan.entries.length)} items`);
 
     this.addTextRow({
       description: 'Text to find. Leave empty to rename by the other fields only.',
@@ -122,7 +122,7 @@ class BulkRenameModal extends Modal {
       .addText((text) => {
         text.inputEl.type = 'number';
         text.inputEl.title = startNumberDescription;
-        text.setValue(this.options.startIndex.toString()).onChange((value) => {
+        text.setValue(String(this.options.startIndex)).onChange((value) => {
           const startIndex = Number.parseInt(value, 10);
           this.update({ startIndex: Number.isNaN(startIndex) ? DEFAULT_BULK_RENAME_REQUEST.startIndex : startIndex });
         });
@@ -196,9 +196,9 @@ class BulkRenameModal extends Modal {
       this.summaryEl.setText(this.plan.error);
     } else if (this.plan.problemCount > 0) {
       this.summaryEl.addClass('mod-warning');
-      this.summaryEl.setText(`${this.plan.problemCount.toString()} item(s) cannot be renamed. Fix the highlighted names to continue.`);
+      this.summaryEl.setText(`${String(this.plan.problemCount)} item(s) cannot be renamed. Fix the highlighted names to continue.`);
     } else {
-      this.summaryEl.setText(`${this.plan.changedCount.toString()} of ${this.plan.entries.length.toString()} item(s) will be renamed.`);
+      this.summaryEl.setText(`${String(this.plan.changedCount)} of ${String(this.plan.entries.length)} item(s) will be renamed.`);
     }
 
     for (const entry of this.plan.entries) {
