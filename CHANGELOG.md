@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 6.10.0
+
+This release has 2 new features and 1 fix. 4 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### New
+
+- **core-replacement:** add Replace the built-in Note composer setting
+- **settings:** say properties instead of frontmatter in user-facing text
+
+### Fixed
+
+- **release-notes:** show release notes while the core Note composer is off
+
 ## 6.9.0
 
 This release has 2 new features, 1 fix and 2 documentation changes. 10 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
