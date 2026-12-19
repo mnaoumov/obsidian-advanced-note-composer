@@ -638,7 +638,7 @@ export function resolveTemplateTokens(params: ResolveTemplateTokensParams): stri
  * @returns The rendered index.
  */
 function formatIndex(index: number, format: string | undefined): string {
-  const renderedIndex = index.toString();
+  const renderedIndex = String(index);
   return format ? renderedIndex.padStart(format.length, '0') : renderedIndex;
 }
 

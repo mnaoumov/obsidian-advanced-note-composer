@@ -673,7 +673,6 @@ describe('MergeComposer', () => {
             return false;
           }
           default: {
-            // eslint-disable-next-line unicorn/no-useless-undefined -- tsc's noImplicitReturns wants every path to return.
             return undefined;
           }
         }

@@ -48,7 +48,7 @@ describe('per-category content exclusion (issue #270)', () => {
         await removeRootFolder();
         await app.vault.createFolder(ROOT);
         for (const [index, name] of ['Alpha', 'Beta', 'Gamma'].entries()) {
-          await app.vault.createFolder(`${ROOT}/${(index + 1).toString()}. ${name}`);
+          await app.vault.createFolder(`${ROOT}/${String(index + 1)}. ${name}`);
         }
 
         const nothingConfigured = await readReorderRows();

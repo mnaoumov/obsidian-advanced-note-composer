@@ -29,7 +29,7 @@ describe('reorder child folders', () => {
         await removeFolder(ROOT);
         await app.vault.createFolder(ROOT);
         for (const [index, name] of ['Alpha', 'Beta', 'Gamma'].entries()) {
-          const folderName = `${(index + 1).toString()}. ${name}`;
+          const folderName = `${String(index + 1)}. ${name}`;
           await app.vault.createFolder(`${ROOT}/${folderName}`);
           await app.vault.create(`${ROOT}/${folderName}/${folderName}.md`, `---\ntitle: "${folderName}"\naliases:\n  - "${name}"\n---\n\n${name} body\n`);
         }

@@ -258,7 +258,7 @@ function initAppWithPlugins(files: Record<string, string>, plugins: Record<strin
     let index = 0;
     while (app.vault.getAbstractFileByPath(candidate) !== null) {
       index += 1;
-      candidate = `${basePath} ${index.toString()}${suffix}`;
+      candidate = `${basePath} ${String(index)}${suffix}`;
     }
     return candidate;
   });

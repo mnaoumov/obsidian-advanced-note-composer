@@ -616,7 +616,7 @@ class ReorderModal extends Modal {
   private renderRow(listEl: HTMLElement, row: ReorderModalRow): void {
     const itemEl = listEl.createDiv('advanced-note-composer-reorder-item');
     itemEl.dataset['rowLabel'] = row.dataLabel;
-    itemEl.style.marginInlineStart = `${(row.depth * DEPTH_INDENT_IN_PIXELS).toString()}px`;
+    itemEl.style.marginInlineStart = `${String(row.depth * DEPTH_INDENT_IN_PIXELS)}px`;
 
     // Obsidian's own drag manager rather than hand-rolled `dragstart`/`dragover`/`drop` listeners: it
     // marks the element draggable, seeds the drag data store (an empty one is what Obsidian guards

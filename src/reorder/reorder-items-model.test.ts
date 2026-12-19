@@ -143,7 +143,7 @@ describe('ReorderItemsModel', () => {
 function ensureRowId(rowIndex: number): number {
   const row = model.buildRows()[rowIndex];
   if (!row) {
-    throw new Error(`No row at ${rowIndex.toString()}`);
+    throw new Error(`No row at ${String(rowIndex)}`);
   }
   return row.id;
 }

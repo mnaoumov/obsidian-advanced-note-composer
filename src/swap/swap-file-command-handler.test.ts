@@ -117,7 +117,7 @@ function initApp(files: Record<string, string>): void {
     let index = 0;
     while (app.vault.getAbstractFileByPath(candidate)) {
       index++;
-      candidate = `${basePath} ${index.toString()}${suffix}`;
+      candidate = `${basePath} ${String(index)}${suffix}`;
     }
     return candidate;
   });
