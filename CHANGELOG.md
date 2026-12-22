@@ -37,7 +37,7 @@ This release has 3 fixes and 1 documentation change. 6 maintenance commits (test
 
 ### Fixed
 
-- **split:** trim typed note names and keep them when switching to merge (#320)
+- **split:** trim typed note names and keep them when switching to merge ([#320](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/320))
 - **footnotes:** rename footnote ids only where Obsidian parses a footnote
 - **settings:** carry an imported submenu switch into the command switches
 
@@ -51,7 +51,7 @@ This release has 1 new feature and 3 documentation changes. 3 maintenance commit
 
 ### New
 
-- **split:** turn an extracted heading's block metadata into properties (#319)
+- **split:** turn an extracted heading's block metadata into properties ([#319](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/319))
 
 ### Documentation
 
@@ -66,12 +66,12 @@ This release has 3 new features, 1 fix and 3 documentation changes. 6 maintenanc
 ### New
 
 - **merge:** write merged properties as block metadata (<https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/318>)
-- Default to *not* enabling all menu options (#317)
+- Default to *not* enabling all menu options ([#317](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/317))
 - **bulk-rename:** compact the dialog on a phone
 
 ### Fixed
 
-- **bulk-rename:** keep the name preview visible in the phone dialog (#316)
+- **bulk-rename:** keep the name preview visible in the phone dialog ([#316](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/316))
 
 ### Documentation
 
@@ -85,7 +85,7 @@ This release has 6 new features and 2 documentation changes. 1 maintenance commi
 
 ### New
 
-- **merge:** merge all linked notes back into the active note at once (#315)
+- **merge:** merge all linked notes back into the active note at once ([#315](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/315))
 - **move:** move a selection under a heading picked in any note
 - **split:** add Split note by horizontal rules, an idea from Splitsmith
 - **merge:** add the merged note's name to the target's aliases
@@ -103,11 +103,11 @@ This release has 1 new feature, 1 fix and 1 documentation change. 6 maintenance 
 
 ### New
 
-- **split:** add Extract this heading's content... (#310)
+- **split:** add Extract this heading's content... ([#310](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/310))
 
 ### Fixed
 
-- Should merge headings option doesn't work as expected (#314)
+- Should merge headings option doesn't work as expected ([#314](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/314))
 
 ### Documentation
 
@@ -144,7 +144,7 @@ This release has 1 new feature and 1 documentation change. 1 maintenance commit 
 
 ### New
 
-- **merge:** merge a note back in place of its residual link (#310)
+- **merge:** merge a note back in place of its residual link ([#310](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/310))
 
 ### Documentation
 
@@ -156,7 +156,7 @@ This release has 1 new feature and 2 documentation changes. 1 maintenance commit
 
 ### New
 
-- **split:** add a Folder for split notes setting (#309)
+- **split:** add a Folder for split notes setting ([#309](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/309))
 
 ### Documentation
 
@@ -249,7 +249,7 @@ This release has 1 new feature.
 
 ### New
 
-- **select:** merge Copy link to this file (#308)
+- **select:** merge Copy link to this file ([#308](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/308))
 
 ## 5.18.0
 
@@ -257,7 +257,7 @@ This release has 1 new feature.
 
 ### New
 
-- **reorder:** merge reversing a heading level and the end drop zone (#307)
+- **reorder:** merge reversing a heading level and the end drop zone ([#307](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/307))
 
 ## 5.17.0
 
@@ -265,8 +265,8 @@ This release has 2 new features and 1 documentation change.
 
 ### New
 
-- **reorder:** merge sorting headings by created, modified or recently seen time (#306)
-- **reorder:** sort a heading level by name in Reorder headings (#306)
+- **reorder:** merge sorting headings by created, modified or recently seen time ([#306](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/306))
+- **reorder:** sort a heading level by name in Reorder headings ([#306](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/306))
 
 ### Documentation
 
@@ -278,7 +278,7 @@ This release has 1 new feature.
 
 ### New
 
-- **selection:** finish an interrupted selection with End selection alone (#305)
+- **selection:** finish an interrupted selection with End selection alone ([#305](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/305))
 
 ## 5.15.0
 
@@ -286,7 +286,7 @@ This release has 1 new feature.
 
 ### New
 
-- **pickers:** optionally show a folder note by its folder's path (#304)
+- **pickers:** optionally show a folder note by its folder's path ([#304](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/304))
 
 ## 5.14.0
 
@@ -294,12 +294,12 @@ This release has 1 new feature and 3 fixes. 1 maintenance commit (tests, build, 
 
 ### New
 
-- rename the split/extract wording to extract (#299)
+- rename the split/extract wording to extract ([#299](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/299))
 
 ### Fixed
 
-- **split:** keep the create/merge switch steady across the folder prompt and the picker (#303)
-- **templater:** consume the cursor marker when a created note opens (#301)
+- **split:** keep the create/merge switch steady across the folder prompt and the picker ([#303](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/303))
+- **templater:** consume the cursor marker when a created note opens ([#301](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/301))
 - **smart-cut:** re-select the moved content from the completion notice link (re #300 - \[FR\] Highlight the content with continuous clicking)
 
 ## 5.13.0
@@ -308,8 +308,8 @@ This release has 6 new features and 1 documentation change. 8 maintenance commit
 
 ### New
 
-- **merge-folder:** merge keeping attachment unit folders whole (#298)
-- **split:** merge offering the create/merge switch before the folder is chosen (#297)
+- **merge-folder:** merge keeping attachment unit folders whole ([#298](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/298))
+- **split:** merge offering the create/merge switch before the folder is chosen ([#297](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/297))
 - **merge-folder:** keep same-named folders separate by path (re #296 - \[FR\] `Folder names to keep separate` adjustment)
 - **reorder-headings:** number headings the way folders and notes are numbered (re #295 - \[FR\] Reorder Headings Enhancement)
 - **reorder-headings:** move headings under a different parent (re #295 - \[FR\] Reorder Headings Enhancement)
@@ -325,40 +325,40 @@ This release has 10 new features, 13 fixes and 11 documentation changes. 20 main
 
 ### New
 
-- **settings:** merge moving each command menus section onto its command page (#278)
+- **settings:** merge moving each command menus section onto its command page ([#278](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/278))
 - **settings:** merge folding the strategies group into Common (re #275 - \[FR\] Settings Enhancement)
-- **paths:** merge letting commands run on a path the content filter excludes (#288)
-- **select:** merge resuming a live selection instead of dropping it (#287)
-- **templates:** merge `Templater` in the split and folder-note templates (#284)
-- **create-note:** merge typed-name cleaning for the create-empty-note commands (#283)
-- **settings:** merge nested settings sections (#282)
-- **merge:** keep named folders out of a same-named destination folder (#267)
-- **split:** keep create/merge reachable and enrich the naming box (#280)
-- **move:** auto-number what a move or a flatten relocates (#273)
+- **paths:** merge letting commands run on a path the content filter excludes ([#288](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/288))
+- **select:** merge resuming a live selection instead of dropping it ([#287](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/287))
+- **templates:** merge `Templater` in the split and folder-note templates ([#284](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/284))
+- **create-note:** merge typed-name cleaning for the create-empty-note commands ([#283](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/283))
+- **settings:** merge nested settings sections ([#282](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/282))
+- **merge:** keep named folders out of a same-named destination folder ([#267](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/267))
+- **split:** keep create/merge reachable and enrich the naming box ([#280](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/280))
+- **move:** auto-number what a move or a flatten relocates ([#273](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/273))
 
 ### Fixed
 
-- **release-notes:** merge waiting for the settings before deciding what was shown (#293)
+- **release-notes:** merge waiting for the settings before deciding what was shown ([#293](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/293))
 - **split:** merge keeping the title a split template writes on a new note (re #276 - \[BUG\] `{{index}}` doesn't work in properties)
 - merge keeping the editor focused after every extract-notice click (re #263 - \[FR\] Continuous clicking on notification should keep highlighting the selection)
 - **merge:** merge merging a folder into its destination, not beneath it
 - **deps:** merge restoring the lockfile's missing resolved and integrity fields
 - **split:** merge gating the folder-then-name pair on the effective mode
-- **links:** merge keeping heading and block links pointing at their target through a split (#291)
-- **progress:** merge making Cancel roll an operation back whole (#289)
-- **release-notes:** merge naming the plugin in the release notes popup (#286)
-- **settings:** merge keeping an emptied folder-note property template empty (#285)
-- **confirm-dialog:** merge the single action row restoration (#281)
-- **reorder:** keep a folder's contents reorderable when only the folder is excluded (#279)
+- **links:** merge keeping heading and block links pointing at their target through a split ([#291](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/291))
+- **progress:** merge making Cancel roll an operation back whole ([#289](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/289))
+- **release-notes:** merge naming the plugin in the release notes popup ([#286](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/286))
+- **settings:** merge keeping an emptied folder-note property template empty ([#285](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/285))
+- **confirm-dialog:** merge the single action row restoration ([#281](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/281))
+- **reorder:** keep a folder's contents reorderable when only the folder is excluded ([#279](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/279))
 - **deps:** float devalue to 5.9.4, clearing GHSA-9rgm-9g3h-6x36
 
 ### Documentation
 
 - **screenshots:** merge recapturing the recursive-split mobile frames
 - **settings:** merge naming the commands the strategies heading leaves out
-- **settings:** merge the Attachment extensions pointer to the path lists (#290)
+- **settings:** merge the Attachment extensions pointer to the path lists ([#290](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/290))
 - **agents:** correct the stale raiseSoftKeyboard warning in the keyboard notes
-- **settings:** record why the two root setting groups stay at the root (#274)
+- **settings:** record why the two root setting groups stay at the root ([#274](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/274))
 - replace the private rule-id citations with what they assert
 - name the library and the sibling plugins so a reader can resolve them
 - replace the private tracker references with what they pointed at
@@ -372,30 +372,30 @@ This release has 12 new features, 9 fixes and 3 documentation changes. 14 mainte
 
 ### New
 
-- **settings:** merge the title page into the frontmatter page (#272)
-- **paths:** move each include/exclude list under its own command (#271)
-- **paths:** narrow the content filter per command category (#270)
-- **split:** auto-number the notes or folders a split creates (#269)
+- **settings:** merge the title page into the frontmatter page ([#272](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/272))
+- **paths:** move each include/exclude list under its own command ([#271](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/271))
+- **paths:** narrow the content filter per command category ([#270](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/270))
+- **split:** auto-number the notes or folders a split creates ([#269](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/269))
 - **split:** spell-check the picker box while it names a note
-- **select:** selection-only commands and the Selection anchor pair (#266)
-- **split-picker:** ask for the folder before the name, with no suggestions (#261)
-- **create:** hide `Create empty note at cursor...` while a selection is active (#265)
-- **split-picker:** keep the cursor in the box when the mode is flipped (#260)
-- **split-picker:** keep the create/merge switch out of the override setting (#258)
-- **create:** let `Create empty note in folder...` honor `Should split into folder` (#255)
-- **commands:** choose each command's context menu one command at a time (#254)
+- **select:** selection-only commands and the Selection anchor pair ([#266](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/266))
+- **split-picker:** ask for the folder before the name, with no suggestions ([#261](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/261))
+- **create:** hide `Create empty note at cursor...` while a selection is active ([#265](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/265))
+- **split-picker:** keep the cursor in the box when the mode is flipped ([#260](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/260))
+- **split-picker:** keep the create/merge switch out of the override setting ([#258](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/258))
+- **create:** let `Create empty note in folder...` honor `Should split into folder` ([#255](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/255))
+- **commands:** choose each command's context menu one command at a time ([#254](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/254))
 
 ### Fixed
 
 - **build:** wire build:compile to buildCompile and drop the duplicate leaf script
 - **deps:** move to `obsidian-integration-testing` 11 and `obsidian-dev-utils` 96.5.2
 - **deps:** drop the brace-expansion file: override that breaks a clean install
-- **notices:** put the user back in the editor when the destination link is clicked (#263)
-- **split-picker:** always remember the last create/merge mode (#264)
-- **split-picker:** put the cursor in the box when the picker opens (#262)
-- **split-picker:** choose an existing note clicked while nothing is typed (#257)
-- **pickers:** rank a completed target and a note you opened by which came last (#256)
-- **merge:** give excluded merge destinations their own setting (#253)
+- **notices:** put the user back in the editor when the destination link is clicked ([#263](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/263))
+- **split-picker:** always remember the last create/merge mode ([#264](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/264))
+- **split-picker:** put the cursor in the box when the picker opens ([#262](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/262))
+- **split-picker:** choose an existing note clicked while nothing is typed ([#257](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/257))
+- **pickers:** rank a completed target and a note you opened by which came last ([#256](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/256))
+- **merge:** give excluded merge destinations their own setting ([#253](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/253))
 
 ### Documentation
 
@@ -421,35 +421,35 @@ This release has 15 new features, 6 fixes and 4 documentation changes. 11 mainte
 
 ### New
 
-- **commands:** offer each command category on the readable-line-length margin (#252)
-- **commands:** narrow command blocking to one category at a time (#249)
-- **split:** apply the split template to the create-empty-note commands (#244)
+- **commands:** offer each command category on the readable-line-length margin ([#252](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/252))
+- **commands:** narrow command blocking to one category at a time ([#249](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/249))
+- **split:** apply the split template to the create-empty-note commands ([#244](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/244))
 - **split:** remember the last used create/merge mode behind a setting
-- **pickers:** let the picker recency order be chosen, rather than fixed (#248)
-- **ui:** offer a progress dialog that blocks the vault until the work is done (#247)
-- **split:** hand an extract's destination note to `Custom Attachment Location` (#246)
-- **split:** create an empty note from an empty extract (#244)
-- **settings:** move the lock-all-notes row to the smart cut & paste page (#243)
-- **settings:** hide every per-operation override when the UI setting is off (#242)
-- **settings:** flatten the swap settings page (#241)
-- **settings:** give each merge command its own settings header (#240)
+- **pickers:** let the picker recency order be chosen, rather than fixed ([#248](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/248))
+- **ui:** offer a progress dialog that blocks the vault until the work is done ([#247](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/247))
+- **split:** hand an extract's destination note to `Custom Attachment Location` ([#246](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/246))
+- **split:** create an empty note from an empty extract ([#244](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/244))
+- **settings:** move the lock-all-notes row to the smart cut & paste page ([#243](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/243))
+- **settings:** hide every per-operation override when the UI setting is off ([#242](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/242))
+- **settings:** flatten the swap settings page ([#241](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/241))
+- **settings:** give each merge command its own settings header ([#240](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/240))
 - **split:** carry a heading's own attachments into the note it creates
-- **prompt:** spell-check the name prompts, following the vault's Spellcheck setting (#233)
+- **prompt:** spell-check the name prompts, following the vault's Spellcheck setting ([#233](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/233))
 - **notices:** open a folder's folder note when its notice link is clicked
 
 ### Fixed
 
 - override deepmerge-ts to clear GHSA-ggr8-5vv4-36mx
 - **merge-folder:** make the excluded-items setting reach the folder picker
-- **split-picker:** require a name before a new note can be placed (#238)
-- **split-picker:** clear the heading name when the switch is set to merge (#237)
-- **split-picker:** keep the create/merge switch clear of the minimize button (#236)
-- **operation-notices:** name the notes a batch split created (#235)
+- **split-picker:** require a name before a new note can be placed ([#238](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/238))
+- **split-picker:** clear the heading name when the switch is set to merge ([#237](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/237))
+- **split-picker:** keep the create/merge switch clear of the minimize button ([#236](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/236))
+- **operation-notices:** name the notes a batch split created ([#235](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/235))
 
 ### Documentation
 
 - **agents:** record CommandMenuPlacement and the two editor context menus
-- **readme:** match the `GitHub` rendering on Obsidian's plugin page (#251)
+- **readme:** match the `GitHub` rendering on Obsidian's plugin page ([#251](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/251))
 - show the screenshots in the README
 - capture the community-store screenshot set
 
@@ -472,17 +472,17 @@ This release has 7 new features, 4 fixes and 2 documentation changes. 2 maintena
 ### New
 
 - **demo-vault:** migrate to `obsidian-dev-utils` 93.3.1 and adopt the authoring convention
-- **split:** add a `Create`/`Merge` switch to the split/extract picker (#227)
-- **templates:** resolve the `Create folder with notes` folder tokens in the note templates (#227)
-- **smart-cut:** mark a whole heading for smart cut & paste (#229)
-- **split:** add `Split heading recursively...` scoped to the cursor's heading (#228)
+- **split:** add a `Create`/`Merge` switch to the split/extract picker ([#227](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/227))
+- **templates:** resolve the `Create folder with notes` folder tokens in the note templates ([#227](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/227))
+- **smart-cut:** mark a whole heading for smart cut & paste ([#229](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/229))
+- **split:** add `Split heading recursively...` scoped to the cursor's heading ([#228](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/228))
 - **settings:** reorganize the settings tab into pages (#220-#226)
-- \[FR\] `Rename` Model that updates `folder name`, `title`, and `aliases` (#217)
+- \[FR\] `Rename` Model that updates `folder name`, `title`, and `aliases` ([#217](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/217))
 
 ### Fixed
 
-- **flatten-folder:** keep judging the nesting rule under an attachment plugin (#230)
-- **prompt:** show the red invalid outline only after Create is clicked (#219)
+- **flatten-folder:** keep judging the nesting rule under an attachment plugin ([#230](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/230))
+- **prompt:** show the red invalid outline only after Create is clicked ([#219](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/219))
 - **name-transform:** find a templater context note instead of demanding an open one
 - **reorder:** drag a row and it actually moves
 
@@ -497,16 +497,16 @@ This release has 4 new features and 3 fixes. 3 maintenance commits (tests, build
 
 ### New
 
-- **reorder:** reorder a folder's contents, renumbering names and folder-note titles (#216)
-- **create-folder:** make the confirmation dialog's rename buttons optional (#214)
-- **merge-folder:** open the result after a folder merge (#212, #215)
-- **flatten-folder:** hide a flatten variant that duplicates a simpler one (#210)
+- **reorder:** reorder a folder's contents, renumbering names and folder-note titles ([#216](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/216))
+- **create-folder:** make the confirmation dialog's rename buttons optional ([#214](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/214))
+- **merge-folder:** open the result after a folder merge ([#212](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/212), [#215](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/215))
+- **flatten-folder:** hide a flatten variant that duplicates a simpler one ([#210](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/210))
 
 ### Fixed
 
 - **smart-cut:** stop the marked-selection notice from throwing on dev-utils 93
-- **merge-into-single-file:** close the tabs of the merged-away notes in one pass (#212)
-- **flatten-folder:** ignore the attachment setting a plugin has taken over (#213)
+- **merge-into-single-file:** close the tabs of the merged-away notes in one pass ([#212](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/212))
+- **flatten-folder:** ignore the attachment setting a plugin has taken over ([#213](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/213))
 
 ## 5.8.0
 
@@ -514,17 +514,17 @@ This release has 5 new features and 3 fixes. 3 maintenance commits (tests, build
 
 ### New
 
-- **recent-suggestions:** count a completed operation's target as clicked-on (#206)
-- **modals:** show the minimize button on every confirmation menu (#201)
-- **confirm-dialog:** rename the folder and each note from `Create folder with notes...` (#200)
-- **confirm-dialog:** make `Change target` work on every confirmation menu (#205, #199)
-- **settings:** split command blocking out of Exclude paths (#198)
+- **recent-suggestions:** count a completed operation's target as clicked-on ([#206](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/206))
+- **modals:** show the minimize button on every confirmation menu ([#201](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/201))
+- **confirm-dialog:** rename the folder and each note from `Create folder with notes...` ([#200](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/200))
+- **confirm-dialog:** make `Change target` work on every confirmation menu ([#205](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/205), [#199](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/199))
+- **settings:** split command blocking out of Exclude paths ([#198](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/198))
 
 ### Fixed
 
-- **merge-folder-into-file:** hide the command for folders with fewer than two notes (#209)
-- **merge-folder-into-file:** order numbered notes and folders naturally (#208)
-- **name-transform:** refuse a multi-line name and say why (#203)
+- **merge-folder-into-file:** hide the command for folders with fewer than two notes ([#209](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/209))
+- **merge-folder-into-file:** order numbered notes and folders naturally ([#208](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/208))
+- **name-transform:** refuse a multi-line name and say why ([#203](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/203))
 
 ## 5.7.0
 
@@ -533,19 +533,19 @@ This release has 4 new features, 2 fixes and 2 documentation changes.
 ### New
 
 - **demo-vault:** install `Templater` from the note that needs it
-- **create-folder:** make a template's own property writes survive the render (#197)
-- **name-transform:** define your own replacements via a template (#196)
-- **create-folder:** resolve the palette's destination from Obsidian's setting (#194)
+- **create-folder:** make a template's own property writes survive the render ([#197](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/197))
+- **name-transform:** define your own replacements via a template ([#196](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/196))
+- **create-folder:** resolve the palette's destination from Obsidian's setting ([#194](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/194))
 
 ### Fixed
 
-- **create-folder:** declare TOKENS first, so it works in a note's frontmatter (#197)
-- **prompt:** show the empty-name error only after Create is clicked (#195)
+- **create-folder:** declare TOKENS first, so it works in a note's frontmatter ([#197](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/197))
+- **prompt:** show the empty-name error only after Create is clicked ([#195](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/195))
 
 ### Documentation
 
 - narrow the overstated processFrontMatter claim to the flows it applies to
-- **demo-vault:** show how to split a name into several aliases (#197)
+- **demo-vault:** show how to split a name into several aliases ([#197](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/197))
 
 ## 5.6.1
 
@@ -554,7 +554,7 @@ This release has 2 new features. 2 maintenance commits (tests, build, CI, refact
 ### New
 
 - **flatten:** protect excluded items and the configured attachment folder
-- add `Create folder with notes...` command (#191)
+- add `Create folder with notes...` command ([#191](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/191))
 
 ## 5.6.0
 
@@ -562,7 +562,7 @@ This release has 1 fix and 1 documentation change.
 
 ### Fixed
 
-- The two folder-only flatten commands no longer appear on a folder whose only child (#185)
+- The two folder-only flatten commands no longer appear on a folder whose only child ([#185](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/185))
 
 ### Documentation
 
@@ -574,7 +574,7 @@ This release has 1 new feature.
 
 ### New
 
-- Hide `Extract this heading...` and `Split note by headings recursively...` (#188)
+- Hide `Extract this heading...` and `Split note by headings recursively...` ([#188](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/188))
 
 ## 5.4.0
 
@@ -582,12 +582,12 @@ This release has 1 new feature and 2 fixes.
 
 ### New
 
-- \[FR\] Current note should not show up as when `split/extract` search (#184)
+- \[FR\] Current note should not show up as when `split/extract` search ([#184](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/184))
 
 ### Fixed
 
-- \[BUG\] File is renamed when `Inside the folder` option is clicked (#186)
-- \[BUG\] Property Order is switched when a property value is moved to another note (#187)
+- \[BUG\] File is renamed when `Inside the folder` option is clicked ([#186](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/186))
+- \[BUG\] Property Order is switched when a property value is moved to another note ([#187](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/187))
 
 ## 5.3.1
 
@@ -596,16 +596,16 @@ This release has 4 new features and 4 fixes. 4 maintenance commits (tests, build
 ### New
 
 - re #183
-- show a progress and completion notice for every operation (#182)
-- \[FR\] Allow `flatten children` and `flatten recursively` to both appear as options on right click context menu (#177)
-- \[FR\] Option to not move file, after merging all folder items to a single file (#178)
+- show a progress and completion notice for every operation ([#182](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/182))
+- \[FR\] Allow `flatten children` and `flatten recursively` to both appear as options on right click context menu ([#177](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/177))
+- \[FR\] Option to not move file, after merging all folder items to a single file ([#178](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/178))
 
 ### Fixed
 
 - build fresh command handler instances on every factory call
 - **test:** build the command handlers through the registered factory
-- Folder-to-heading merge no longer emits a heading for a sub-folder that (#181)
-- \[FR\] Move line down after clicking `move to top of file` & Create new line at the end after clicking `move to bottom of file` (#179)
+- Folder-to-heading merge no longer emits a heading for a sub-folder that ([#181](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/181))
+- \[FR\] Move line down after clicking `move to top of file` & Create new line at the end after clicking `move to bottom of file` ([#179](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/179))
 
 ## 5.3.0
 
@@ -621,17 +621,17 @@ This release has 6 new features and 2 fixes.
 
 ### New
 
-- \[FR\] Unification of `merge` and `smart cut and paste` templates (#174)
-- \[FR\] Setting to place the the recursive splits in Obsidian defined folder (#173)
-- \[FR\] `Recursive Split` Should use the split template (#172)
+- \[FR\] Unification of `merge` and `smart cut and paste` templates ([#174](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/174))
+- \[FR\] Setting to place the the recursive splits in Obsidian defined folder ([#173](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/173))
+- \[FR\] `Recursive Split` Should use the split template ([#172](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/172))
 - re #170 re #171
-- \[FR\] `Merge into a single file` keep current folder, delete children folders (#167)
-- \[FR\] When moving folder the destination should be clickable (#165)
+- \[FR\] `Merge into a single file` keep current folder, delete children folders ([#167](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/167))
+- \[FR\] When moving folder the destination should be clickable ([#165](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/165))
 
 ### Fixed
 
-- \[BUG\] Converting to headers is not working correctly (#168)
-- \[BUG\] Clicking note confirmation will create the note on merge into single file (#166)
+- \[BUG\] Converting to headers is not working correctly ([#168](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/168))
+- \[BUG\] Clicking note confirmation will create the note on merge into single file ([#166](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/166))
 
 ## 5.1.0
 
@@ -696,18 +696,18 @@ This release has 6 new features and 3 fixes. 1 maintenance commit (tests, build,
 
 ### New
 
-- \[FR\] Reorder Headers (#103)
-- \[FR\] Swap selection/header (#108)
-- \[FR\] Better Move Folder to... Command (#73)
-- \[FR\] Flatten Folder (#105)
-- \[FR\] {{parentFolder}} variable (#89)
-- \[FR\] Make current “Extract this heading” command work in body (#143)
+- \[FR\] Reorder Headers ([#103](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/103))
+- \[FR\] Swap selection/header ([#108](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/108))
+- \[FR\] Better Move Folder to... Command ([#73](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/73))
+- \[FR\] Flatten Folder ([#105](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/105))
+- \[FR\] {{parentFolder}} variable ([#89](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/89))
+- \[FR\] Make current “Extract this heading” command work in body ([#143](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/143))
 
 ### Fixed
 
-- \[BUG\] Splash Page since last update (#95)
-- \[BUG\] First extract selection causes some sort of refresh in the background (#102)
-- \[BUG\] Merge Folder Bug with `tldraw` file (#72)
+- \[BUG\] Splash Page since last update ([#95](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/95))
+- \[BUG\] First extract selection causes some sort of refresh in the background ([#102](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/102))
+- \[BUG\] Merge Folder Bug with `tldraw` file ([#72](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/72))
 
 ## 3.35.0
 
@@ -715,7 +715,7 @@ This release has 1 new feature. 1 maintenance commit (tests, build, CI, refactor
 
 ### New
 
-- \[FR\] Extract between Horizontal Rules '---' or (#113)
+- \[FR\] Extract between Horizontal Rules '---' or ([#113](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/113))
 
 ## 3.34.9
 
@@ -723,7 +723,7 @@ This release has 1 fix. 2 maintenance commits (tests, build, CI, refactoring, de
 
 ### Fixed
 
-- \[BUG\] title property gets deleted when child (#114)
+- \[BUG\] title property gets deleted when child ([#114](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/114))
 
 ## 3.34.8
 
@@ -735,7 +735,7 @@ This release has 1 fix and 1 documentation change. 1 maintenance commit (tests, 
 
 ### Fixed
 
-- \[BUG\] Enter button creates sound on folder model (#142)
+- \[BUG\] Enter button creates sound on folder model ([#142](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/142))
 
 ### Documentation
 
@@ -771,7 +771,7 @@ This release has 1 fix.
 
 ### Fixed
 
-- \[BUG\] Note switches when switch to smart/cut and (#141)
+- \[BUG\] Note switches when switch to smart/cut and ([#141](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/141))
 
 ## 3.34.3
 
@@ -779,7 +779,7 @@ This release has 1 fix and 1 documentation change.
 
 ### Fixed
 
-- \[BUG\] None of the smart buttons work on smart (#140)
+- \[BUG\] None of the smart buttons work on smart ([#140](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/140))
 
 ### Documentation
 
@@ -791,7 +791,7 @@ This release has 1 new feature.
 
 ### New
 
-- \[FR\] A way around clicking the notice (#137)
+- \[FR\] A way around clicking the notice ([#137](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/137))
 
 ## 3.34.1
 
@@ -799,11 +799,11 @@ This release has 1 new feature, 1 fix and 2 documentation changes.
 
 ### New
 
-- \[FR\]  UI setting to remove minimization and x button of a Advanced note composer command with no selection (#125)
+- \[FR\]  UI setting to remove minimization and x button of a Advanced note composer command with no selection ([#125](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/125))
 
 ### Fixed
 
-- \[FR\] Add search button to smart cut and paste (#136)
+- \[FR\] Add search button to smart cut and paste ([#136](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/136))
 
 ### Documentation
 
@@ -817,12 +817,12 @@ This release has 3 new features, 1 fix and 1 documentation change. 1 maintenance
 ### New
 
 - re #131
-- \[FR\] Allow user to define different template for cursor insertions (#138)
-- \[FR\] UI setting to hide Move marked selection to top of file (#139)
+- \[FR\] Allow user to define different template for cursor insertions ([#138](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/138))
+- \[FR\] UI setting to hide Move marked selection to top of file ([#139](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/139))
 
 ### Fixed
 
-- \[BUG\] Unlock button still doesn't work on extract selection (#130)
+- \[BUG\] Unlock button still doesn't work on extract selection ([#130](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/130))
 
 ### Documentation
 
@@ -838,7 +838,7 @@ This release has 1 new feature and 1 fix. 5 maintenance commits (tests, build, C
 
 ### Fixed
 
-- \[BUG\] Minimize button can be infinitely cast (#126)
+- \[BUG\] Minimize button can be infinitely cast ([#126](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/126))
 
 ## 3.32.0
 
@@ -862,7 +862,7 @@ This release has 1 fix and 1 documentation change.
 
 ### Fixed
 
-- \[BUG\] Transparent Button (#124)
+- \[BUG\] Transparent Button ([#124](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/124))
 
 ### Documentation
 
@@ -882,7 +882,7 @@ This release has 1 new feature.
 
 ### New
 
-- \[FR\] Keep title property when there is no new (#123)
+- \[FR\] Keep title property when there is no new ([#123](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/123))
 
 ## 3.28.0
 
@@ -890,7 +890,7 @@ This release has 1 fix. 2 maintenance commits (tests, build, CI, refactoring, de
 
 ### Fixed
 
-- \[BUG\] Random Dialog box at the very end of (#122)
+- \[BUG\] Random Dialog box at the very end of ([#122](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/122))
 
 ## 3.27.0
 
@@ -1360,7 +1360,7 @@ This release has 1 other change.
 
 ### Other changes
 
-- Exclude source file from selector (#23)
+- Exclude source file from selector ([#23](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/23))
 
 ## 2.2.0
 
@@ -1368,7 +1368,7 @@ This release has 1 other change.
 
 ### Other changes
 
-- Change/hide rendering of unresolved links (#22)
+- Change/hide rendering of unresolved links ([#22](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/22))
 
 ## 2.1.1
 
@@ -1376,9 +1376,9 @@ This release has 3 other changes.
 
 ### Other changes
 
-- Fix file parts (#21)
+- Fix file parts ([#21](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/21))
 - Use split placeholder
-- Ensure unresolved links filter shouldAllowOnlyCurrentFolder (#20)
+- Ensure unresolved links filter shouldAllowOnlyCurrentFolder ([#20](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/20))
 
 ## 2.1.0
 
@@ -1386,7 +1386,7 @@ This release has 1 other change.
 
 ### Other changes
 
-- Add Extract before/after cursor (#19)
+- Add Extract before/after cursor ([#19](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/19))
 
 ## 2.0.1
 
@@ -1406,7 +1406,7 @@ This release has 1 other change.
 
 ### Other changes
 
-- Remove unused / restore used extracted footnotes (#18)
+- Remove unused / restore used extracted footnotes ([#18](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/18))
 
 ## 1.12.0
 
@@ -1414,7 +1414,7 @@ This release has 1 other change.
 
 ### Other changes
 
-- Should hide core plugin menu items (#17)
+- Should hide core plugin menu items ([#17](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/17))
 
 ## 1.11.2
 
@@ -1422,7 +1422,7 @@ This release has 1 other change.
 
 ### Other changes
 
-- Fix empty filename failure (#16)
+- Fix empty filename failure ([#16](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/16))
 
 ## 1.11.1
 
@@ -1444,7 +1444,7 @@ This release has 3 other changes.
 
 ## 1.10.0
 
-- Fix footnotes (#12)
+- Fix footnotes ([#12](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/12))
 
 ## 1.9.6
 
@@ -1468,7 +1468,7 @@ This release has 1 other change.
 
 ### Other changes
 
-- Fix link source (#10)
+- Fix link source ([#10](https://github.com/mnaoumov/obsidian-advanced-note-composer/issues/10))
 
 ## 1.9.1
 
