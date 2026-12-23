@@ -67,12 +67,12 @@
       "check": "node -e \"process.stdout.write(require('typescript-eslint/package.json').peerDependencies.typescript)\"",
       "expect": ">=4.8.4 <6.1.0"
     },
-    "@mnaoumov/obsidian-lib": {
+    "parse5": {
       "section": "overrides",
-      "why": "Points the peer @mnaoumov/obsidian-dev-toolkit declares at the root obsidian-lib 14, which carries CoreCommandReplacementComponent (the Replace the built-in Note composer setting). obsidian-dev-toolkit 15.4.0 peer-requires obsidian-lib up to ^13.0.0, so npm refuses the tree without it. The toolkit bundles its own copy of obsidian-lib into the integration test plugin and uses no API that 14.0.0 removed (the broken-link-candidates and misplaced-attachment modules).",
-      "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/@mnaoumov/obsidian-dev-toolkit/package.json','utf8')).peerDependencies['@mnaoumov/obsidian-lib'])\"",
-      "expect": "^6.0.0 || ^7.0.0 || ^8.0.0 || ^9.0.0 || ^10.0.0 || ^11.0.0 || ^12.0.0 || ^13.0.0",
-      "manualCheck": "Remove the override when obsidian-dev-toolkit peer-accepts ^14.0.0."
+      "why": "Clears GHSA-wp8c-jm64-5g84 (parse5 >=7.0.0 <8.1.1, denial of service through incorrect low-surrogate pairing, patched in 8.1.1): 8 high findings. Reached only through dev tooling: obsidian-integration-testing 19 -> webdriverio -> cheerio 1.2.0 (and its parse5-htmlparser2-tree-adapter 7 and parse5-parser-stream 7), which declare parse5 ^7. Even the newest obsidian-integration-testing reaches cheerio 1.2.0, so no direct bump gets there. 8.x is ESM-only; webdriverio loads cheerio as ESM, and cheerio.load parsed a lone-surrogate document under the override. Mirrors the same override in obsidian-table-pagination and obsidian-advanced-debug-mode.",
+      "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/cheerio/package.json','utf8')).dependencies.parse5)\"",
+      "expect": "^7.3.0",
+      "manualCheck": "Remove the override when cheerio declares parse5 ^8.1.1 or later, or when obsidian-integration-testing no longer reaches cheerio 1.2. Re-run npm audit and the integration suites."
     }
   }
 }

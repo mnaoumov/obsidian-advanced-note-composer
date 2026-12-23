@@ -1736,7 +1736,6 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
               }),
               this.settingEx({
                 desc: createFragment((f) => {
-                  // eslint-disable-next-line obsidian-dev-toolkit/no-user-facing-frontmatter -- A settings description says frontmatter once beside properties, for search; the rule does not read a description fragment yet.
                   f.appendText('How to handle the title property (frontmatter).');
                   f.createEl('br');
                   appendCodeBlock(f, 'None');
@@ -1798,7 +1797,6 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
             items: [
               this.settingEx({
                 desc: createFragment((f) => {
-                  // eslint-disable-next-line obsidian-dev-toolkit/no-user-facing-frontmatter -- A settings description says frontmatter once beside properties, for search; the rule does not read a description fragment yet.
                   f.appendText('Default strategy for combining the properties (frontmatter) of the merged notes. Can be changed in the merge/split modal dialog.');
                   f.createEl('br');
                   f.appendText('When merging property values from note A to note B:');
