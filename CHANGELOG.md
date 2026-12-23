@@ -1320,11 +1320,11 @@ This release has documentation changes only. 1 maintenance commit (tests, build,
 
 ### Documentation
 
-- The README documents the `Treat title as path` setting (#28).
+- The README documents the `Treat title as path` setting ([#28](https://github.com/mnaoumov/obsidian-advanced-note-composer/pull/28), thanks @AE-SAY-WAY)
 
 ## 3.1.0
 
-This release has 1 new feature and 1 fix.
+This release has 1 new feature, 1 fix and 1 documentation change.
 
 ### New
 
@@ -1333,6 +1333,10 @@ This release has 1 new feature and 1 fix.
 ### Fixed
 
 - Template tokens are highlighted correctly in the settings editor.
+
+### Documentation
+
+- The README is easier to follow ([#26](https://github.com/mnaoumov/obsidian-advanced-note-composer/pull/26), thanks @AE-SAY-WAY)
 
 ## 3.0.0
 
