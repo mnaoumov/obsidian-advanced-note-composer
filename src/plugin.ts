@@ -1,4 +1,3 @@
-import { OpenBugReportCommandHandler } from '@mnaoumov/obsidian-lib/command-handlers/open-bug-report-command-handler';
 import { OpenDemoVaultCommandHandler } from '@mnaoumov/obsidian-lib/command-handlers/open-demo-vault-command-handler';
 import { UndoBulkOperationCommandHandler } from '@mnaoumov/obsidian-lib/command-handlers/undo-bulk-operation-command-handler';
 import { BulkOperationCommitComponent } from '@mnaoumov/obsidian-lib/components/bulk-operation-commit-component';
@@ -94,7 +93,13 @@ const FLATTEN_MODES: readonly FlattenMode[] = [
   FlattenMode.AllFoldersRecursively
 ];
 
+const GITHUB_REPO = 'mnaoumov/obsidian-advanced-note-composer';
+
 export class Plugin extends PluginBase {
+  protected override getGitHubRepo(): string {
+    return GITHUB_REPO;
+  }
+
   protected override async onloadImpl(): Promise<void> {
     const pluginSettingsComponent = this.addChild(
       new PluginSettingsComponent({
@@ -116,10 +121,10 @@ export class Plugin extends PluginBase {
 
     this.addChild(
       new PluginSettingsTabComponent({
-        // Gives the tab obsidian-lib's `Commands and menus` section (issue #317): the submenu switch, `Hide all` /
-        // `Reset`, and one show/hide row per context-menu command, stored in `data.json` → `__obsidianLib`.
+        // Gives the tab obsidian-lib's `Commands and menus` section (issue #317): the submenu switch, the `Hide all` buttons,
+        // `Reset`, and the show/hide rows per command for the menus and the palette, stored in `data.json` → `__obsidianLib`.
         commandHandlerComponent: this.commandHandlerComponent,
-        gitHubRepo: 'mnaoumov/obsidian-advanced-note-composer',
+        gitHubRepo: GITHUB_REPO,
         plugin: this,
         pluginSettingsTab: new PluginSettingsTab({
           noteComposerReplacementComponent,
@@ -599,11 +604,6 @@ export class Plugin extends PluginBase {
         bulkOperationCommitComponent,
         isEnabled: isBulkOperationCommitEnabled
       }),
-      new OpenBugReportCommandHandler({
-        app: this.app,
-        gitHubRepo: 'mnaoumov/obsidian-advanced-note-composer',
-        pluginId: this.manifest.id
-      }),
       new OpenDemoVaultCommandHandler({
         app: this.app,
         pluginId: this.manifest.id,
@@ -645,6 +645,7 @@ export class Plugin extends PluginBase {
     // default does not; the format half admits the hyphens a date format carries.
     this.addChild(
       new TemplatesLanguageComponent({
+        app: this.app,
         formatSource: /[a-zA-Z0-9_,-]+/,
         language: TOKENIZED_STRING_LANGUAGE,
         tokenPattern: /^[a-zA-Z0-9_,]+/
@@ -653,7 +654,8 @@ export class Plugin extends PluginBase {
     this.addChild(
       createReleaseNotesComponent({
         app: this.app,
-        pluginName: this.manifest.name,
+        gitHubRepo: GITHUB_REPO,
+        manifest: this.manifest,
         pluginSettingsComponent
       })
     );

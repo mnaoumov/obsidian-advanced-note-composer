@@ -58,12 +58,13 @@ The category sections are there to find a row by, and nothing more: placing one 
 
 ## Fewer entries in the menus
 
-Placement decides *which* menu a command reaches. Two more switches decide how much of the menu this plugin takes at all, in the `Commands and menus` section at the end of the plugin settings:
+Placement decides *which* menu a command reaches. More switches decide how much of the menus and the command palette this plugin takes at all, in the `Commands and menus` section at the end of the plugin settings:
 
 - `Group commands into a submenu` is on by default, so the editor menu gains **one** `Advanced Note Composer` entry that opens the commands as a submenu. Turning it off lists every command in the menu itself, which is what makes the menu taller than the screen.
-- One switch per command shows or hides it in the context menus. `Hide all` takes every command out at once, and `Reset` shows them all again and puts the submenu switch back on its default.
+- One switch per command shows or hides it in the context menus. `Hide all in menus` takes every command out at once, and `Reset` shows them all again and puts the submenu switch back on its default.
+- A second switch per command, under `Commands in the command palette` and `Community commands in the command palette`, takes it out of the command palette and stops its hotkeys. `Hide all in palette` does that for every command, and `Reset` brings them back.
 
-A hidden command is gone from both menus, whatever its placement says, and still runs from the command palette and from any hotkey you assigned.
+A command hidden in the menus is gone from both of them, whatever its placement says. Its palette switch is separate: unless you turn that off too, the command still runs from the command palette and from any hotkey you assigned.
 
 ## What placement does not change
 

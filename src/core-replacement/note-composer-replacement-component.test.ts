@@ -1,5 +1,9 @@
 /* eslint-disable unicorn/name-replacements -- `ctx` and `fn` are the names Obsidian's `EventsEntry` gives them. */
-import type { PluginNoticeComponent } from '@mnaoumov/obsidian-lib/components/plugin-notice-component';
+import type {
+  PluginNoticeComponent,
+  PluginNoticeComponentShowNoticeOptions
+} from '@mnaoumov/obsidian-lib/components/plugin-notice-component';
+import type { NoticeButton } from '@mnaoumov/obsidian-lib/notice-buttons';
 import type { AsyncEventRef } from '@mnaoumov/typescript-lib/async-events';
 import type {
   App,
@@ -152,14 +156,13 @@ describe('NoteComposerReplacementComponent', () => {
     await waitForAllAsyncOperations();
 
     expect(showNotice).toHaveBeenCalledOnce();
-    const fragment = castTo<DocumentFragment>(showNotice.mock.calls[0]?.[0]);
-    const buttons = [...fragment.querySelectorAll('button')];
-    expect(buttons.map((button) => button.textContent)).toEqual([
+    const buttons = getOfferButtons(showNotice);
+    expect(buttons.map((button) => button.text)).toEqual([
       'Replace the built-in Note composer (recommended)',
       'Disable the built-in Note composer',
       'Keep both'
     ]);
-    buttons[0]?.click();
+    await buttons[0]?.onClick();
     await waitForAllAsyncOperations();
 
     expect(settings.shouldReplaceNoteComposer).toBe(true);
@@ -172,8 +175,7 @@ describe('NoteComposerReplacementComponent', () => {
 
     component.load();
     await waitForAllAsyncOperations();
-    const fragment = castTo<DocumentFragment>(showNotice.mock.calls[0]?.[0]);
-    [...fragment.querySelectorAll('button')][1]?.click();
+    await getOfferButtons(showNotice)[1]?.onClick();
     await waitForAllAsyncOperations();
 
     expect(corePlugin.disable).toHaveBeenCalledWith(true);
@@ -279,5 +281,9 @@ function createFixture(): Fixture {
     settings,
     showNotice
   };
+}
+
+function getOfferButtons(showNotice: Fixture['showNotice']): readonly NoticeButton[] {
+  return castTo<PluginNoticeComponentShowNoticeOptions | undefined>(showNotice.mock.calls[0]?.[1])?.buttons ?? [];
 }
 /* eslint-enable unicorn/name-replacements -- Closes the directive at the top. */
