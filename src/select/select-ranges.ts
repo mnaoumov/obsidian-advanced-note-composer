@@ -10,13 +10,14 @@
  * so they can be unit-tested without a CodeMirror editor.
  */
 
-import type { HeadingInfo } from '@obsidian-typings/obsidian-public-latest/implementations';
 import type {
   App,
   Editor,
   EditorPosition,
   TFile
 } from 'obsidian';
+
+import type { HeadingSelection } from '../composers/composer-base.ts';
 
 import {
   getEnclosingHeadingLine,
@@ -35,7 +36,7 @@ export interface GetHeadingContentSelectionParams {
   /**
    * The heading's own range, as {@link getSelectionUnderHeading} returns it — the `#` line included.
    */
-  readonly headingInfo: HeadingInfo;
+  readonly headingInfo: HeadingSelection;
 }
 
 /**
@@ -132,7 +133,7 @@ export function normalizeSelectionRange(anchorOffset: number, cursorOffset: numb
  * @param params - The parameters.
  * @returns The heading's range, or `null` when the cursor is not under a heading.
  */
-export function resolveEnclosingHeadingInfo(params: ResolveEnclosingHeadingInfoParams): HeadingInfo | null {
+export function resolveEnclosingHeadingInfo(params: ResolveEnclosingHeadingInfoParams): HeadingSelection | null {
   const { app, editor, file } = params;
   const headingLine = getEnclosingHeadingLine({
     app,

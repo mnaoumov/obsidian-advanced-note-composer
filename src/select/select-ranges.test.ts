@@ -1,4 +1,3 @@
-import type { HeadingInfo } from '@obsidian-typings/obsidian-public-latest/implementations';
 import type {
   App,
   Editor,
@@ -13,6 +12,8 @@ import {
   it,
   vi
 } from 'vitest';
+
+import type { HeadingSelection } from '../composers/composer-base.ts';
 
 import {
   getEnclosingHeadingLine,
@@ -39,7 +40,7 @@ function createEditor(range = ''): Editor {
   });
 }
 
-function headingInfo(startLine: number, endLine: number): HeadingInfo {
+function headingInfo(startLine: number, endLine: number): HeadingSelection {
   return {
     end: { ch: 10, line: endLine },
     heading: 'Heading',

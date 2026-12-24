@@ -90,8 +90,8 @@ describe('switch to smart cut from the split confirmation dialog', () => {
 
         function findSwitchButton(): HTMLButtonElement | null {
           // Every control of the confirmation dialog sits in its one action row (issue #281).
-          for (const el of document.querySelectorAll('.modal-button-container button')) {
-            if (el.instanceOf(HTMLButtonElement) && el.textContent === 'Switch to smart cut & paste') {
+          for (const el of document.querySelectorAll<HTMLButtonElement>('.modal-button-container button')) {
+            if (el.textContent === 'Switch to smart cut & paste') {
               return el;
             }
           }
