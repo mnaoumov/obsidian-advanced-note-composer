@@ -159,7 +159,6 @@ export function getRecentPaths(params: GetRecentPathsParams): string[] {
   const recentTargetPaths = getRecentTargetPaths();
   const recentFilePaths = app.workspace.getRecentFiles({
     maxCount: RECENT_FILE_PATHS_MAX_COUNT,
-    showCanvas: true,
     showImages: true,
     showMarkdown: true,
     showNonAttachments: true,
