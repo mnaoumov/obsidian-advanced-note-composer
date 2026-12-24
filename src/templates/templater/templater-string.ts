@@ -292,7 +292,6 @@ function resolveMostRecentlyModifiedNote(app: App): null | TFile {
 function resolveMostRecentlyOpenedNote(app: App): null | TFile {
   const recentPaths = app.workspace.getRecentFiles({
     maxCount: RECENT_FILE_PATHS_MAX_COUNT,
-    showCanvas: false,
     showImages: false,
     showMarkdown: true,
     showNonAttachments: false,

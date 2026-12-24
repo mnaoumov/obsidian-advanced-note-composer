@@ -355,7 +355,6 @@ describe('name transform with no note open (issue #218)', () => {
           return {
             recentPaths: app.workspace.getRecentFiles({
               maxCount: 50,
-              showCanvas: false,
               showImages: false,
               showMarkdown: true,
               showNonAttachments: false,
