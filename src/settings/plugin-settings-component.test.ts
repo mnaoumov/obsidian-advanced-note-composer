@@ -3,13 +3,15 @@ import type { PluginEventSource } from '@mnaoumov/obsidian-lib/plugin/plugin-eve
 import type { AsyncEventRef } from '@mnaoumov/typescript-lib/async-events';
 import type { GenericObject } from '@mnaoumov/typescript-lib/type-guards';
 
+import { PluginDataReadError } from '@mnaoumov/obsidian-lib/data-handler';
 import { noopAsync } from '@mnaoumov/typescript-lib/function';
 import { castTo } from '@mnaoumov/typescript-lib/object-utils';
 import { strictProxy } from '@mnaoumov/typescript-test-toolkit/strict-proxy';
 import {
   describe,
   expect,
-  it
+  it,
+  vi
 } from 'vitest';
 
 import { menuPlaceableCommandsOfCategory } from './command-visibility/menu-placeable-commands.ts';
@@ -117,6 +119,36 @@ async function validateProperty<PropertyName extends keyof PluginSettings>(
 }
 
 describe('PluginSettingsComponent', () => {
+  describe('an unreadable data.json', () => {
+    it('should never save the defaults over settings that could not be read', async () => {
+      const saveData = vi.fn(noopAsync);
+      const component = new TestablePluginSettingsComponent({
+        dataHandler: strictProxy<DataHandler>({
+          loadData: () =>
+            Promise.reject(
+              new PluginDataReadError({
+                cause: new Error('EBUSY: resource busy or locked'),
+                path: '.obsidian/plugins/advanced-note-composer/data.json',
+                pluginId: 'advanced-note-composer',
+                pluginName: 'Advanced Note Composer'
+              })
+            ),
+          recoveryStore: null,
+          saveData
+        }),
+        pluginEventSource: strictProxy<PluginEventSource>({
+          on: () => strictProxy<AsyncEventRef>({})
+        })
+      });
+
+      await expect(component.loadWithPromises()).rejects.toThrow('could not be read');
+      await expect(component.editAndSave((settings) => {
+        settings.replacement = '-';
+      })).rejects.toThrow('The settings were never loaded from data.json');
+      expect(saveData).not.toHaveBeenCalled();
+    });
+  });
+
   describe('validators', () => {
     describe('replacement validator', () => {
       it('should reject replacement containing invalid characters', async () => {
