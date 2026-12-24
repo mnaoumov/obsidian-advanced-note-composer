@@ -79,7 +79,6 @@ describe('plugin load creates no leaf (issue #250)', () => {
           for (const eventRef of vaultEventRefs) {
             app.vault.offref(eventRef);
           }
-          dismissOpenModals();
         }
 
         function countLeaves(): number {
@@ -88,23 +87,6 @@ describe('plugin load creates no leaf (issue #250)', () => {
             count++;
           });
           return count;
-        }
-
-        // `ReleaseNotesComponent` is the other `onLayoutReady` component, and in a vault that has never shown
-        // them it opens an alert. That is not a leaf and so cannot fail the assertions, but leaving it up would
-        // leak a modal into whichever suite runs next against this shared vault.
-        //
-        // Only ever dismissed through its own OK button. Detaching the container instead would tear the element
-        // out without unwinding Obsidian's modal stack, which breaks every later modal -- a far worse failure
-        // than the leak being guarded against, and one that would land on a different suite entirely. A modal
-        // with no OK button is not the release-notes alert and is therefore none of this test's business.
-        function dismissOpenModals(): void {
-          for (const modalEl of document.querySelectorAll('.modal-container')) {
-            const okButtonEl = modalEl.querySelector('.mod-cta');
-            if (okButtonEl instanceof HTMLElement) {
-              okButtonEl.click();
-            }
-          }
         }
       },
       input: { pluginId: PLUGIN_ID },

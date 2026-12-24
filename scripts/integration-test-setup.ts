@@ -13,11 +13,8 @@
  * consecutively failing files — every one of which passes in isolation. Raising the wait budgets does not
  * touch it (5s to 15s left the head failure identical, ten seconds later); only the missing cleanup does.
  *
- * A fresh harness vault also opens with the plugin's own release-notes modal already up
- * (`ReleaseNotesComponent` is an `onLayoutReady` component, as
- * `plugin-load-creates-no-leaf.cross-platform.integration.test.ts` notes), which whichever file runs first
- * would otherwise have to absorb. Vitest sequences files slowest-first from its own duration cache, so
- * which file that is changes every run — which is exactly why the failing set looked random.
+ * Vitest sequences files slowest-first from its own duration cache, so which file runs first, and which files follow a
+ * leak, changes every run. That is why the failing set looked random.
  *
  * Registered through `editContext` in `./vitest-config.ts`, so it reaches every desktop integration file
  * without 101 near-identical edits.
@@ -85,8 +82,8 @@ async function dismissStrayOverlays(): Promise<void> {
 }
 
 /*
- * `beforeAll` covers the state a file INHERITS — above all the release-notes modal standing open before
- * the run's first test. `afterEach` covers the state a file LEAKS, which is the cascade itself. Between
+ * `beforeAll` covers the state a file INHERITS: whatever covered the app before the run's first test, or slipped past
+ * the previous file's own cleanup. `afterEach` covers the state a file LEAKS, which is the cascade itself. Between
  * them every test starts against an uncovered app, whether or not the test before it succeeded.
  */
 beforeAll(dismissStrayOverlays);

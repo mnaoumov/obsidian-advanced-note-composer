@@ -184,9 +184,9 @@ async function runCommandAndCapture(commandId: string, index: number, caption: s
        */
       const MODAL_TIMEOUT_IN_MILLISECONDS = 10_000;
 
-      // Close anything already open — on first load this plugin shows a release
-      // notes dialog, and waiting for "a modal" happily photographed THAT
-      // instead of the one the command opens. Waiting for the count to reach
+      // Close anything already open — a dialog left by the previous shot
+      // satisfies a wait for "a modal", which then photographs THAT instead of
+      // the one the command opens. Waiting for the count to reach
       // zero and then one is what ties the captured dialog to this command.
       await pressKey({ key: 'Escape' });
 
@@ -254,7 +254,6 @@ async function runCommandAndCapture(commandId: string, index: number, caption: s
   });
 
   expect(modalTitle).toMatchObject({ wasExecuted: true });
-  expect(modalTitle.title).not.toBe('Advanced Note Composer release notes');
   expect(modalTitle.title).not.toBe('(empty)');
 
   await shoot(index, caption);

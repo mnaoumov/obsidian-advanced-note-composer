@@ -58,7 +58,7 @@
     "parse5": "^8.1.1"
   },
   "dependencies": {
-    "@mnaoumov/obsidian-lib": "^14.1.0"
+    "@mnaoumov/obsidian-lib": "^15.1.0"
   },
   "devEngines": {
     "runtime": {
@@ -74,7 +74,7 @@
     "@codemirror/view": "6.43.13",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
-    "@mnaoumov/obsidian-dev-toolkit": "^19.1.0",
+    "@mnaoumov/obsidian-dev-toolkit": "^19.3.0",
     "@mnaoumov/typescript-dev-toolkit": "^16.1.0",
     "@mnaoumov/typescript-lib": "^4.2.0",
     "@mnaoumov/typescript-test-toolkit": "^1.2.0",

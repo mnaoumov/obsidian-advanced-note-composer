@@ -241,9 +241,6 @@ describe('mobile store screenshots', () => {
   });
 
   it('1 - the whole-note split preview', async () => {
-    // Every shot runs a command, so every one goes through the dismissal
-    // `openCommandDialog` does first, which is what clears the "Release notes"
-    // dialog this plugin greets a fresh install with.
     await runCommandAndCapture('split-note-by-headings-recursively', 1, 'Split a note into one file per heading, nested');
   });
 
@@ -344,9 +341,9 @@ async function openCommandDialog(params: OpenCommandDialogParams): Promise<Opene
       const MODAL_TIMEOUT_IN_MILLISECONDS = 10_000;
       const SETTLE_DELAY_IN_MILLISECONDS = 900;
 
-      // Close anything already open — on first load this plugin shows a release
-      // notes dialog, and waiting for "a modal" happily photographed THAT
-      // instead of the one the command opens. Waiting for the count to reach
+      // Close anything already open — a dialog left by the previous shot
+      // satisfies a wait for "a modal", which then photographs THAT instead of
+      // the one the command opens. Waiting for the count to reach
       // zero and then one is what ties the captured dialog to this command.
       await pressKey({ key: 'Escape' });
 
@@ -419,7 +416,6 @@ async function openCommandDialog(params: OpenCommandDialogParams): Promise<Opene
   });
 
   expect(opened).toMatchObject({ wasExecuted: true });
-  expect(opened.title).not.toBe('Advanced Note Composer release notes');
   expect(opened.title).not.toBe('(empty)');
   return opened;
 }

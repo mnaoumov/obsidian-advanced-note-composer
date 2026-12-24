@@ -76,6 +76,10 @@ describe('typing a regular expression into Merge exclude paths (issue #155)', ()
 
           // Type the reported value one character at a time. Each `input` event is what makes the
           // settings tab call `setProperty`, which is the code path that used to throw mid-typing.
+          // An error notice stays until it is read, so one an earlier suite left behind would be blamed on the typing.
+          for (const noticeEl of activeDocument.querySelectorAll('.notice')) {
+            noticeEl.remove();
+          }
           const noticesWhileTyping: string[] = [];
           for (let length = 1; length <= completeValue.length; length++) {
             await setValue(textAreaEl, completeValue.slice(0, length));

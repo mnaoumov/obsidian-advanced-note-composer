@@ -14,8 +14,8 @@ import { findSettingItemInObsidian } from '../settings-tab-navigation.ts';
  * Issue #317: the reporter's editor menu was taller than the screen, half of it this plugin's commands.
  *
  * Two halves. With the default settings every command goes under ONE `Advanced Note Composer` entry, so
- * the menu itself gains a single row (that is what the reporter had turned off). And the `Hide all` button
- * on the `UI` page takes every command out of the menus in one click, while `Reset` brings them back.
+ * the menu itself gains a single row (that is what the reporter had turned off). And the `Hide all in menus` button
+ * of the `Commands and menus` section takes every command out of the menus in one click, while `Reset` brings them back.
  *
  * The menu is raised through the workspace event and then shown, because `Menu.sort()` - which is what
  * folds a section into its submenu - runs when a menu is shown.
@@ -66,7 +66,7 @@ describe('command switches (issue #317)', () => {
         const withoutSubmenu = probeEditorMenu();
         await clickAllCommandsButton('Reset');
         const afterSubmenuReset = probeEditorMenu();
-        await clickAllCommandsButton('Hide all');
+        await clickAllCommandsButton('Hide all in menus');
         const afterHideAll = probeEditorMenu();
         await clickAllCommandsButton('Reset');
         const afterReset = probeEditorMenu();

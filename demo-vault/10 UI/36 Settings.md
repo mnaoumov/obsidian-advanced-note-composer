@@ -284,7 +284,7 @@ Obsidian has two context menus over an open note, and they never both answer one
 - `shouldReplaceNoteComposer`
   - hand the core `Note composer` commands to this plugin: their hotkeys open this plugin's merge and extract commands, the command palette leaves the core duplicates out, and the core plugin's menu items are hidden. Off by default — see [48 Replace the built-in Note composer](<./48 Replace the built-in Note composer.md>).
 
-Whether the commands are grouped under one submenu entry, and which of them the context menus offer at all, is the `Commands and menus` section at the end of the settings tab. It is the plugin's shared library's, stored under `__obsidianLib` in `data.json` rather than as a key of this plugin, and [38 Command menu placement](<./38 Command menu placement.md>) explains it.
+Whether the commands are grouped under one submenu entry, and which of them the context menus and the command palette offer at all, is the `Commands and menus` section at the end of the settings tab. It is the plugin's shared library's, stored under `__obsidianLib` in `data.json` rather than as a key of this plugin, and [38 Command menu placement](<./38 Command menu placement.md>) explains it.
 
 `Should show console debug messages` lives on this page too. It has no `data.json` key: the choice is stored by the debug controller the plugin shares with its library, which is why it is not in this list.
 

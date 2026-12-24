@@ -208,6 +208,7 @@ interface PluginInternals {
   commandHandlerComponent: CommandHandlerComponent;
   // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Test setup and callbacks reassign this shared fixture state.
   consoleDebugComponent: ConsoleDebugComponent;
+  readonly getGitHubRepo: () => string;
   readonly onloadImpl: () => Promise<void>;
   // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Test setup and callbacks reassign this shared fixture state.
   pluginNoticeComponent: PluginNoticeComponent;
@@ -237,6 +238,13 @@ function createMockManifest(): PluginManifest {
 }
 
 describe('Plugin', () => {
+  // `PluginBase` registers `Report a bug`, `Request a feature` and `Start a discussion` from it.
+  it('should name its GitHub repository', () => {
+    const plugin = new Plugin(createMockApp(), createMockManifest());
+
+    expect(castTo<PluginInternals>(plugin).getGitHubRepo()).toBe('mnaoumov/obsidian-advanced-note-composer');
+  });
+
   it('should wire up all components in onloadImpl', async () => {
     const plugin = new Plugin(createMockApp(), createMockManifest());
     const internals = castTo<PluginInternals>(plugin);
@@ -265,14 +273,15 @@ describe('Plugin', () => {
     // handler's own suite.
     const buildCommandHandlers = registerCommandHandlers.mock.calls[0]?.[0] as () => CommandHandler[];
     const commandHandlers = buildCommandHandlers();
-    // 50 declared directly, plus one per flatten mode (3) and two per heading level (6 x 2).
-    const EXPECTED_COMMAND_HANDLER_COUNT = 67;
+    // 49 declared directly, plus one per flatten mode (3) and two per heading level (6 x 2).
+    const EXPECTED_COMMAND_HANDLER_COUNT = 66;
     expect(commandHandlers).toHaveLength(EXPECTED_COMMAND_HANDLER_COUNT);
     expect(commandHandlers.every(Boolean)).toBe(true);
     expect(TemplatesLanguageComponent).toHaveBeenCalledOnce();
     // The two vocabulary additions this plugin's dialect needs over core's Templates language: a
     // comma-separated argument list in the token half, and hyphens in the format half.
     expect(TemplatesLanguageComponent).toHaveBeenCalledWith({
+      app: plugin.app,
       formatSource: /[a-zA-Z0-9_,-]+/,
       language: TOKENIZED_STRING_LANGUAGE,
       tokenPattern: /^[a-zA-Z0-9_,]+/
