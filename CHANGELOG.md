@@ -1,5 +1,23 @@
 # CHANGELOG
 
+## 6.11.0
+
+This release has 1 new feature, 2 fixes and 2 documentation changes. 5 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### New
+
+- announce release notes in the update notice, load Prism lazily
+
+### Fixed
+
+- **notices:** keep plugin notices until read, close update notice on any button
+- **manifest:** give manifest.json the README's one-line description
+
+### Documentation
+
+- **changelog:** credit the authors of merged pull requests
+- **changelog:** link issue references
+
 ## 6.10.0
 
 This release has 2 new features and 1 fix. 4 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.

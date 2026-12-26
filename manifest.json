@@ -6,6 +6,6 @@
   "id": "advanced-note-composer",
   "isDesktopOnly": false,
   "name": "Advanced Note Composer",
-  "version": "6.10.0",
-  "minAppVersion": "1.15.1"
+  "version": "6.11.0",
+  "minAppVersion": "1.16.2"
 }
