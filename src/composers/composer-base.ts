@@ -1,8 +1,8 @@
 import type { PluginNoticeComponent } from '@mnaoumov/obsidian-lib/components/plugin-notice-component';
 import type { ResourceLockComponent } from '@mnaoumov/obsidian-lib/resource-lock';
-import type { HeadingInfo } from '@obsidian-typings/obsidian-public-latest';
 import type {
   CachedMetadata,
+  EditorPosition,
   Pos
 } from 'obsidian';
 
@@ -147,6 +147,17 @@ export interface ComposerBaseUpdateEditorSelectionsParams {
   readonly sourceFootnoteIdsToRemove: Set<string>;
   // eslint-disable-next-line typescript-dev-toolkit/no-unused-params-members -- Shared hook params type; the overriding subclass reads these members, the base no-op does not.
   readonly sourceFootnoteIdsToRestore: Set<string>;
+}
+
+/**
+ * A heading's section as a range of editor positions, with the heading's text.
+ *
+ * Obsidian's own `HeadingInfo` holds character offsets instead, so it does not fit here.
+ */
+export interface HeadingSelection {
+  readonly end: EditorPosition;
+  readonly heading: string;
+  readonly start: EditorPosition;
 }
 
 export interface Selection {
@@ -1058,7 +1069,7 @@ export function getEnclosingHeadingLine(params: GetEnclosingHeadingLineParams): 
   return enclosingHeadingLine;
 }
 
-export function getSelectionUnderHeading(params: GetSelectionUnderHeadingParams): HeadingInfo | null {
+export function getSelectionUnderHeading(params: GetSelectionUnderHeadingParams): HeadingSelection | null {
   const { app, editor, file, lineNumber } = params;
   const cache = app.metadataCache.getFileCache(file);
   if (!cache) {

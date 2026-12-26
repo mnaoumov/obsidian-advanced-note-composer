@@ -228,8 +228,8 @@ describe('minimize button', () => {
         }
 
         function findButton(text: string): HTMLButtonElement | null {
-          for (const el of document.querySelectorAll('.modal-button-container button')) {
-            if (el.instanceOf(HTMLButtonElement) && el.textContent === text) {
+          for (const el of document.querySelectorAll<HTMLButtonElement>('.modal-button-container button')) {
+            if (el.textContent === text) {
               return el;
             }
           }
@@ -437,8 +437,8 @@ describe('minimize button', () => {
         }
 
         function findFlattenButton(): HTMLButtonElement | null {
-          for (const el of document.querySelectorAll('.modal-button-container button')) {
-            if (el.instanceOf(HTMLButtonElement) && el.textContent === 'Flatten') {
+          for (const el of document.querySelectorAll<HTMLButtonElement>('.modal-button-container button')) {
+            if (el.textContent === 'Flatten') {
               return el;
             }
           }

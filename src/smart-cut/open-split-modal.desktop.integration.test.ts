@@ -110,8 +110,8 @@ describe('switch to extract from the smart-cut notice', () => {
         }
 
         function findSwitchButton(): HTMLButtonElement | null {
-          for (const el of activeDocument.querySelectorAll(':scope .notice button')) {
-            if (el.instanceOf(HTMLButtonElement) && el.textContent === 'Switch to extract') {
+          for (const el of activeDocument.querySelectorAll<HTMLButtonElement>(':scope .notice button')) {
+            if (el.textContent === 'Switch to extract') {
               return el;
             }
           }

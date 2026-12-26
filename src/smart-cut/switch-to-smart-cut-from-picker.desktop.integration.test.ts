@@ -80,8 +80,8 @@ describe('switch to smart cut from the split/extract picker', () => {
         return { activePath, markNoticeShown: isMarkNoticeShown, sourceContent, switchButtonPresent: isSwitchButtonPresent, targetContent };
 
         function findPickerSwitchButton(): HTMLButtonElement | null {
-          for (const el of document.querySelectorAll('.advanced-note-composer-switch-to-smart-cut button')) {
-            if (el.instanceOf(HTMLButtonElement) && el.textContent === 'Switch to smart cut & paste') {
+          for (const el of document.querySelectorAll<HTMLButtonElement>('.advanced-note-composer-switch-to-smart-cut button')) {
+            if (el.textContent === 'Switch to smart cut & paste') {
               return el;
             }
           }

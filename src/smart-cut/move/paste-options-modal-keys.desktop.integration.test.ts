@@ -104,8 +104,8 @@ describe('paste options modal keyboard paths', () => {
         }
 
         function findMoveButton(): HTMLButtonElement | null {
-          for (const el of document.querySelectorAll('.modal-button-container button')) {
-            if (el.instanceOf(HTMLButtonElement) && el.textContent === 'Move') {
+          for (const el of document.querySelectorAll<HTMLButtonElement>('.modal-button-container button')) {
+            if (el.textContent === 'Move') {
               return el;
             }
           }
@@ -280,8 +280,8 @@ describe('paste options modal keyboard paths', () => {
         }
 
         function findMoveButton(): HTMLButtonElement | null {
-          for (const el of document.querySelectorAll('.modal-button-container button')) {
-            if (el.instanceOf(HTMLButtonElement) && el.textContent === 'Move') {
+          for (const el of document.querySelectorAll<HTMLButtonElement>('.modal-button-container button')) {
+            if (el.textContent === 'Move') {
               return el;
             }
           }

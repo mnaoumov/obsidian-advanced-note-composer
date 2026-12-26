@@ -86,8 +86,8 @@ describe('merge folder into file confirmation dialog (issue #166)', () => {
         }
 
         function findButton(text: string): HTMLButtonElement | null {
-          for (const el of document.querySelectorAll('.modal-button-container button')) {
-            if (el.instanceOf(HTMLButtonElement) && el.textContent === text) {
+          for (const el of document.querySelectorAll<HTMLButtonElement>('.modal-button-container button')) {
+            if (el.textContent === text) {
               return el;
             }
           }

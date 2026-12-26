@@ -1,5 +1,4 @@
 import type { PluginNoticeComponent } from '@mnaoumov/obsidian-lib/components/plugin-notice-component';
-import type { HeadingInfo } from '@obsidian-typings/obsidian-public-latest/implementations';
 import type {
   App,
   Editor,
@@ -17,6 +16,7 @@ import {
   vi
 } from 'vitest';
 
+import type { HeadingSelection } from '../../composers/composer-base.ts';
 import type { PluginSettingsComponent } from '../../settings/plugin-settings-component.ts';
 import type { PluginSettings } from '../../settings/plugin-settings.ts';
 
@@ -32,7 +32,7 @@ const mockResolveEnclosingHeadingInfo = vi.mocked(resolveEnclosingHeadingInfo);
 
 const FILE = strictProxy<TFile>({ path: 'test/note.md' });
 
-const HEADING_INFO: HeadingInfo = {
+const HEADING_INFO: HeadingSelection = {
   end: { ch: 12, line: 9 },
   heading: '[[Section]] one',
   start: { ch: 0, line: 3 }

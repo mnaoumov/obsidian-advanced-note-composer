@@ -290,8 +290,8 @@ describe('create folder with notes... (issues #191, #194, #195, #219, #233)', ()
         }
 
         function requirePromptInput(): HTMLInputElement {
-          const element = requirePromptElement('.text-box');
-          if (!element.instanceOf(HTMLInputElement)) {
+          const element = document.querySelector<HTMLInputElement>('.prompt-modal .text-box');
+          if (!element) {
             throw new TypeError('No folder name prompt input.');
           }
           return element;
@@ -459,8 +459,8 @@ describe('create folder with notes... (issues #191, #194, #195, #219, #233)', ()
         }
 
         function requirePromptInput(): HTMLInputElement {
-          const element = requirePromptElement('.text-box');
-          if (!element.instanceOf(HTMLInputElement)) {
+          const element = document.querySelector<HTMLInputElement>('.prompt-modal .text-box');
+          if (!element) {
             throw new TypeError('No folder name prompt input.');
           }
           return element;
@@ -543,8 +543,8 @@ describe('create folder with notes... (issues #191, #194, #195, #219, #233)', ()
         }
 
         function requirePromptInput(): HTMLInputElement {
-          const element = requirePromptElement('.text-box');
-          if (!element.instanceOf(HTMLInputElement)) {
+          const element = document.querySelector<HTMLInputElement>('.prompt-modal .text-box');
+          if (!element) {
             throw new TypeError('No folder name prompt input.');
           }
           return element;

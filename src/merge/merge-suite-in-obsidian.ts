@@ -233,8 +233,8 @@ export function captureStallDiagnosticsInObsidian(params: CaptureStallDiagnostic
  */
 export async function chooseFolderInPickerInObsidian(params: ChooseFolderInPickerInObsidianParams): Promise<void> {
   const { folderPath, waitUntil } = params;
-  const input = activeDocument.querySelector('.prompt-input');
-  if (!input?.instanceOf(HTMLInputElement)) {
+  const input = activeDocument.querySelector<HTMLInputElement>('.prompt-input');
+  if (!input) {
     throw new TypeError('No folder picker input.');
   }
 

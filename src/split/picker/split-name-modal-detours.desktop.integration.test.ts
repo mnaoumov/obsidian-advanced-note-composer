@@ -226,7 +226,7 @@ describe('the name box\'s detours (issue #280)', () => {
         }
 
         function getDetourButtons(): HTMLElement[] {
-          return [...(getNameBox()?.querySelectorAll(':scope .modal-command') ?? [])].filter((el): el is HTMLElement => el.instanceOf(HTMLElement));
+          return [...(getNameBox()?.querySelectorAll<HTMLElement>(':scope .modal-command') ?? [])];
         }
 
         function getNameBox(): HTMLElement | null {

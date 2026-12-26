@@ -152,8 +152,8 @@ describe('rename from the create-folder confirmation dialog (issue #200)', () =>
         }
 
         function findCreateButton(): HTMLButtonElement | null {
-          for (const el of document.querySelectorAll('.modal-button-container button')) {
-            if (el.instanceOf(HTMLButtonElement) && el.textContent === 'Create') {
+          for (const el of document.querySelectorAll<HTMLButtonElement>('.modal-button-container button')) {
+            if (el.textContent === 'Create') {
               return el;
             }
           }

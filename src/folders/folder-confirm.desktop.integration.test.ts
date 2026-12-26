@@ -71,8 +71,8 @@ describe('folder operation confirmation dialogs (issue #154)', () => {
 
         function findButton(text: string): HTMLButtonElement | null {
           // Every control of the confirmation dialog sits in its one action row (issue #281).
-          for (const el of document.querySelectorAll('.modal-button-container button')) {
-            if (el.instanceOf(HTMLButtonElement) && el.textContent === text) {
+          for (const el of document.querySelectorAll<HTMLButtonElement>('.modal-button-container button')) {
+            if (el.textContent === text) {
               return el;
             }
           }
@@ -166,8 +166,8 @@ describe('folder operation confirmation dialogs (issue #154)', () => {
 
         function findCancelButton(): HTMLButtonElement | null {
           // Every control of the confirmation dialog sits in its one action row (issue #281).
-          for (const el of document.querySelectorAll('.modal-button-container button')) {
-            if (el.instanceOf(HTMLButtonElement) && el.textContent === 'Cancel') {
+          for (const el of document.querySelectorAll<HTMLButtonElement>('.modal-button-container button')) {
+            if (el.textContent === 'Cancel') {
               return el;
             }
           }
@@ -291,8 +291,8 @@ describe('folder operation confirmation dialogs (issue #154)', () => {
 
         function findButton(text: string): HTMLButtonElement | null {
           // Every control of the confirmation dialog sits in its one action row (issue #281).
-          for (const el of document.querySelectorAll('.modal-button-container button')) {
-            if (el.instanceOf(HTMLButtonElement) && el.textContent === text) {
+          for (const el of document.querySelectorAll<HTMLButtonElement>('.modal-button-container button')) {
+            if (el.textContent === text) {
               return el;
             }
           }
@@ -411,8 +411,8 @@ describe('folder operation confirmation dialogs (issue #154)', () => {
 
         function findCancelButton(): HTMLButtonElement | null {
           // Every control of the confirmation dialog sits in its one action row (issue #281).
-          for (const el of document.querySelectorAll('.modal-button-container button')) {
-            if (el.instanceOf(HTMLButtonElement) && el.textContent === 'Cancel') {
+          for (const el of document.querySelectorAll<HTMLButtonElement>('.modal-button-container button')) {
+            if (el.textContent === 'Cancel') {
               return el;
             }
           }
