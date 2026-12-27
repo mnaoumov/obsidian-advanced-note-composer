@@ -50,13 +50,7 @@ interface TestableComponent {
 }
 
 interface TestButton {
-  readonly component: TestButtonComponent;
-}
-
-interface TestButtonComponent {
   readonly buttonEl: HTMLButtonElement;
-  readonly disabled: boolean;
-  readonly simulateClick__: () => void;
 }
 
 function createActiveEditorHandler(): ActiveEditorCommandHandlerBase {
@@ -249,14 +243,14 @@ describe('MoveNoticeComponent', () => {
 
     const buttons = getButtons();
     // Switch to extract has no enablement predicate, so it is never disabled.
-    expect(buttons[0]?.component.disabled).toBe(false);
-    expect(buttons[1]?.component.disabled).toBe(false);
-    expect(buttons[2]?.component.disabled).toBe(true);
-    expect(buttons[3]?.component.disabled).toBe(false);
+    expect(buttons[0]?.buttonEl.disabled).toBe(false);
+    expect(buttons[1]?.buttonEl.disabled).toBe(false);
+    expect(buttons[2]?.buttonEl.disabled).toBe(true);
+    expect(buttons[3]?.buttonEl.disabled).toBe(false);
     // Swap with selection is enabled while its handler reports it can run against the active editor.
-    expect(buttons[4]?.component.disabled).toBe(false);
+    expect(buttons[4]?.buttonEl.disabled).toBe(false);
     // Cancel move has no enablement predicate, so it is never disabled.
-    expect(buttons[5]?.component.disabled).toBe(false);
+    expect(buttons[5]?.buttonEl.disabled).toBe(false);
   });
 
   it('disables the Swap with selection button when its handler cannot run against the active editor', () => {
@@ -282,7 +276,7 @@ describe('MoveNoticeComponent', () => {
     moveSelectionBuffer.mark(createMarkedSelection());
     component.refreshButtons();
 
-    expect(getButtons()[4]?.component.disabled).toBe(true);
+    expect(getButtons()[4]?.buttonEl.disabled).toBe(true);
   });
 
   it('drops the buttons and does nothing when nothing is marked', () => {
@@ -324,16 +318,16 @@ describe('MoveNoticeComponent', () => {
 
   it('opens the split/extract flow when the Switch to extract button is clicked', () => {
     showPlainNotice();
-    getButtons()[0]?.component.simulateClick__();
+    getButtons()[0]?.buttonEl.click();
     expect(vi.mocked(openSplitModalCommandHandler.openSplitModal)).toHaveBeenCalledOnce();
   });
 
   it('runs the corresponding command when a move button is clicked', () => {
     showPlainNotice();
     const buttons = getButtons();
-    buttons[1]?.component.simulateClick__();
-    buttons[2]?.component.simulateClick__();
-    buttons[3]?.component.simulateClick__();
+    buttons[1]?.buttonEl.click();
+    buttons[2]?.buttonEl.click();
+    buttons[3]?.buttonEl.click();
     expect(vi.mocked(moveToTopHandler.executeInActiveEditor)).toHaveBeenCalledOnce();
     expect(vi.mocked(moveToBottomHandler.executeInActiveEditor)).toHaveBeenCalledOnce();
     expect(vi.mocked(moveAtCursorHandler.executeInActiveEditor)).toHaveBeenCalledOnce();
@@ -341,13 +335,13 @@ describe('MoveNoticeComponent', () => {
 
   it('runs the swap when the Swap with selection button is clicked', () => {
     showPlainNotice();
-    getButtons()[4]?.component.simulateClick__();
+    getButtons()[4]?.buttonEl.click();
     expect(vi.mocked(swapMarkedSelectionHandler.executeInActiveEditor)).toHaveBeenCalledOnce();
   });
 
   it('cancels the move when the Cancel move button is clicked', () => {
     showPlainNotice();
-    getButtons()[5]?.component.simulateClick__();
+    getButtons()[5]?.buttonEl.click();
     expect(vi.mocked(cancelMoveCommandHandler.cancelMove)).toHaveBeenCalledOnce();
   });
 
@@ -439,16 +433,16 @@ describe('MoveNoticeComponent', () => {
 
     stubHeadings([castTo<HeadingCache>({ heading: 'Only one', level: 1, position: { start: { offset: 0 } } })]);
     component.refreshButtons();
-    expect(getButtons()[5]?.component.disabled).toBe(true);
+    expect(getButtons()[5]?.buttonEl.disabled).toBe(true);
 
     stubHeadings([
       castTo<HeadingCache>({ heading: 'First', level: 1, position: { start: { offset: 0 } } }),
       castTo<HeadingCache>({ heading: 'Second', level: 1, position: { start: { offset: 10 } } })
     ]);
     component.refreshButtons();
-    expect(getButtons()[5]?.component.disabled).toBe(false);
+    expect(getButtons()[5]?.buttonEl.disabled).toBe(false);
     // The split button has no predicate — a leaf heading is still a valid recursive split.
-    expect(getButtons()[4]?.component.disabled).toBe(false);
+    expect(getButtons()[4]?.buttonEl.disabled).toBe(false);
   });
 
   it('falls back to no headings when the marked note has no metadata cache', () => {
@@ -458,7 +452,7 @@ describe('MoveNoticeComponent', () => {
 
     component.refreshButtons();
 
-    expect(getButtons()[5]?.component.disabled).toBe(true);
+    expect(getButtons()[5]?.buttonEl.disabled).toBe(true);
   });
 
   it('releases the mark, re-opens the marked note on its heading, and runs the split when its button is clicked', async () => {
@@ -466,7 +460,7 @@ describe('MoveNoticeComponent', () => {
     showHeadingNotice();
     const editor = stubActiveSourceEditor();
 
-    getButtons()[4]?.component.simulateClick__();
+    getButtons()[4]?.buttonEl.click();
     await waitForAllAsyncOperations();
 
     // The mark holds a mutation-blocking lock on the note the split rewrites, so the handoff has to
@@ -481,7 +475,7 @@ describe('MoveNoticeComponent', () => {
     showHeadingNotice();
     const editor = stubActiveSourceEditor();
 
-    getButtons()[5]?.component.simulateClick__();
+    getButtons()[5]?.buttonEl.click();
     await waitForAllAsyncOperations();
 
     expect(moveSelectionBuffer.hasMark()).toBe(false);
@@ -495,7 +489,7 @@ describe('MoveNoticeComponent', () => {
     const buttons = getButtons();
     moveSelectionBuffer.clear();
 
-    buttons[4]?.component.simulateClick__();
+    buttons[4]?.buttonEl.click();
     await waitForAllAsyncOperations();
 
     expect(vi.mocked(splitHeadingRecursivelyHandler.executeInActiveEditor)).not.toHaveBeenCalled();
@@ -506,7 +500,7 @@ describe('MoveNoticeComponent', () => {
     showHeadingNotice();
     stubActiveSourceEditor(null);
 
-    getButtons()[4]?.component.simulateClick__();
+    getButtons()[4]?.buttonEl.click();
     await waitForAllAsyncOperations();
 
     expect(moveSelectionBuffer.hasMark()).toBe(false);

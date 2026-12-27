@@ -6,9 +6,10 @@ import type {
 } from 'obsidian';
 
 import { AllWindowsEventComponent } from '@mnaoumov/obsidian-lib/components/all-windows-event-component';
+import { createNoticeButtons } from '@mnaoumov/obsidian-lib/notice-buttons';
 import { invokeAsyncSafely } from '@mnaoumov/typescript-lib/async';
+import { noop } from '@mnaoumov/typescript-lib/function';
 import { ensureNonNullable } from '@mnaoumov/typescript-lib/type-guards';
-import { ButtonComponent } from 'obsidian';
 
 import type { ActiveEditorCommandHandlerBase } from '../active-editor-command-handler-base.ts';
 import type { PluginSettingsComponent } from '../settings/plugin-settings-component.ts';
@@ -72,7 +73,7 @@ export interface MoveNoticeComponentShowNoticeParams {
  * enabled (or `null` when the button is always enabled, e.g. `Cancel move`).
  */
 interface MoveNoticeButton {
-  readonly component: ButtonComponent;
+  readonly buttonEl: HTMLButtonElement;
   readonly getIsEnabled: (() => boolean) | null;
 }
 
@@ -157,7 +158,7 @@ export class MoveNoticeComponent extends AllWindowsEventComponent {
     }
     for (const button of this.buttons) {
       if (button.getIsEnabled) {
-        button.component.setDisabled(!button.getIsEnabled());
+        button.buttonEl.disabled = !button.getIsEnabled();
       }
     }
   }
@@ -187,18 +188,21 @@ export class MoveNoticeComponent extends AllWindowsEventComponent {
       return null;
     }
 
-    const buttons: MoveNoticeButton[] = [];
+    const definitions = this.getButtonDefinitions(params.markedHeading, params.sourceFile);
+    // `createNoticeButtons` rather than the `buttons` option, because the buttons are enabled and disabled while the
+    // notice is up. Each command hides the notice itself, by releasing the mark.
+    const buttonsEl = createNoticeButtons({
+      buttons: definitions.map(({ label, onClick }) => ({ onClick, shouldHideNotice: false, text: label })),
+      hideNotice: noop
+    });
+    buttonsEl.addClass('advanced-note-composer-move-notice-buttons');
+    const buttons = [...buttonsEl.querySelectorAll('button')].map((buttonEl, index): MoveNoticeButton => ({
+      buttonEl,
+      getIsEnabled: ensureNonNullable(definitions[index]).getIsEnabled
+    }));
     const message = createFragment((f) => {
       f.appendText('Smart cut & paste: selection marked to move.');
-      const buttonContainerEl = f.createDiv('advanced-note-composer-move-notice-buttons');
-      for (const definition of this.getButtonDefinitions(params.markedHeading, params.sourceFile)) {
-        const component = new ButtonComponent(buttonContainerEl)
-          .setButtonText(definition.label)
-          .onClick(() => {
-            definition.onClick();
-          });
-        buttons.push({ component, getIsEnabled: definition.getIsEnabled });
-      }
+      f.append(buttonsEl);
     });
 
     // No `isPermanent`: `shouldHideOnClick: false` already gives the notice an infinite duration and puts
