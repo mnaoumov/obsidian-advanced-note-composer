@@ -581,7 +581,7 @@ function isNote(file: TAbstractFile, attachmentExtensions: readonly string[]): f
  *   the note's own folder (the plain `./` mode) protects nothing — there is no candidate containing it.
  *
  * Deliberately NOT `@mnaoumov/obsidian-lib` `hasOwnAttachmentFolder`: that compares a note's attachment folder
- * against one resolved for a non-existent dummy note, so it answers `true` for the plain `./` mode too.
+ * against one resolved for a non-existent placeholder note, so it answers `true` for the plain `./` mode too.
  *
  * It is EXACT but not complete, which is why {@link isConfiguredAttachmentFolder} sits beside it: the notes
  * it resolves are only the ones under the flattened folder, and it needs an answer the vault may only be

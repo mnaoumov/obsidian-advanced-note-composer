@@ -313,7 +313,7 @@ describe('SwapFolderCommandHandler', () => {
 });
 
 /**
- * Builds a `showNoticeAfterDelay` stub that invokes the lazy content builder, so the progress-notice
+ * Builds a `showNoticeAfterDelay` stub that invokes the deferred content builder, so the progress-notice
  * content is exercised — the real component only runs it once the delay elapses. Fire-and-forget: its
  * result is not under test.
  *

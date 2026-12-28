@@ -415,7 +415,7 @@ export class PluginSettings {
    *
    * The marker is a bare `{{file}}` with the name after it rather than a `{{file:NAME}}` parameter, because
    * a name may itself contain tokens (`{{file}} {{safeFolderName}}.md`) and `TEMPLATE_TOKEN_REG_EXP`
-   * is lazy — it would stop at the inner `}}`. Nothing nests, so the token grammar is untouched.
+   * is non-greedy — it would stop at the inner `}}`. Nothing nests, so the token grammar is untouched.
    */
   /**
    * The alias a rename writes into the renamed FOLDER's folder note (issue #217).

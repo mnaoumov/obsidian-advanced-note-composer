@@ -19,7 +19,7 @@
  * was actually wanted: a destination stays first for the operations that follow it, until the user goes
  * somewhere else.
  *
- * Paths are stored rather than `TAbstractFile` references, and resolved lazily by whoever reads them: a
+ * Paths are stored rather than `TAbstractFile` references, and resolved on demand by whoever reads them: a
  * target later renamed or deleted simply stops resolving and is skipped, the same way a stale entry from
  * Obsidian's own recent list is.
  *

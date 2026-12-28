@@ -98,7 +98,7 @@ function createPluginSettingsComponent(shouldShowOperationNotices: boolean, shou
 }
 
 /**
- * A stand-in for the lazy notice-content builder — this suite asserts how it is forwarded, not what it
+ * A stand-in for the deferred notice-content builder — this suite asserts how it is forwarded, not what it
  * renders (that is `buildOperationNoticeContent`'s own suite).
  *
  * @returns An empty fragment.
@@ -448,7 +448,7 @@ describe('showOperationProgressNotice', () => {
     const params = vi.mocked(showOperationProgressModal).mock.calls[0]?.[0];
     expect(params?.abortController).toBe(abortController);
     expect(params?.app).toBe(app);
-    // The dialog resolves the same lazy content provider the notice would have. Identity is not the
+    // The dialog resolves the same deferred content provider the notice would have. Identity is not the
     // point and would not hold: the provider builds a fresh fragment per call.
     await expect(params?.content()).resolves.toBeInstanceOf(DocumentFragment);
   });

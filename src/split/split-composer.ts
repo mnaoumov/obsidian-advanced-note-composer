@@ -229,7 +229,7 @@ export class SplitComposer extends ComposerBase {
     this.smartCutAndPasteMoveKind = params.smartCutAndPasteMoveKind;
     this.capturedSelections = params.capturedSelections;
     this.selectedText = params.selectedText;
-    // Read lazily: the setting matters only to a split that creates its note (see the override).
+    // Read on demand: the setting matters only to a split that creates its note (see the override).
     this.shouldConvertBlockMetadataToFrontmatter = params.shouldConvertBlockMetadataToFrontmatter;
     this.shouldJumpToMovedContent = params.shouldJumpToMovedContent ?? true;
     // A same-note extract has one attachment folder for both ends, so there is nothing to relocate — and

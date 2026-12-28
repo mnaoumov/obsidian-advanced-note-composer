@@ -188,7 +188,7 @@ export interface ShowOperationProgressNoticeParams {
   readonly app: App;
 
   /**
-   * The notice content, resolved lazily only if the delay elapses.
+   * The notice content, resolved on demand only if the delay elapses.
    */
   readonly content: ValueProvider<DocumentFragment | string>;
   readonly pluginNoticeComponent: PluginNoticeComponent;
