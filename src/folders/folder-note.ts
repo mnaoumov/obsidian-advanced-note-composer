@@ -99,7 +99,7 @@ export interface ResolveFolderOfFolderNoteParams {
  * same bag `renderInternalLink` takes for a FOLDER link, which is why this is options and not an already
  * resolved config.
  *
- * **Both settings are read LAZILY** — the location through a getter, the name through the callback — so the
+ * **Both settings are read ON DEMAND** — the location through a getter, the name through the callback — so the
  * bag can be built when a notice is RENDERED while the settings behind it are read when the folder note is
  * actually resolved. That matters twice over: a notice outlives the operation that showed it, so the answer
  * must be the one the settings give at CLICK time; and building the bag then costs nothing to a link that

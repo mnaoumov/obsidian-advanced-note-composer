@@ -13,7 +13,7 @@ export const DEFAULT_NOTE_NAME_TEMPLATE = '{{safeFolderName}}';
  *
  * Anchoring to the line is what makes the whole design work. The name may itself contain tokens
  * (`{{file}} {{safeFolderName}}.md`), and a marker written as a token PARAMETER — `{{file:NAME}}` —
- * could not carry them, because `TEMPLATE_TOKEN_REG_EXP` is lazy and would stop at the inner `}}`.
+ * could not carry them, because `TEMPLATE_TOKEN_REG_EXP` is non-greedy and would stop at the inner `}}`.
  * A bare `{{file}}` plus "the rest of the line" nests nothing, so the existing token grammar is untouched.
  *
  * `{{file}}` anywhere else keeps its existing behavior: an unknown token key, which throws.

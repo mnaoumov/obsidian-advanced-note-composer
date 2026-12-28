@@ -131,7 +131,7 @@ function createPluginNoticeComponentStub(): PluginNoticeComponent {
   return strictProxy<PluginNoticeComponent>({
     showNotice: vi.fn(),
     showNoticeAfterDelay: vi.fn().mockImplementation((params: PluginNoticeComponentShowNoticeAfterDelayParams) => {
-      // Invoke the lazy content builder so the progress-notice content is exercised (it would only run
+      // Invoke the deferred content builder so the progress-notice content is exercised (it would only run
       // in the real component after the delay elapses); fire-and-forget — its result is not under test.
       invokeAsyncSafely(async () => {
         await castTo<() => Promise<unknown>>(params.content)();
