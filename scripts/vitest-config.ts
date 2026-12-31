@@ -1,7 +1,12 @@
 import type { ObsidianPluginVitestConfigContext } from '@mnaoumov/obsidian-dev-toolkit/test-runners/vitest-config';
 import type { TestProjectConfiguration } from 'vitest/config';
 
-import { defineObsidianPluginVitestConfig } from '@mnaoumov/obsidian-dev-toolkit/test-runners/vitest-config';
+import {
+  defineObsidianPluginVitestConfig,
+  withPluginData
+} from '@mnaoumov/obsidian-dev-toolkit/test-runners/vitest-config';
+import { createAnsweredCoreCommandReplacementData } from '@mnaoumov/obsidian-lib/core-command-replacement-answers';
+import { ensureGenericObject } from '@mnaoumov/typescript-lib/type-guards';
 
 /**
  * The screenshot-capture suites that write `images/screenshot-*.png`.
@@ -67,15 +72,24 @@ const DEMO_VAULT_TEST_FILES = 'src/**/*.demo-vault.integration.test.ts';
 const DEMO_VAULT_TIMEOUT_IN_MILLISECONDS = 600_000;
 
 /**
- * The vault-creating global setup the desktop and Android projects inherit from `obsidian-dev-toolkit`.
+ * The key of the record `@mnaoumov/obsidian-lib` keeps in a plugin's `data.json`. Restated, because the module that
+ * owns it loads Obsidian and this configuration runs in plain Node.js.
  */
-const DEFAULT_GLOBAL_SETUP = 'obsidian-integration-testing/vitest-global-setup-plugin';
+const LIBRARY_RECORD_KEY = '__obsidianLib';
 
 /**
- * Its capture twin, which seeds the plugin's `data.json` so the core-command replacement offer is already
- * answered when the plugin loads. Swapped in by {@link toCaptureGlobalSetup}, keeping the stale-build check.
+ * The `data.json` of every capture project. It keeps two notices off the top of the frames.
+ *
+ * - The library offers once at load to replace the built-in command, as a notice with three buttons.
+ * - A vault that has a `data.json` is not a first install, so seeding only that answer would announce the release
+ *   notes as an update. `Show changelog on: Never` keeps them quiet, whatever notes a later version adds.
  */
-const CAPTURE_GLOBAL_SETUP_FILE = './scripts/capture-global-setup.ts';
+const CAPTURE_PLUGIN_DATA = {
+  [LIBRARY_RECORD_KEY]: {
+    ...ensureGenericObject(createAnsweredCoreCommandReplacementData(['note-composer'])[LIBRARY_RECORD_KEY] ?? {}),
+    changelogNotice: { showChangelogOn: 'never' }
+  }
+};
 
 /**
  * Per-file cleanup for every project that drives a real desktop Obsidian. The whole project shares one
@@ -99,21 +113,6 @@ const INTEGRATION_TEST_VAULT_RESET_FILE = './scripts/integration-test-vault-rese
  * pointing at the console of an Obsidian the harness has already closed.
  */
 const INTEGRATION_TEST_ERROR_RECORDER_FILE = './scripts/integration-test-error-recorder.ts';
-
-/**
- * The project's global setup with the vault-creating entry swapped for {@link CAPTURE_GLOBAL_SETUP_FILE}.
- *
- * @param globalSetup - The project's current global setup.
- * @returns The capture project's global setup.
- */
-function toCaptureGlobalSetup(globalSetup: string | string[] | undefined): string[] {
-  const setupFiles = toSetupFileList(globalSetup);
-  // Thrown rather than skipped: a renamed default would otherwise leave the offer over every frame again.
-  if (!setupFiles.includes(DEFAULT_GLOBAL_SETUP)) {
-    throw new Error(`The capture projects expect ${DEFAULT_GLOBAL_SETUP} in globalSetup, got: ${setupFiles.join(', ')}`);
-  }
-  return setupFiles.map((setupFile) => setupFile === DEFAULT_GLOBAL_SETUP ? CAPTURE_GLOBAL_SETUP_FILE : setupFile);
-}
 
 /**
  * Normalizes vitest's `string | string[]` setup-file field so a new entry can be appended without
@@ -148,26 +147,24 @@ export const config = defineObsidianPluginVitestConfig({
   customProjects(context: ObsidianPluginVitestConfigContext): TestProjectConfiguration[] {
     return [
       {
-        test: {
+        test: withPluginData({
           ...context.desktop,
-          globalSetup: toCaptureGlobalSetup(context.desktop.globalSetup),
           include: [DESKTOP_CAPTURE_TEST_FILES],
           name: 'capture-screenshots:desktop',
           // Capturing is what these suites are FOR: emptying the vault under them would change the PNGs
           // they write into `images/`, which is a committed artifact and no part of this reset's subject.
           setupFiles: withoutVaultReset(context.desktop.setupFiles)
-        }
+        }, CAPTURE_PLUGIN_DATA)
       },
       {
-        test: {
+        test: withPluginData({
           ...context.desktop,
-          globalSetup: toCaptureGlobalSetup(context.desktop.globalSetup),
           include: [FILMS_CAPTURE_DESKTOP_TEST_FILES],
           name: 'capture-films:desktop'
-        }
+        }, CAPTURE_PLUGIN_DATA)
       },
       {
-        test: {
+        test: withPluginData({
           ...context.android,
           environmentOptions: {
             obsidianTransport: {
@@ -177,10 +174,9 @@ export const config = defineObsidianPluginVitestConfig({
               type: 'obsidian-android-appium'
             }
           },
-          globalSetup: toCaptureGlobalSetup(context.android.globalSetup),
           include: [ANDROID_CAPTURE_TEST_FILES],
           name: 'capture-screenshots:android'
-        }
+        }, CAPTURE_PLUGIN_DATA)
       },
       {
         test: {
