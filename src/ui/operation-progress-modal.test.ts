@@ -135,7 +135,7 @@ describe('showOperationProgressModal', () => {
     closeButtonCls = 'modal-close-button';
     show();
 
-    expect(getModal().modalEl.querySelector('.modal-close-button')).toBeNull();
+    expect(getModal().modalEl.querySelector('.modal-close-button, .modal-header-button')).toBeNull();
   });
 
   it('should offer no Cancel button when the operation cannot be cancelled whole (issue #289)', () => {
