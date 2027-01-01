@@ -35,7 +35,7 @@ This file holds only what every edit here needs. The rest is in `docs/agents/`, 
 
 ### Both engines
 
-1. **`src/composers/composer-base.ts`, `merge-composer.ts`, `split-composer.ts`: the insert, properties, a `title`, footnotes, the heading-aware merge (`src/headings/markdown-heading-document.ts`), `frontmatter-selection.ts`**: [composers.md](docs/agents/composers.md)
+1. **`src/composers/composer-base.ts`, `src/merge/merge-composer.ts` or `src/split/split-composer.ts`: the insert, properties, a `title`, footnotes, the heading-aware merge (`src/headings/markdown-heading-document.ts`), `frontmatter-selection.ts`**: [composers.md](docs/agents/composers.md)
 2. **`src/split/extracted-link-targets.ts`, a link that must follow moved text, or `src/select/copy-link/`**: [links.md](docs/agents/links.md)
 3. **`src/composers/locked-transaction.ts`, a lock, a cancel, a rollback, or `src/ui/operation-progress-modal.ts`**: [locking.md](docs/agents/locking.md)
 4. **`src/attachments/`, or attachments that move with a note**: [attachments.md](docs/agents/attachments.md)
@@ -50,7 +50,7 @@ This file holds only what every edit here needs. The rest is in `docs/agents/`, 
 2. **`src/move-under-heading/`**: [move-under-heading.md](docs/agents/move-under-heading.md)
 3. **`src/select/`, except `copy-link/`**: [select-commands.md](docs/agents/select-commands.md)
 4. **`src/create/create-empty-note-*.ts`, `create-note.ts` or `create-note-template.ts`**: [create-empty-note.md](docs/agents/create-empty-note.md)
-5. **`src/create/folder-with-notes/`, or `Templater` code that reads `TOKENS`**: [create-folder-with-notes.md](docs/agents/create-folder-with-notes.md)
+5. **`src/create/folder-with-notes/`, `src/templates/templater/templater-prelude.ts`, `src/templates/templater/templater-run-properties.ts`, or `Templater` code that reads `TOKENS`**: [create-folder-with-notes.md](docs/agents/create-folder-with-notes.md)
 
 ### Folders and order
 
@@ -60,11 +60,11 @@ This file holds only what every edit here needs. The rest is in `docs/agents/`, 
 4. **`src/bulk-rename/`**: [bulk-rename.md](docs/agents/bulk-rename.md)
 5. **`src/reorder/`, except `headings/` (for `reorder-modal.ts` read the next file too)**: [reorder-folders.md](docs/agents/reorder-folders.md)
 6. **`src/reorder/headings/`, `src/headings/heading-sections.ts` or `src/headings/rename-heading.ts`**: [reorder-headings.md](docs/agents/reorder-headings.md)
-7. **`src/numbering/`, or the number in the name a split, a move or a flatten gives**: [numbering.md](docs/agents/numbering.md)
+7. **`src/numbering/`, or the number in the name a split, a move or a flatten gives**: [numbering.md](docs/agents/numbering.md). For `numbered-name.ts` or `next-sibling-index.ts`, which every numbering shares, also [reorder-folders.md](docs/agents/reorder-folders.md) and [create-folder-with-notes.md](docs/agents/create-folder-with-notes.md)
 
 ### User interface
 
-1. **`src/ui/confirm-dialog-modal.ts`, `open-minimizable-modal.ts`, `select-folder-modal.ts`, `paste-options-modal.ts`, `Change target`, or any new modal**: [modals.md](docs/agents/modals.md)
+1. **`src/ui/confirm-dialog-modal.ts`, `open-minimizable-modal.ts`, `select-folder-modal.ts`, `src/smart-cut/move/paste-options-modal.ts`, `Change target`, or any new modal**: [modals.md](docs/agents/modals.md)
 2. **`src/recency/`, `src/ui/suggest-modal-base.ts`, any new picker, or a new operation with a target (`recordRecentTarget`)**: [pickers.md](docs/agents/pickers.md)
 3. **`src/ui/operation-notices.ts`, `src/composers/reveal-inserted-content.ts`, or any notice of an operation**: [operation-notices.md](docs/agents/operation-notices.md)
 
@@ -124,7 +124,7 @@ Another file whose workings are not obvious is described in the topic file of it
 The reasons are in the topic file each rule links.
 
 1. A command changes existing notes and folders inside `runLockedTransaction`, through its `vaultTransaction`, so that a cancel or an error rolls the whole operation back. `processFrontMatter` writes outside the transaction ([locking.md](docs/agents/locking.md)).
-2. A command names its `CommandCategory` wherever it asks `isPathIgnored`, `isEditorCommandBlocked` or `isFileOrFolderCommandBlocked`. The content lists filter picker entries, destinations and the contents a folder operation sweeps up. They never refuse the note or folder a command is run on ([path-filters.md](docs/agents/path-filters.md)).
+2. A command names its `CommandCategory` wherever it asks `isPathIgnored`, `isEditorCommandBlocked` or `isFileOrFolderCommandBlocked`. The content lists filter picker entries, destinations and the contents a folder operation sweeps up. They never refuse the note or folder a command is run on, except a folder that is itself the destination (`Create empty note in folder...`, `Create folder with notes...`) ([path-filters.md](docs/agents/path-filters.md)).
 3. A setting whose default keeps the old behavior needs no migration. A key that is renamed, split or retired gets one in `registerLegacySettingsConverters` of `src/settings/plugin-settings-component.ts`.
 4. Every `ConfirmDialogModal` opens through `openConfirmDialogModal`, never `openModal` ([modals.md](docs/agents/modals.md)).
 5. In a dialog or a notice, a note is a link (`renderInternalLink`) only while it exists, because a click on a link to a missing note creates it. A path that does not exist yet is shown as code ([modals.md](docs/agents/modals.md), [operation-notices.md](docs/agents/operation-notices.md)).
