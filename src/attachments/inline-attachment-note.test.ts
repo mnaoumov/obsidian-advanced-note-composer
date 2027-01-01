@@ -205,6 +205,21 @@ describe('findParentCandidates', () => {
 
     expect(findParentCandidates(candidateApp, noteFile).map(({ file, isFromList }) => `${file.path}:${String(isFromList)}`)).toEqual(['Docs/parent.md:true', 'a.md:false', 'z.md:false']);
   });
+
+  it('should sort numbered notes by their number, not by their text', () => {
+    const paths = ['Docs/10. X.md', 'Docs/2. X.md'];
+    const candidateApp = castTo<AppOriginal>({
+      metadataCache: {
+        getFileCache: () => ({ links: [reference({ link: 'Invoice' })] }),
+        // eslint-disable-next-line unicorn/name-replacements -- Obsidian's own member name.
+        getFirstLinkpathDest: () => noteFile,
+        resolvedLinks: Object.fromEntries(paths.map((path) => [path, { 'Docs/Invoice.md': 1 }]))
+      },
+      vault: { getFileByPath: (path: string) => castTo<TFile>({ path }) }
+    });
+
+    expect(findParentCandidates(candidateApp, noteFile).map(({ file }) => file.path)).toEqual(['Docs/2. X.md', 'Docs/10. X.md']);
+  });
 });
 
 describe('generateBlockId', () => {

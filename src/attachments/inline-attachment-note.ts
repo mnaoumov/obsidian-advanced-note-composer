@@ -27,6 +27,7 @@ import {
   parseLinktext
 } from 'obsidian';
 
+import { compareNatural } from '../natural-sort.ts';
 import { isAttachment } from './extract-attachment-into-note.ts';
 
 // Obsidian's own block ids are six characters of lowercase letters and digits.
@@ -339,7 +340,7 @@ export function findParentCandidates(app: App, noteFile: TFile): ParentCandidate
     const isFromList = references.some((reference) => (cache.listItems ?? []).some((listItem) => doesPositionHoldLine(listItem.position, reference.position.start.line)));
     candidates.push({ file: sourceFile, isFromList });
   }
-  return candidates.sort((a, b) => Number(b.isFromList) - Number(a.isFromList) || a.file.path.localeCompare(b.file.path));
+  return candidates.sort((a, b) => Number(b.isFromList) - Number(a.isFromList) || compareNatural(a.file.path, b.file.path));
 }
 
 /**
