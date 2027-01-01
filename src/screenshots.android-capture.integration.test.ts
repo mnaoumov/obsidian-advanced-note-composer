@@ -21,7 +21,7 @@
  * dialog frames stay on `captureObsidianScreenshot`, which photographs the page:
  * the rename-heading frame was measured WITH a keyboard and came back worse,
  * because Android's own selection toolbar covers the dialog title (the repo's
- * `AGENTS.md` has the detail).
+ * `docs/agents/screenshots.md` has the detail).
  *
  * **The two keyboard frames have their status bar PAINTED OUT**: a device
  * capture carries it, and its clock and battery change between runs, so the
