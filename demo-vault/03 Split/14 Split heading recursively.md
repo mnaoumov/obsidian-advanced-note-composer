@@ -20,14 +20,14 @@ Now look at **Dinner** again. `Cooking` and `Serving` are untouched, bodies and 
 
 The first button below does steps 1 and 2, putting the cursor in the body of `Shopping` rather than on its heading, so the dialog of step 3 is waiting for you. The second puts **Dinner** back and deletes the tree the split built.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Split the Shopping heading recursively
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'split-heading-recursively', cursorBefore: 'What to buy before starting.', notePath: 'Materials/14 Split heading recursively/Dinner.md' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put Dinner back
 ---

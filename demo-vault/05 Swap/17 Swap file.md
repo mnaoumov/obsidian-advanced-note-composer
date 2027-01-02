@@ -13,14 +13,14 @@ The two notes trade places - a handy way to reorder notes whose names you want t
 
 The first button below does steps 1 and 2, so the picker of step 3 is waiting for you. The second puts both notes back where they started.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Swap First note with another note
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'swap-file', notePath: 'Materials/17 Swap file/Swap examples/First note.md' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put both notes back
 ---

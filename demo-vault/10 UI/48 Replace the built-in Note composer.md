@@ -28,7 +28,7 @@ Your hotkeys stay where you set them: `Settings -> Hotkeys` still lists the core
 
 The first button turns the setting on and opens this note's file menu, and the second turns it off again.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Replace the core commands and show this note's menu
 ---
@@ -36,7 +36,7 @@ await require('/demoSetup.ts').changeSettings(app, { shouldReplaceNoteComposer: 
 require('/demoSetup.ts').showFileMenu(app, ['10 UI/48 Replace the built-in Note composer.md'], codeButtonContext.buttonEl);
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Turn the replacement off
 ---

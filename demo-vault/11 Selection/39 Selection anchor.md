@@ -26,14 +26,14 @@ Now try it in the other direction: anchor at the END of that paragraph and end t
 
 The first button below does steps 1 and 2, the second steps 3 and 4. Nothing is changed, so there is nothing to put back.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Start the selection before FROM
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'start-selection', cursorBefore: 'FROM about here', notePath: '11 Selection/39 Selection anchor.md' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: End the selection after TO
 ---

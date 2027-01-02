@@ -14,14 +14,14 @@ The batch form of merging a note back at its link (see [01 Merge file](<./01 Mer
 
 The first button does steps 1 and 2 up to the confirmation. The second puts every note back.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Merge the linked notes back into Trip plan
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'merge-linked-notes-back', notePath: 'Materials/47 Merge linked notes back/Trip plan.md' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put the trip notes back
 ---

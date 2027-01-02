@@ -10,14 +10,14 @@ Break one note into many, one per heading of a chosen level.
 
 The first button below does steps 1 and 2 up to the first confirmation. The second puts **Fruit** back and deletes the three notes the split created.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Split Fruit by its H2 headings
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'split-note-by-headings-h2', cursorBefore: 'Everything under this heading is one note', notePath: 'Materials/09 Split by headings/Fruit.md' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put Fruit back
 ---
@@ -32,14 +32,14 @@ The `Split note by headings - H<n>` items now appear in the editor right-click m
 
 The first block below turns **Should keep headings when splitting content** off, and the second turns it back on. Manual equivalent: toggle **Should keep headings when splitting content** in **Settings → `Advanced Note Composer`**.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Toggle "keep headings when splitting content" off
 ---
 await require('/demoSetup.ts').changeSettings(app, { shouldKeepHeadingsWhenSplittingContent: false });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Turn "keep headings when splitting content" back on
 ---

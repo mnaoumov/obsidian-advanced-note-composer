@@ -13,7 +13,7 @@ This plugin has a lot of settings, and a single long scroll through all of them 
 
 The button below does step 1; the rest is clicking around the pages.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open the plugin settings
 ---

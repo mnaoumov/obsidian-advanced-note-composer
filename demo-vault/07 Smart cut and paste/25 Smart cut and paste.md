@@ -13,21 +13,21 @@ Changed your mind? Run `Smart cut & paste: Cancel move`, or click **Cancel move*
 
 The first button below does steps 1 and 2. The second does steps 3 and 4 with [Paste target](<../Materials/25 Smart cut and paste/Paste target.md>) as the other note, moving the paragraph to its bottom. The third cancels a move still pending and puts both notes back.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Mark the paragraph to move
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'mark-selection-to-move', notePath: 'Materials/25 Smart cut and paste/Move source.md', shouldReturnToButton: true, selection: 'Mark me, then move me somewhere else. While I am marked, my source note stays locked and I stay highlighted so you always see what will move.' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Move it to the bottom of Paste target
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'move-marked-selection-to-bottom-of-file', notePath: 'Materials/25 Smart cut and paste/Paste target.md', shouldWaitUntilDone: true });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Cancel the move and put both notes back
 ---
@@ -60,14 +60,14 @@ The move only removes the text from the source note when you run the paste, so f
 
 While a *heading* is marked, the notice carries two extra buttons - **Split heading recursively...** and **Reorder headings...** - so you can restructure the heading you just marked instead of moving it. Both cancel the mark first: each rewrites the note the mark keeps locked. The block below hides them. Manual equivalent: toggle **Should show split heading recursively button** and **Should show reorder headings button** in **Settings → `Advanced Note Composer`**.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Hide the two heading buttons in the notice
 ---
 await require('/demoSetup.ts').changeSettings(app, { shouldShowReorderHeadingsButton: false, shouldShowSplitHeadingRecursivelyButton: false });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Show them again
 ---
@@ -90,7 +90,7 @@ The persistent notice also has a **Swap with selection** button. Instead of movi
 
 `Move marked selection to top of file` and `... to bottom of file` ship with **no default hotkey**. The block below binds `Alt+Shift+Up` to the `Move marked selection to top of file` command. Manual equivalent: assign a hotkey in **Settings → Hotkeys**.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Bind Alt+Shift+Up to "Move marked selection to top of file"
 ---
@@ -103,14 +103,14 @@ By default the cursor **follows** the moved selection and selects it where it la
 
 Try `Move marked selection to bottom of file` both ways: with the setting on, the moved paragraph ends up selected at the bottom; with it off, the text still lands there but your cursor stays where you cut it from. `Move marked selection here` is not configurable - it always jumps, since inserting at the cursor and then leaving the cursor elsewhere would make no sense.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Stop the cursor following content moved to the top/bottom
 ---
 await require('/demoSetup.ts').changeSettings(app, { shouldJumpToMovedContentToBottom: false, shouldJumpToMovedContentToTop: false });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Follow content moved to the top/bottom again
 ---
@@ -123,14 +123,14 @@ A selection in the target note looks exactly like the highlight on a selection t
 
 Mark a paragraph, move it, and compare: with `Notice` the moved text is not highlighted at all, and a notice tells you the move is done.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Report finished moves with a notice instead of a selection
 ---
 await require('/demoSetup.ts').changeSettings(app, { smartCutAndPasteCompletionFeedback: 'Notice' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Go back to selecting the moved content
 ---
@@ -143,7 +143,7 @@ await require('/demoSetup.ts').changeSettings(app, { smartCutAndPasteCompletionF
 
 Mark a paragraph and run all three moves in turn: each one arrives with its own marker line.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Set a distinct template per move direction
 ---
@@ -162,7 +162,7 @@ There is deliberately no separate template for `at cursor`: **Smart cut & paste 
 
 Clear one override and that direction goes back to using **Smart cut & paste template**.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Clear the per-direction overrides
 ---
@@ -173,14 +173,14 @@ await require('/demoSetup.ts').changeSettings(app, { smartCutAndPasteToBottomTem
 
 By default only the source note is locked. The block below locks **all** notes while a mark is pending. Manual equivalent: toggle **Should lock all notes when marking selection** in **Settings → `Advanced Note Composer` → Smart cut & paste**.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Lock all notes while marking
 ---
 await require('/demoSetup.ts').changeSettings(app, { shouldLockAllNotesWhenMarkingSelection: true });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Lock only the marked note again
 ---

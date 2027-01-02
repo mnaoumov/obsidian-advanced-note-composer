@@ -11,7 +11,7 @@ Merge the **whole current note** into another note. `Advanced Note Composer` fix
 
 The first button below does steps 1 and 2 for you, so all that is left is to pick **Merge target** and confirm.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Merge this note into another one
 ---
@@ -22,7 +22,7 @@ The body of this note is appended to **Merge target**, and the two notes' proper
 
 The merge deletes this note — its body, buttons included, now sits at the bottom of **Merge target**. Click the button below there (or **Reset the whole demo vault** in [00 Start](<../00 Start.md>)) to bring this note back and put **Merge target** as it was.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put this note and Merge target back
 ---

@@ -30,14 +30,14 @@ It asks once, not once per note — `Should ask before splitting` controls that 
 
 The first button below does step 1, so the dialog of step 2 is waiting for you. The second puts **Plans** back and deletes the tree the split built.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Split Plans recursively
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'split-note-by-headings-recursively', cursorBefore: 'Everything about the trip lives here.', notePath: 'Materials/13 Split headings recursively/Plans.md' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put Plans back
 ---

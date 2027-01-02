@@ -11,28 +11,28 @@ Heading-driven splits normally still ask you something: `Extract this heading...
 
 The buttons below do each step in turn. The last one puts **Greek letters** back, deletes the folders the splits created, and turns both settings off again.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Turn on split headings automatically and split into folder
 ---
 await require('/demoSetup.ts').changeSettings(app, { shouldSplitHeadingsAutomatically: true, shouldSplitIntoFolder: true });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Extract the Beta heading
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'extract-this-heading', cursorBefore: 'The second section.', notePath: 'Materials/12 Split headings automatically/Greek letters.md', shouldWaitUntilDone: true });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Split the rest by H2
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'split-note-by-headings-h2', cursorBefore: 'The first section.', notePath: 'Materials/12 Split headings automatically/Greek letters.md', shouldWaitUntilDone: true });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put Greek letters back and turn both settings off
 ---

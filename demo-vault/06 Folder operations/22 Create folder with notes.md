@@ -14,14 +14,14 @@ It became `2.` rather than `1.` because `1. Existing` is already there: the numb
 
 The first button below opens the `Create example` folder's right-click menu — step 1 up to choosing the command, which is under its `Advanced Note Composer` submenu. The second deletes what you created there, so the next folder is `2.` again.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open the menu of the Create example folder
 ---
 require('/demoSetup.ts').showFileMenu(app, ['Materials/22 Create folder with notes/Create example'], codeButtonContext.buttonEl);
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put Create example back
 ---
@@ -78,7 +78,7 @@ Note the two spellings side by side: `{{folderName}}` is the folder's real final
 
 This section needs the [Templater](https://community.obsidian.md/plugins/templater-obsidian) plugin, which this vault does not ship. The button installs it from the community store, turns **Should run templater on destination file** on, and loads the multi-alias template below — no reload needed:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Install Templater and load the example
 ---

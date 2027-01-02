@@ -19,14 +19,14 @@ The line-number gutter works the same way, so you do not have to aim at empty sp
 
 The right-clicks are yours to do, since the point is which menu a right-click raises. The first button below does step 1, and the second opens the plugin settings for step 3.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Turn on readable line length
 ---
 require('/demoSetup.ts').setObsidianSetting(app, 'readableLineLength', true);
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open the plugin settings
 ---

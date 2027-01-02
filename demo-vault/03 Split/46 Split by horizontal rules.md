@@ -12,14 +12,14 @@ Each new note is named after the block's **first heading**, or, when the block h
 
 The first button below does steps 1 and 2 up to the first confirmation. The second puts **Travel log** back and deletes the three notes the split created.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Split Travel log by its horizontal rules
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'split-note-by-horizontal-rules', cursorBefore: 'Arrived in the city', notePath: 'Materials/46 Split by horizontal rules/Travel log.md' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put Travel log back
 ---

@@ -13,14 +13,14 @@ Where the operation already asked you to pick a target, the button reopens that 
 
 The first button below does step 1. The second puts all three notes back after the merge.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Merge Note to redirect into another note
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'merge-file', notePath: 'Materials/34 Change target/Note to redirect.md' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put Note to redirect back
 ---

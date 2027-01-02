@@ -37,7 +37,7 @@ Most walkthroughs change something for real: a merge deletes the note it merged 
 
 The vault keeps a hidden copy of itself, taken the first time it opens, so nothing is downloaded again. Settings are left as they are: each walkthrough's reset puts back the settings it changed. Manual equivalent: download the demo vault again.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Reset the whole demo vault
 ---

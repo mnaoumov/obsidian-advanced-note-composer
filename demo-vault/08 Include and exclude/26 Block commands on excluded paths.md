@@ -35,70 +35,70 @@ Clear all four boxes when you are done to put the vault back to its default stat
 
 The buttons below walk the same steps, in order: each one changes one box or asks the question a step asks. A button that lists commands shows a notice of which merge commands are offered on that note, which is what the command palette would show you.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: "Step 1: exclude the folder from merges"
 ---
 await require('/demoSetup.ts').changeSettings(app, { mergeExcludePaths: ['Materials/02 Merge folder/Merge folder'] });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: "Step 2: merge a note from outside the folder"
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'merge-file', notePath: 'Materials/01 Merge file/Merge target.md' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: "Step 2: merge a note from inside the folder"
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'merge-file', notePath: 'Materials/02 Merge folder/Merge folder/Chapter 1.md' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: "Step 3: hide the merge commands in the folder"
 ---
 await require('/demoSetup.ts').changeSettings(app, { mergeCommandExcludePaths: ['Materials/02 Merge folder/Merge folder'] });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: "Steps 4 and 6: list the merge commands on a note inside"
 ---
 await require('/demoSetup.ts').showAvailableCommands(app, { commandIds: ['merge-file', 'merge-folder', 'merge-folder-into-file', 'extract-before-cursor'], notePath: 'Materials/02 Merge folder/Merge folder/Chapter 1.md' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: "Step 5: list the merge commands on a note outside"
 ---
 await require('/demoSetup.ts').showAvailableCommands(app, { commandIds: ['merge-file', 'merge-folder', 'merge-folder-into-file', 'extract-before-cursor'], notePath: 'Materials/01 Merge file/Merge target.md' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: "Step 6: hide them on the folder itself only"
 ---
 await require('/demoSetup.ts').changeSettings(app, { mergeCommandExcludePaths: ['/Merge folder$/'] });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: "Step 6: open the menu of the Merge folder folder"
 ---
 require('/demoSetup.ts').showFileMenu(app, ['Materials/02 Merge folder/Merge folder'], codeButtonContext.buttonEl);
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: "Step 7: offer the merge commands only inside the folder"
 ---
 await require('/demoSetup.ts').changeSettings(app, { mergeCommandExcludePaths: [], mergeCommandIncludePaths: ['Materials/02 Merge folder/Merge folder'] });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Clear all four merge boxes
 ---
@@ -138,28 +138,28 @@ That is enough for the three things people usually want:
 
 The buttons below do steps 2, 3, 4 and 6. Instead of a right-click, the two middle ones select a line and list in a notice which of the three commands are offered on it.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: "Step 2: hide smart cut & paste in the folder"
 ---
 await require('/demoSetup.ts').changeSettings(app, { smartCutAndPasteCommandExcludePaths: ['Materials/02 Merge folder/Merge folder'] });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: "Step 3: list the commands on a selection inside"
 ---
 await require('/demoSetup.ts').showAvailableCommands(app, { commandIds: ['mark-selection-to-move', 'extract-current-selection', 'merge-file'], notePath: 'Materials/02 Merge folder/Merge folder/Chapter 2.md', selection: 'The second chapter.' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: "Step 4: list the commands on a selection outside"
 ---
 await require('/demoSetup.ts').showAvailableCommands(app, { commandIds: ['mark-selection-to-move', 'extract-current-selection', 'merge-file'], notePath: 'Materials/01 Merge file/Merge target.md', selection: 'its own content' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: "Step 6: clear the smart cut & paste box"
 ---
@@ -196,35 +196,35 @@ Within one category the exclude box wins over the include box, so listing a path
 
 The buttons below do the steps that need no right-click, and open the two right-click menus the others ask for; choose the reorder from the first one each time. The plugin's commands are under each menu's `Advanced Note Composer` submenu.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: "Steps 1 and 3: open the menu of Reorder example"
 ---
 require('/demoSetup.ts').showFileMenu(app, ['Materials/23 Reorder folders/Reorder example'], codeButtonContext.buttonEl);
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: "Step 2: exclude 2. Beta from the reorders"
 ---
 await require('/demoSetup.ts').changeSettings(app, { reorderExcludePaths: ['Materials/23 Reorder folders/Reorder example/2. Beta'] });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: "Steps 4 and 5: open the menu of 2. Beta"
 ---
 require('/demoSetup.ts').showFileMenu(app, ['Materials/23 Reorder folders/Reorder example/2. Beta'], codeButtonContext.buttonEl);
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: "Step 5: hide the reorder commands on 2. Beta instead"
 ---
 await require('/demoSetup.ts').changeSettings(app, { reorderCommandExcludePaths: ['Materials/23 Reorder folders/Reorder example/2. Beta'], reorderExcludePaths: [] });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Clear both reorder boxes
 ---

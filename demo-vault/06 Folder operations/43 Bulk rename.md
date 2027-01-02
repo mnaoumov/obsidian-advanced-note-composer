@@ -12,7 +12,7 @@ Select **several notes and folders** in the file explorer and rename them all at
 
 The command lives only on the file explorer's menu for a multiple selection, so the first button below opens exactly that menu for the three items — steps 1 to 3 — and you choose `Bulk rename...` from its `Advanced Note Composer` submenu.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open the menu for the three Draft items
 ---
@@ -21,7 +21,7 @@ require('/demoSetup.ts').showFileMenu(app, ['Materials/43 Bulk rename/Bulk renam
 
 Open [Contents](<../Materials/43 Bulk rename/Bulk rename example/Contents.md>) afterwards: its links now point at the renamed notes, including the ones inside the renamed folder.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put the Draft items back
 ---

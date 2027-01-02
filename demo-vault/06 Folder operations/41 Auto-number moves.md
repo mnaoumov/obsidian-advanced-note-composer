@@ -14,7 +14,7 @@ The number an item leaves behind in the folder it came from is simply left vacan
 
 ## Moving a folder
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Number the folders a move relocates
 ---
@@ -34,14 +34,14 @@ The folder lands as `Destination/4. Movable folder`. The **New name** row appear
 
 The first button below opens **Inside** and does step 1, so the picker of step 2 is waiting; it needs the template from the button above. The second puts `Movable folder` back where it was, unnumbered.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Move Movable folder
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'move-folder', notePath: 'Materials/41 Auto-number moves/Move example/Movable folder/Inside.md' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put Movable folder back
 ---
@@ -56,7 +56,7 @@ A flatten promotes several items at once, and the numbers **advance across the b
 
 Open [Loose note](<../Materials/41 Auto-number moves/Flatten example/Source folder/Loose note.md>) and run `Flatten folder...` on its `Source folder`.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Number the notes a flatten promotes too
 ---
@@ -93,7 +93,7 @@ Numbering a note changes its name, so every link to it is updated, exactly as wh
 - **Renames.** `Rename folder...` keeps the folder where it is, and you typed the name. It has its own numbering rules - see [24 Rename folder](<./24 Rename folder.md>).
 - **Splits, extracts and the two create-empty-note commands**, which are numbered by [40 Auto-number splits](<../03 Split/40 Auto-number splits.md>) instead.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Turn move numbering back off
 ---

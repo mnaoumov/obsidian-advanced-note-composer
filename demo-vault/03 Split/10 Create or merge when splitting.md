@@ -13,7 +13,7 @@ There is a note next door called [Split merge target](<../Materials/10 Create or
 
 The first two buttons do steps 1 and 2, each opening the picker with the switch already where that step wants it — they set **Default split target mode**, which is what the picker opens in. The third puts this note and **Split merge target** back, deletes a note the `Create` run made, and sets the picker back to opening in `Create`.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Extract the line with the switch on Create
 ---
@@ -22,7 +22,7 @@ await demo.changeSettings(app, { defaultSplitTargetMode: 'Create' });
 await demo.runCommand(app, { commandId: 'extract-current-selection', notePath: '03 Split/10 Create or merge when splitting.md', selection: 'Extract me twice — once in each mode — and watch the same name mean two different things.' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Extract the line with the switch on Merge
 ---
@@ -31,7 +31,7 @@ await demo.changeSettings(app, { defaultSplitTargetMode: 'Merge' });
 await demo.runCommand(app, { commandId: 'extract-current-selection', notePath: '03 Split/10 Create or merge when splitting.md', selection: 'Extract me twice — once in each mode — and watch the same name mean two different things.' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put the line and Split merge target back
 ---
