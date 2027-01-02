@@ -12,7 +12,7 @@ Only siblings of the **same kind** count. Numbering a folder reads the folders b
 
 ## Numbering the note
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Number the notes a split creates
 ---
@@ -31,14 +31,14 @@ The new note is `5. D`, not `D` and not `4. D`.
 
 The first button below does steps 1 and 2 up to the typing, after the button above has turned the numbering on. The second puts **Flat source** back and deletes the note it produced, so the next extract is `5.` again.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Extract the line from Flat source
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'extract-current-selection', notePath: 'Materials/40 Auto-number splits/Note example/Flat source.md', selection: 'Extract me. I become a numbered note.' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put Flat source back
 ---
@@ -49,7 +49,7 @@ The name you typed is not lost. `D` differs from `5. D`, so it is recorded exact
 
 ## Numbering the folder instead
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Number the folders a split creates
 ---
@@ -82,14 +82,14 @@ Open [Recursive source](<../Materials/40 Auto-number splits/Folder example/Recur
 
 The first button below opens **Recursive source** and runs the command, so its confirmation dialog is waiting; it needs the folder template from **Number the folders a split creates** above. The second puts **Recursive source** back and deletes the tree.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Split Recursive source recursively
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'split-note-by-headings-recursively', cursorBefore: 'The first new top-level heading.', notePath: 'Materials/40 Auto-number splits/Folder example/Recursive source.md' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put Recursive source back
 ---
@@ -109,7 +109,7 @@ Once the folder is numbered, the folder tokens of [11 Split into folder](<./11 S
 
 These two settings number what is **created**. Numbering what is **relocated** - by `Move folder to...` or any of the three flattens - is a separate pair, so the two occasions can follow different schemes: see [41 Auto-number moves](<../06 Folder operations/41 Auto-number moves.md>).
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Turn auto-numbering back off
 ---

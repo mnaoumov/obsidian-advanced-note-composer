@@ -16,14 +16,14 @@ The link from [Points here](<../Materials/21 Move folder to/Points here.md>) to 
 
 The first button below does steps 1 and 2, so the picker of step 3 is waiting for you. The second puts `Move example` back where it was.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Move the Move example folder
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'move-folder', notePath: 'Materials/21 Move folder to/Move example/Movable note.md' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put Move example back
 ---

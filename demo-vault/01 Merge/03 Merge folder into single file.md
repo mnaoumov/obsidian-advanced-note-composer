@@ -10,7 +10,7 @@ Concatenate **every note inside a folder** (recursively - a folder's own notes f
 
 The first button below does steps 1 and 2: it opens **Intro** and runs the command, so the confirmation dialog is waiting for you.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Merge the folder into a single file
 ---
@@ -21,7 +21,7 @@ The notes [Intro](<../Materials/03 Merge folder into single file/Merge into sing
 
 The button below brings the merged notes back and deletes the note the merge created, so you can run it again — on the `Merge index order` folder too, see below.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put the merged notes back
 ---
@@ -63,14 +63,14 @@ Turn on **Should open the merged note after merging folder contents into a singl
 
 It opens once, at the very end - after the note has taken its final name and the emptied folders are gone. The merged notes are never opened on the way there, whatever **Should open note after merge** says: that would flicker the active tab through every one of them.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open the merged note
 ---
 await require('/demoSetup.ts').changeSettings(app, { shouldOpenNoteAfterMergingFolderIntoFile: true });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Stop opening the merged note
 ---

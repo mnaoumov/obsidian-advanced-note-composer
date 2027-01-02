@@ -20,14 +20,14 @@ The folder is now `1. Revenue Review`: it kept its place in the sequence. Open i
 
 The first button below opens the `1. Quarterly Report` folder's right-click menu — step 1 up to choosing the command, which is under its `Advanced Note Composer` submenu. The second puts the folder and its `!` note back the way they shipped.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open the menu of the 1. Quarterly Report folder
 ---
 require('/demoSetup.ts').showFileMenu(app, ['Materials/24 Rename folder/Rename example/1. Quarterly Report'], codeButtonContext.buttonEl);
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put Quarterly Report back
 ---

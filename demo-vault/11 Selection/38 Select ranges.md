@@ -28,21 +28,21 @@ None of them ends in `...`, and that is deliberate: in this plugin the three dot
 
 Each button below puts the cursor in the body of `A section to select` and runs one of the three commands — steps 2, 3 and 4 in turn. Nothing is changed, so there is nothing to put back.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Select this heading
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'select-this-heading', cursorBefore: 'This paragraph and the one below it', notePath: '11 Selection/38 Select ranges.md' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Select this heading's content
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'select-this-heading-content', cursorBefore: 'This paragraph and the one below it', notePath: '11 Selection/38 Select ranges.md' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Select between horizontal rules
 ---

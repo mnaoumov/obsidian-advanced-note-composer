@@ -15,21 +15,21 @@ The running notice only appears once an operation has been going for about half 
 
 The buttons below do steps 1, 4 and 6, using the flatten of [20 Flatten folder](<../06 Folder operations/20 Flatten folder.md>) as the operation — confirm its dialog, then watch the corner. The last one also puts that folder back, so you can flatten it again with the notices off.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Run a flatten
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'flatten-folder', notePath: 'Materials/20 Flatten folder/Flatten example/Note one.md' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Turn operation notices off
 ---
 await require('/demoSetup.ts').changeSettings(app, { shouldShowOperationNotices: false });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Turn operation notices back on and put the folder back
 ---

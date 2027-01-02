@@ -13,7 +13,7 @@ It also covers `Create empty note in folder...`, the file explorer's command —
 
 The first button below does steps 1 to 3 up to the typing: it turns **Should split into folder** on, selects the paragraph and runs the command, so the picker is waiting for `My extract`. The second puts the paragraph back, deletes the `My extract` and `My second extract` folders, and turns both settings of this note back to their defaults.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Extract the paragraph into a folder of its own
 ---
@@ -22,7 +22,7 @@ await demo.changeSettings(app, { shouldSplitIntoFolder: true });
 await demo.runCommand(app, { commandId: 'extract-current-selection', notePath: '03 Split/11 Split into folder.md', selection: 'Select me and extract me into a brand-new note. With **Should split into folder** on, a new folder is created to hold the extracted note.' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put the paragraph back and turn split into folder off
 ---
@@ -51,14 +51,14 @@ The folder tokens name the folder **being created**, so `{{index:00}} {{safeFold
 
 The folder tokens of `Create folder with notes...` work in **Split template** too, naming the folder the split just created — see [31 Templates](<../09 Titles, links and frontmatter/31 Templates.md>). The button below sets a split template that stamps that folder's name and its number onto every extracted note; extract into a note named `3. Design` and the produced note carries `title: 3. Design`, `aliases: [Design]` and `part: 3`.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Set a folder-aware split template
 ---
 await require('/demoSetup.ts').changeSettings(app, { splitTemplate: '---\ntitle: {{folderName}}\naliases: [{{safeFolderName}}]\npart: {{index}}\n---\n\n{{content}}' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Restore the default (empty) split template
 ---

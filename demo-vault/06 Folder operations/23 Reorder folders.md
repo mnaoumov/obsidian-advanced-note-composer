@@ -20,14 +20,14 @@ Every folder is renumbered, not only the one you moved: `1. Beta`, `2. Gamma`, `
 
 The first button below opens the `Reorder example` folder's right-click menu — step 1 up to choosing the command, which is under its `Advanced Note Composer` submenu. The second puts the three folders back as `1. Alpha`, `2. Beta`, `3. Gamma`.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open the menu of the Reorder example folder
 ---
 require('/demoSetup.ts').showFileMenu(app, ['Materials/23 Reorder folders/Reorder example'], codeButtonContext.buttonEl);
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put the folders back in order
 ---

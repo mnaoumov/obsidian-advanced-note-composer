@@ -17,14 +17,14 @@ The initial `Merge ...` and `Swap ...` pickers are deliberately left out, and so
 
 The first button below does step 1 up to the pick: it opens **Note to park** and runs the command. The second puts both notes back if you went through with the merge.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Merge Note to park into another note
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'merge-file', notePath: 'Materials/32 Minimizing dialogs/Note to park.md' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put Note to park back
 ---

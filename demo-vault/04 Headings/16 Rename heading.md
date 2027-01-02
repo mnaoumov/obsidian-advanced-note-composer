@@ -12,14 +12,14 @@ Rename a heading and update **every link that points to it across the vault** - 
 
 The first button below does step 1 and opens the prompt of step 2, waiting for `New Concept`. The second puts the heading and the links back.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Rename the Second Concept heading
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'rename-heading', cursorOnLine: '## Second Concept', notePath: '04 Headings/16 Rename heading.md' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put the heading and its links back
 ---

@@ -10,14 +10,14 @@ Headings can contain characters that are illegal in file names. The core plugin 
 
 The first button below does steps 1 and 2, putting the cursor in the section's body, so the picker is waiting with the cleaned-up name. The second puts the section back here; the note you created keeps its copy.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Extract the heading with invalid characters
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'extract-this-heading', cursorBefore: 'The heading above uses characters that cannot appear in a file name.', notePath: '09 Titles, links and frontmatter/28 Invalid titles.md' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put the section back
 ---
@@ -54,7 +54,7 @@ A broken template is reported where you can see it: the `Create folder with note
 
 The block below sets a transform that maps a colon-and-space to a spaced dash. Manual equivalent: type it into **Name transform template** in **Settings -> `Advanced Note Composer`**. Then run `Create folder with notes...` and type `Alpha: Beta` - the folder is created as `Alpha - Beta`, not `Alpha_ Beta`.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: 'Map ": " to " - "'
 ---
@@ -63,7 +63,7 @@ await require('/demoSetup.ts').changeSettings(app, { nameTransformTemplate: '<% 
 
 The block below clears the transform again, so names go back to taking the **Replacement string** alone.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Clear the name transform
 ---
@@ -81,14 +81,14 @@ await require('/demoSetup.ts').changeSettings(app, { nameTransformTemplate: '' }
 
 The first block below switches to always writing a `title` property, and the second goes back to writing one only for an invalid title, the default. Manual equivalent: set **Title property mode** to `UseAlways` (or back to `UseForInvalidTitleOnly`) in **Settings → `Advanced Note Composer`**.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Always write a frontmatter title
 ---
 await require('/demoSetup.ts').changeSettings(app, { frontmatterTitleMode: 'UseAlways' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Write a frontmatter title only for invalid titles again
 ---

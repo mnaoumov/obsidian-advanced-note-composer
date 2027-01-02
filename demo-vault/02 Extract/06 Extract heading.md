@@ -10,14 +10,14 @@ Extract a heading **and everything under it** into its own note, named after the
 
 The first button below does steps 1 and 2 — it puts the cursor in the middle of that section's body, not on its heading, and runs the command — so the picker is waiting with the heading's name already typed. The second puts the section back and deletes the note it became.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Extract the heading the cursor is in
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'extract-this-heading', cursorBefore: 'Put your cursor right here', notePath: '02 Extract/06 Extract heading.md' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put the section back
 ---
@@ -30,14 +30,14 @@ await require('/demoSetup.ts').resetDemo(app, ['02 Extract/06 Extract heading.md
 
 The first button below runs it with the cursor in the `## A heading that stays` section further down. The second puts the section back and deletes the note.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Extract the content of the heading the cursor is in
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'extract-this-heading-content', cursorBefore: 'Only this body moves', notePath: '02 Extract/06 Extract heading.md' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put the content back
 ---

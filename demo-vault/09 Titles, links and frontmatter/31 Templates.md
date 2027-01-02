@@ -56,7 +56,7 @@ Smart cut and paste can also be templated **per direction** - see [25 Smart cut 
 
 The button below sets a **Merge template** that stamps a heading and date onto merged content. Manual equivalent: paste the same template into **Merge template** in **Settings → `Advanced Note Composer`**. Then run `Merge current file with another file...` from any note and inspect the result.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Set a dated merge template
 ---
@@ -65,7 +65,7 @@ await require('/demoSetup.ts').changeSettings(app, { mergeTemplate: '\n\n## Merg
 
 To restore the default, set the template back to `\n\n{{content}}`.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Restore the default merge template
 ---

@@ -18,14 +18,14 @@ The reverse of [Extract attachment into its own note](<../02 Extract/44 Extract 
 
 The first button does steps 1 and 2. The second puts every note back.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Inline the taxi receipt note
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'inline-attachment-note-into-parent', notePath: 'Materials/45 Inline attachment/Taxi receipt.md', shouldWaitUntilDone: true });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put the attachment note back
 ---

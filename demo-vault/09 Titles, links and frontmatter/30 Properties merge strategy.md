@@ -11,35 +11,35 @@ When two notes are merged, their properties (the YAML frontmatter at the top of 
 
 The two notes conflict on `title` and `status`, share the `tags` key with different values, and each has a unique key (`author` vs `year`), so every strategy produces a visibly different result.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Prefer new values
 ---
 await require('/demoSetup.ts').changeSettings(app, { defaultFrontmatterMergeStrategy: 'MergeAndPreferNewValues' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Prefer original values
 ---
 await require('/demoSetup.ts').changeSettings(app, { defaultFrontmatterMergeStrategy: 'MergeAndPreferOriginalValues' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Keep original properties
 ---
 await require('/demoSetup.ts').changeSettings(app, { defaultFrontmatterMergeStrategy: 'KeepOriginalFrontmatter' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Replace with new properties
 ---
 await require('/demoSetup.ts').changeSettings(app, { defaultFrontmatterMergeStrategy: 'ReplaceWithNewFrontmatter' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Preserve both
 ---

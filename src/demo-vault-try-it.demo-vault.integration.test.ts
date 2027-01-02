@@ -27,7 +27,7 @@ interface NoteContents {
 }
 
 /**
- * Clicks one `code-button`, found by its caption, in a note opened in reading view — the way a reader
+ * Clicks one `codescript-toolkit-button`, found by its caption, in a note opened in reading view — the way a reader
  * clicks it — and waits for `CodeScript Toolkit` to report the result.
  *
  * @param notePath - The note holding the button.
@@ -46,7 +46,7 @@ async function clickButton(notePath: string, caption: string): Promise<ClickResu
       function findButton(): HTMLButtonElement | null {
         const view = app.workspace.getActiveViewOfType(obsidianModule.MarkdownView);
         const scroller = view?.containerEl.querySelector<HTMLElement>('.markdown-preview-view');
-        const found = [...(view?.containerEl.querySelectorAll<HTMLButtonElement>(':scope .block-language-code-button button.mod-cta') ?? [])]
+        const found = [...(view?.containerEl.querySelectorAll<HTMLButtonElement>(':scope .block-language-codescript-toolkit-button button.mod-cta') ?? [])]
           .find((candidate) => candidate.textContent === buttonCaption);
         if (!found && scroller) {
           const isAtBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - SCROLL_BOTTOM_TOLERANCE_IN_PIXELS;
@@ -68,7 +68,7 @@ async function clickButton(notePath: string, caption: string): Promise<ClickResu
       } catch {
         return { output: '', status: 'missing' as const };
       }
-      const block = button?.closest('.block-language-code-button');
+      const block = button?.closest('.block-language-codescript-toolkit-button');
       button?.click();
       try {
         await waitUntil({

@@ -21,14 +21,14 @@ A heading that lands under a different parent is **re-leveled** to fit - `### Al
 
 The first button below does steps 1 and 2, so the dialog is waiting for your moves. The second puts this note's headings back in the order it shipped with.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Reorder this note's headings
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'reorder-headings', cursorBefore: 'The Alpha section.', notePath: '04 Headings/15 Reorder headings.md' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put the headings back in order
 ---

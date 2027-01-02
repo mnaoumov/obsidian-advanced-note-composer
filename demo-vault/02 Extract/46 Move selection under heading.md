@@ -17,14 +17,14 @@ While a selection is marked with `Smart cut & paste: Mark selection to move`, `S
 
 The first button does step 1 and runs the command, so the note picker is waiting. The second puts both notes back.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Select the venue line and run the command
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'move-selection-under-heading', notePath: 'Materials/46 Move under heading/Inbox.md', selection: 'Ask the venue for a quote on the second hall.' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put both notes back
 ---

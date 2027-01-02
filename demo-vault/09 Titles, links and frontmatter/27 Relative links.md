@@ -11,14 +11,14 @@ When you extract or merge a note that contains links **relative to its folder**,
 
 The first button below does steps 1 and 2 and runs the command, so the picker of step 3 is waiting for a name. The second puts the two links back in **Note with relative links**; the note you created keeps its copy.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Extract the two relative links
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'extract-current-selection', notePath: 'Materials/27 Relative links/Relative links/Note with relative links.md', selection: '- A sibling note: [Sibling note](<Sibling note.md>)\n- A note in a subfolder: [Deep note](<Subfolder/Deep note.md>)' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put the two links back
 ---

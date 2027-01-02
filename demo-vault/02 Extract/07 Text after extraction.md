@@ -8,21 +8,21 @@ When you extract a selection, something can be left in its place: a **link** to 
 2. Select the paragraph under the rule and run `Extract current selection...` into a new note.
 3. Look at what is left here - a link, an embed, or an empty gap.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Leave a link
 ---
 await require('/demoSetup.ts').changeSettings(app, { textAfterExtractionMode: 'link' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Leave an embed
 ---
 await require('/demoSetup.ts').changeSettings(app, { textAfterExtractionMode: 'embed' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Leave nothing
 ---

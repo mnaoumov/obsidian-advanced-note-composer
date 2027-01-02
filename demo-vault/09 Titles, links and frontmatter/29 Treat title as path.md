@@ -17,14 +17,14 @@ So for `## a / b / c / d`, with the setting
 
 The first button below does steps 1 and 2, so the picker is waiting with the heading's name. The second puts the section back here and deletes the `a` folder or the `a _ b _ c _ d` note the extract created.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Extract the a / b / c / d heading
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'extract-this-heading', cursorBefore: 'Extract this heading and watch where the file lands.', notePath: '09 Titles, links and frontmatter/29 Treat title as path.md' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put the a / b / c / d section back
 ---
@@ -39,14 +39,14 @@ Extract this heading and watch where the file lands.
 
 The first block below turns **Treat title as path** off, and the second turns it back on. Manual equivalent: toggle **Should treat title as path** in **Settings → `Advanced Note Composer`**, then extract the heading again to compare.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Turn "treat title as path" off
 ---
 await require('/demoSetup.ts').changeSettings(app, { shouldTreatTitleAsPathByDefault: false });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Turn "treat title as path" back on
 ---

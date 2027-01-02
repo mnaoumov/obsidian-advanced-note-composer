@@ -18,14 +18,14 @@ An attachment can be owned two ways. In the **block model** it is embedded on on
 
 The first button does steps 1 and 2. The second puts both notes back and deletes the note the extraction created.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Extract the March invoice scan
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'extract-attachment-into-own-note', cursorBefore: 'March invoice]]', notePath: 'Materials/44 Extract attachment/Invoices.md', shouldWaitUntilDone: true });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put the attachment back
 ---

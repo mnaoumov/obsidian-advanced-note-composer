@@ -14,14 +14,14 @@ The note's start and end act as boundaries too: with the cursor in the closing s
 
 The first button below does steps 1 and 2: it puts the cursor in the middle section's body and runs the command, so the picker is waiting for a name. The second puts the section back here; the note you created keeps its copy.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Extract the block between the rules
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'extract-between-horizontal-rules', cursorBefore: 'moves to the new note when the cursor is here', notePath: '02 Extract/08 Extract between horizontal rules.md' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put the extracted block back
 ---

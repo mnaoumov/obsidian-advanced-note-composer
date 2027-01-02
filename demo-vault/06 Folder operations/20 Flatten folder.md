@@ -13,14 +13,14 @@ The link from [Note one](<../Materials/20 Flatten folder/Flatten example/Note on
 
 The first button below does steps 1 and 2, so the confirmation dialog of step 3 is waiting for you. The second puts `Flatten example` back the way it shipped and deletes what the flatten promoted.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Flatten the Flatten example folder
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'flatten-folder', notePath: 'Materials/20 Flatten folder/Flatten example/Note one.md' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put Flatten example back
 ---

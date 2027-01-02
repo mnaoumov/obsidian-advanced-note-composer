@@ -10,7 +10,7 @@ Merge **every note in a folder** into a single target note, in order.
 
 The first button below does steps 1 and 2: it opens **Chapter 1** and runs the command, so the folder picker is waiting for you.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Merge the chapters' folder into another folder
 ---
@@ -21,7 +21,7 @@ The chapters - [Chapter 1](<../Materials/02 Merge folder/Merge folder/Chapter 1.
 
 The button below brings the `Merge folder` folder back the way it shipped. What the merge wrote into the folder you picked stays there.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put the chapters back
 ---
@@ -40,14 +40,14 @@ Turn on **Should open the first note after merging folders** and the merge finis
 
 Exactly one note is opened, once the whole merge has landed. The merged notes are never opened on the way there, whatever **Should open note after merge** says - that would flicker the active tab through every one of them.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open the first note after merging folders
 ---
 await require('/demoSetup.ts').changeSettings(app, { shouldOpenFirstNoteAfterMergingFolder: true });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Stop opening a note after merging folders
 ---
@@ -62,14 +62,14 @@ By default, folder merge **skips** items whose path is excluded/ignored in the p
 
 The **destination** is a separate question: an excluded folder is offered in the picker only while **Should offer excluded paths as merge destinations** is on, whatever the setting above is set to. See [26 Block commands on excluded paths](<../08 Include and exclude/26 Block commands on excluded paths.md>).
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Always merge excluded items
 ---
 await require('/demoSetup.ts').changeSettings(app, { shouldAlwaysMergeExcludedItems: true });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Skip excluded items again
 ---
@@ -86,7 +86,7 @@ Each entry is a folder name on its own line, or a `/regular expression/` matched
 
 Nothing is skipped here: every listed folder is still merged, only under another name. Which notes and folders a merge may touch at all is **Merge include paths** / **Merge exclude paths** instead.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Keep folders named B separate
 ---
@@ -97,7 +97,7 @@ To scope the rule to a place rather than a name, use **Folder paths to keep sepa
 
 Each path is checked at both ends of the merge. With `E` listed, nothing merged into `E` is ever combined with a same-named folder anywhere under it. With `A` listed, nothing coming out of `A` is, wherever `A` is merged. `/^E\/[^/]+$/` narrows it to the folders directly inside `E`.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Keep folders inside E separate
 ---
@@ -106,7 +106,7 @@ await require('/demoSetup.ts').changeSettings(app, { keepSeparateFolderPaths: ['
 
 The block below empties both lists again, so same-named folders combine as they do by default.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Clear both keep-separate lists
 ---

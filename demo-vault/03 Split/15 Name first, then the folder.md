@@ -29,14 +29,14 @@ You get a new `Placed note` inside that note's folder, and `Placed note nearby` 
 
 The first button below does steps 1 and 2, so the picker is waiting for `Placed note`. The second puts the line back and deletes the note it became.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Extract the line below the rule
 ---
 await require('/demoSetup.ts').runCommand(app, { commandId: 'extract-current-selection', notePath: '03 Split/15 Name first, then the folder.md', selection: 'Extract me into the folder of the note you pick.' });
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put the line back and delete Placed note
 ---
